@@ -216,10 +216,14 @@ function video(id){const v=$('vid');if(!id){v.innerHTML='<div class="semvid">O v
     v.querySelector('.play').onclick=()=>{evento('play');v.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vídeo da Brius"></iframe>'}};
   v.innerHTML='<video class="vauto" playsinline muted autoplay preload="auto"></video><button type="button" class="som" aria-label="Ativar o som"><span>🔊</span> Toque para ouvir</button>';
   const el=v.querySelector('video'),bt=v.querySelector('.som');
-  const tentar=()=>{if(k>=fontes.length){iframe();return}el.src=fontes[k++];el.load();const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{})};
+  // 1º tenta tocar COM som; se o navegador bloquear, toca sem som e liga o som no primeiro toque em qualquer lugar da página
+  const tentar=()=>{if(k>=fontes.length){iframe();return}el.src=fontes[k++];el.load();el.muted=false;
+    const pr=el.play();if(pr&&pr.then)pr.then(()=>{somLigado=true;bt.hidden=true;evento('play')}).catch(e=>{if(e&&e.name==='NotAllowedError'){el.muted=true;el.play().catch(()=>{})}})};
+  const primeiroToque=()=>{document.removeEventListener('pointerdown',primeiroToque,true);document.removeEventListener('keydown',primeiroToque,true);if(!somLigado&&el.isConnected)ligar()};
+  document.addEventListener('pointerdown',primeiroToque,true);document.addEventListener('keydown',primeiroToque,true);
   el.addEventListener('error',tentar);
-  const ligar=()=>{if(somLigado){if(el.paused)el.play();else el.pause();return}somLigado=true;el.muted=false;el.currentTime=0;el.play().catch(()=>{});bt.hidden=true;evento('play')};
-  bt.onclick=e=>{e.stopPropagation();ligar()};el.onclick=ligar;
+  let ult=0;const ligar=()=>{if(somLigado){if(el.paused)el.play();else el.pause();return}somLigado=true;ult=Date.now();el.muted=false;el.currentTime=0;el.play().catch(()=>{});bt.hidden=true;evento('play')};
+  bt.onclick=e=>{e.stopPropagation();if(!somLigado)ligar()};el.onclick=()=>{if(Date.now()-ult<500)return;ligar()};
   el.addEventListener('ended',()=>{if(somLigado){bt.hidden=false;bt.innerHTML='<span>↻</span> Ver de novo';somLigado=false;el.muted=false}});
   tentar()}
 (async()=>{if(!T){mostrarErro('Confira se copiou o link inteiro.');return}
