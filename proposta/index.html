@@ -57,6 +57,7 @@ section+section{border-top:1px solid #24211d}
 .play span::after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid var(--ink);border-top:17px solid transparent;border-bottom:17px solid transparent}
 .play:hover span{transform:scale(1.08)}
 .play small{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;color:var(--bone);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vauto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0f0d0b;cursor:pointer}.som{position:absolute;left:50%;top:18px;transform:translateX(-50%);border:0;border-radius:999px;padding:12px 20px;background:rgba(251,248,243,.94);color:#141210;font:700 15px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center;animation:pulsa 1.6s ease-in-out infinite;white-space:nowrap}.som[hidden]{display:none}@keyframes pulsa{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 .semvid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:no-preference){.play span{animation:pulso 2.4s ease-in-out infinite}@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(230,211,174,.45)}60%{box-shadow:0 0 0 18px rgba(230,211,174,0)}}}
 /* dois caminhos */
@@ -210,8 +211,17 @@ function pintar(){cartoes($('gPlanos'),PLANOS,D.precos,'plano');cartoes($('gMent
   document.querySelectorAll('.dur button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===meses)))}
 document.querySelectorAll('.dur button').forEach(b=>b.onclick=()=>{meses=+b.dataset.m;pintar()});
 function video(id){const v=$('vid');if(!id){v.innerHTML='<div class="semvid">O vídeo chega já já 🎬</div>';return}
-  v.innerHTML='<button type="button" class="play" aria-label="Assistir ao vídeo" style="background-image:url(\'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800\')"><span></span><small>Toque para assistir</small></button>';
-  v.querySelector('.play').onclick=()=>{evento('play');v.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vídeo da Brius"></iframe>'}}
+  const fontes=['v/'+encodeURIComponent(id)+'.mp4','https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)];let k=0,somLigado=false;
+  const iframe=()=>{v.innerHTML='<button type="button" class="play" aria-label="Assistir ao vídeo" style="background-image:url(\'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800\')"><span></span><small>Toque para assistir</small></button>';
+    v.querySelector('.play').onclick=()=>{evento('play');v.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vídeo da Brius"></iframe>'}};
+  v.innerHTML='<video class="vauto" playsinline muted autoplay preload="auto"></video><button type="button" class="som" aria-label="Ativar o som"><span>🔊</span> Toque para ouvir</button>';
+  const el=v.querySelector('video'),bt=v.querySelector('.som');
+  const tentar=()=>{if(k>=fontes.length){iframe();return}el.src=fontes[k++];el.load();const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{})};
+  el.addEventListener('error',tentar);
+  const ligar=()=>{if(somLigado){if(el.paused)el.play();else el.pause();return}somLigado=true;el.muted=false;el.currentTime=0;el.play().catch(()=>{});bt.hidden=true;evento('play')};
+  bt.onclick=e=>{e.stopPropagation();ligar()};el.onclick=ligar;
+  el.addEventListener('ended',()=>{if(somLigado){bt.hidden=false;bt.innerHTML='<span>↻</span> Ver de novo';somLigado=false;el.muted=false}});
+  tentar()}
 (async()=>{if(!T){mostrarErro('Confira se copiou o link inteiro.');return}
   try{D=await (await fetch(API+'?acao=proposta&t='+encodeURIComponent(T)+(PREV?'&prev=1':''))).json()}catch(e){}
   if(!D||!D.ok){mostrarErro(D&&D.erro);return}
