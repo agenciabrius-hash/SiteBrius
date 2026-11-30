@@ -145,6 +145,7 @@ input:focus{border-color:var(--gold)}
 .am-arq:hover .am-drop,.am-arq:focus-within .am-drop{border-color:var(--gold-soft);color:var(--gold-soft)}
 .am-chk{display:flex!important;align-items:center;gap:10px;color:var(--bone)!important}.am-chk input{width:20px;height:20px;accent-color:var(--gold)}
 .pc-dl{display:block;width:100%;margin:10px 0 0;border:1px solid rgba(127,196,154,.55);background:rgba(127,196,154,.12);color:#bfe6cd;border-radius:999px;padding:11px 14px;font:700 14px var(--body,inherit);font-family:inherit;cursor:pointer}.pc-dl:disabled{opacity:.7}
+.dc-card{border:1px solid rgba(184,149,90,.55);background:linear-gradient(180deg,rgba(184,149,90,.12),rgba(184,149,90,.04));border-radius:20px;padding:18px;margin:0 0 16px}.dc-card h3{margin:0 0 6px;font-size:19px}.dc-card>p{margin:0 0 12px;color:var(--muted-d,#b4ab9d);font-size:14.5px}.dc-card .btn{width:100%}.dc-ok{color:#bfe6cd;border-color:rgba(127,196,154,.5);background:rgba(127,196,154,.1);font-weight:600}
 .sig{border:1px solid var(--line-d,#3a352f);border-radius:16px;padding:12px;margin:10px 0}.sig-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.sig-t{display:flex;gap:6px}
 .sig-t button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line-d,#3a352f)}.sig-t button[aria-pressed=true]{background:#e6d3ae;color:#141210;border-color:#e6d3ae}
 #sigC{display:block;width:100%;height:auto;aspect-ratio:10/3;background:#fbf8f3;border-radius:12px;touch-action:none;cursor:crosshair}.sig-r{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-d,#9a9183);margin-top:6px}
@@ -635,6 +636,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
     <div class="app-dica" id="appDica" hidden></div>
     <div class="par-tabs" id="parTabs" hidden></div>
     <div class="abas" id="gAbas"></div>
+    <div id="gDados"></div>
     <div id="gContratos"></div>
     <div id="gInd" hidden></div>
     <div id="gTrab" hidden></div>
@@ -753,7 +755,7 @@ async function carregarGaleria(forcar){
 function pintarTudo(j){
     if(VER&&!$('verBar')){const b=document.createElement('div');b.id='verBar';b.innerHTML='<span>👁️ Você está vendo como <b>'+escH(j.nome||'o cliente')+'</b> vê. Modo só de olhar: nada que você tocar aqui muda para o cliente.</span><button type="button">Fechar</button>';document.body.prepend(b);b.querySelector('button').onclick=()=>{try{sessionStorage.removeItem('brius_ver')}catch(e){}window.close();setTimeout(()=>location.href='./',300)}}
     galerias=j.galerias;$('gOla').textContent='Olá, '+(j.nome||'')+'!'+(j.parceiro?((j.trabalhos||[]).length||!j.galerias.length?' · equipe Brius':' · acesso de visualização'):'');ultimoHash=hashDados(j);
-    pintarContratos(j.contratos||[],!!j.admin);pintarIndicacao(j.admin?null:j.indicacao);pintarTrabalhos(j.admin?null:j.trabalhos);setTimeout(()=>parTabs(j),0);
+    pintarContratos(j.contratos||[],!!j.admin);pintarDados(j);pintarIndicacao(j.admin?null:j.indicacao);pintarTrabalhos(j.admin?null:j.trabalhos);setTimeout(()=>parTabs(j),0);
     if(j.admin){mostrar('telaGal');montarAdmin(j);return}
     if(!galerias.length){$('gAbas').innerHTML='';$('gTitulo').textContent='Meus serviços';$('gPrazo').textContent=(j.trabalhos||[]).length?'Datas, horários, o que fazer e onde enviar os arquivos':'Quando a Brius marcar um trabalho com você, ele aparece aqui.';$('gAcoes').innerHTML='';$('gConteudo').innerHTML='';mostrar('telaGal');return}
     const abas=$('gAbas');abas.innerHTML='';
@@ -784,7 +786,7 @@ async function atualizarSozinho(){
 function aplicarDados(j){ultimoHash=hashDados(j);
   const y=scrollY;const g0=galerias[atual]||{};const chave=g0.id||g0.pastaId||g0.evento;
   galerias=j.galerias;const i=galerias.findIndex(g=>(g.id||g.pastaId||g.evento)===chave);if(i>=0)atual=i;
-  pintarContratos(j.contratos||[],!!j.admin);pintarIndicacao(j.admin?null:j.indicacao);pintarTrabalhos(j.admin?null:j.trabalhos);parTabs(j);if(!j.admin&&!galerias.length){window.scrollTo(0,y);return}
+  pintarContratos(j.contratos||[],!!j.admin);pintarDados(j);pintarIndicacao(j.admin?null:j.indicacao);pintarTrabalhos(j.admin?null:j.trabalhos);parTabs(j);if(!j.admin&&!galerias.length){window.scrollTo(0,y);return}
   if(j.admin){admDados=j;if(admSec==='financeiro'||admSec==='relatorios')return;if(admSec==='tarefas'){if(tfInst)tfInst.recarregar();return}montarAdmin(j)}
   else{abrir(atual,true);$('gAbas').querySelectorAll('.marca[data-i]').forEach(b=>{const g=galerias[+b.dataset.i];if(!g)return;const pd=(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length;const sm=b.querySelector('small');if(sm)sm.textContent=pd?pd+' para aprovar':'Tudo em dia ✓'})}
   window.scrollTo(0,y)}
@@ -1417,6 +1419,27 @@ function pintarTarefasAdmin(){$('gTitulo').textContent='Tarefas';$('gAcoes').inn
     call:(op,d)=>api(Object.assign({acao:'adm_tar_'+op,sessao:guardar.get()},d)),callLink:novo=>chamar({acao:'adm_tar_link',novo:novo}),callModelo:itens=>chamar({acao:'adm_tar_modelo',itens:itens})})}
 // ---- Contratos
 let contratos=[];
+// ---- dados para o contrato: a agência pede, o cliente preenche aqui e o contrato padrão já puxa
+async function pedirDados(g){const d=g.dadosCtr;
+  if(d&&d.recebido){modal('📝 Dados para o contrato','<p class="am-dica">'+escH(g.cliente)+' já mandou:</p><p style="line-height:1.7">'+escH(d.nome)+'<br>CPF '+escH(d.cpf)+'<br>WhatsApp '+escH(d.whatsapp)+(d.endereco?'<br>'+escH(d.endereco):'')+'</p><p class="am-dica">Em ✍️ Novo contrato esses dados já vêm preenchidos.</p>',async()=>{},'Fechar');return}
+  try{const r=await chamar({acao:'adm_dados',id:g.id});g.dadosCtr=r.dados;toast('📝 Pronto! Quando '+String(g.cliente).split(' ')[0]+' entrar, vai aparecer o pedido dos dados.')}catch(e){toast(e.message)}}
+function pintarDados(j){const box=$('gDados');if(!box)return;box.innerHTML='';if(j.admin)return;
+  const g=(j.galerias||[]).find(x=>x.dadosCtr&&x.dadosCtr.pedido&&!x.dadosCtr.recebido);
+  const ok=(j.galerias||[]).find(x=>x.dadosCtr&&x.dadosCtr.recebido);
+  if(!g){if(ok&&!(j.contratos||[]).length)box.innerHTML='<div class="dc-card dc-ok">✓ Recebemos seus dados. O contrato vai aparecer aqui para você assinar.</div>';return}
+  box.innerHTML='<div class="dc-card"><h3>📝 Seus dados para o contrato</h3><p>Preencha para a gente preparar o contrato de <b>'+escH(String(g.evento||'').split('·')[0].trim()||'seu evento')+'</b>. Leva 1 minuto.</p>'+
+    '<div class="am-2"><label>Nome completo<input id="dcNome" autocomplete="name" maxlength="120" placeholder="Como está no documento"></label><label>CPF<input id="dcCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><small class="ctp-cpf" id="dcCpfM"></small></label></div>'+
+    '<div class="am-2"><label>WhatsApp<input id="dcZap" inputmode="tel" maxlength="16" placeholder="(11) 90000-0000"></label><label>Endereço (opcional)<input id="dcEnd" autocomplete="street-address" maxlength="200" placeholder="Rua, número, bairro, cidade"></label></div>'+
+    '<p class="msg" id="dcMsg" role="status"></p><button type="button" class="btn" id="dcOk">Enviar dados</button></div>';
+  const cp=$('dcCpf'),cm=$('dcCpfM');cp.oninput=()=>{let x=cp.value.replace(/\D/g,'').slice(0,11);cp.value=x.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    cm.textContent=x.length<11?'':cpfOk(x)?'✓ CPF válido':'✗ CPF inválido: confira os números';cm.className='ctp-cpf'+(x.length===11?(cpfOk(x)?' ok':' erro'):'')};
+  const zp=$('dcZap');zp.oninput=()=>{let v=zp.value.replace(/\D/g,'').slice(0,11);zp.value=v.length>6?'('+v.slice(0,2)+') '+v.slice(2,v.length-4)+'-'+v.slice(-4):v.length>2?'('+v.slice(0,2)+') '+v.slice(2):v};
+  $('dcOk').onclick=async()=>{const m=$('dcMsg'),nome=$('dcNome').value.trim(),c=cp.value.replace(/\D/g,''),z=zp.value.replace(/\D/g,'');
+    if(nome.split(/\s+/).length<2)return msg(m,'Escreva o nome completo.',true);if(!cpfOk(c))return msg(m,'Confira o CPF.',true);if(z.length<10)return msg(m,'Coloque o WhatsApp com DDD.',true);
+    const b=$('dcOk');b.disabled=true;b.textContent='Enviando…';
+    const r=await api({acao:'dados_contrato',sessao:guardar.get(),ent:g.id,nome:nome,cpf:c,whatsapp:z,endereco:$('dcEnd').value}).catch(()=>null);
+    if(!r||!r.ok){b.disabled=false;b.textContent='Enviar dados';return msg(m,(r&&r.erro)||'Não deu certo agora. Tente de novo.',true)}
+    g.dadosCtr=r.dados;box.innerHTML='<div class="dc-card dc-ok">✓ Obrigado! Recebemos seus dados. O contrato vai aparecer aqui para você assinar.</div>'}}
 function pintarContratos(lista,admin){contratos=lista;const box=$('gContratos');box.innerHTML='';if(!lista.length)return;
   const bar=document.createElement('div');bar.className='ctr-bar';
   lista.forEach(c=>{const pend=c.status==='Aguardando aceite';const b=document.createElement('button');b.type='button';b.className='ctr'+(pend&&!admin?' pend':'');
@@ -1908,7 +1931,7 @@ function barraAdmin(g){
   if(g.tipo==='gestao'){bt('+ Adicionar post',()=>formPost(g));
     if(g.id&&/Ativo|Acesso enviado/.test(g.statusPlanilha))bt('🔔 Avisar cliente dos novos posts',b=>admStatus(g,'Avisar novos posts',b),1);
     if(!/Ativo|Acesso enviado/.test(g.statusPlanilha))bt('✉️ Enviar acesso ao cliente',b=>{if(!g.id){chamarSemId(g,b);return}admStatus(g,'Enviar acesso',b)},1);}
-  else{bt('+ Adicionar fotos',()=>(g.subpastas&&g.subpastas.length?formArquivosGaleria(g):formArquivos('Adicionar fotos · '+escH(g.cliente),g.pastaId)));bt('📁 Novo evento (subpasta)',()=>formSubpasta(g),1);bt('🖼️ Layout das fotos com marca',()=>formLayout(),1);bt('🤳 Ache sua foto (convidados)'+(g.acheLigado?' ✓':''),()=>formAche(g),1);
+  else{bt('+ Adicionar fotos',()=>(g.subpastas&&g.subpastas.length?formArquivosGaleria(g):formArquivos('Adicionar fotos · '+escH(g.cliente),g.pastaId)));bt('📁 Novo evento (subpasta)',()=>formSubpasta(g),1);bt('🖼️ Layout das fotos com marca',()=>formLayout(),1);bt('🤳 Ache sua foto (convidados)'+(g.acheLigado?' ✓':''),()=>formAche(g),1);bt('📝 Pedir dados do contrato'+(g.dadosCtr?(g.dadosCtr.recebido?' ✓':' (pedido)'):''),()=>pedirDados(g),1);
     if(g.id){bt('💬 Mensagem para o WhatsApp',()=>msgWhats(g),1);bt('⏳ Acesso: '+(g.dias||7)+' dias',()=>formDias(g),1)}
     if(!/Ativo|Acesso enviado/.test(g.statusPlanilha))bt('✉️ Enviar acesso ao cliente',b=>admStatus(g,'Enviar acesso',b),1);
     else bt('🔒 Encerrar galeria',b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Toque de novo para encerrar';return}admStatus(g,'Encerrar agora',b)},1)}
