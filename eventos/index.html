@@ -173,8 +173,8 @@ async function iniciarEvento(){
   const br=d=>d?d.split('-').reverse().join('/'):'';
   $('evInfo').textContent=ev.fotos+' fotos no evento. Tire uma selfie para ver as suas.'+(ev.ate?' Disponível até '+br(ev.ate)+'.':'');
   if(ev.codigo){$('codBox').hidden=false;const c=new URLSearchParams(location.search).get('c');if(c)$('codigo').value=c.toUpperCase()}
-  $('evCapa').src=ev.capa;
-  if(!ev.pronto){$('passo').querySelector('p').textContent='As fotos deste evento ainda estão sendo preparadas. Volte em breve!';$('passo').querySelector('.ok').hidden=true;$('passo').querySelector('.bts').hidden=true;return}
+  if(ev.capa)$('evCapa').src=ev.capa;else $('evCapa').hidden=true;
+  if(!ev.pronto){$('evInfo').textContent='As fotos ainda não foram publicadas. Guarde este link: assim que a Brius publicar, é só voltar aqui e tirar uma selfie para ver as suas.';$('codBox').hidden=true;$('passo').querySelector('p').textContent='As fotos deste evento ainda estão sendo preparadas. Volte em breve!';$('passo').querySelector('.ok').hidden=true;$('passo').querySelector('.bts').hidden=true;return}
   const ativar=()=>{const ok=$('aceito').checked;['btCam','btArq'].forEach(b=>$(b).setAttribute('aria-disabled',ok?'false':'true'));if(ok)carregarModelos()};
   $('aceito').addEventListener('change',ativar);
   ['btCam','btArq'].forEach(b=>$(b).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&$(b).getAttribute('aria-disabled')==='false'){e.preventDefault();$(b).querySelector('input').click()}}));
