@@ -211,8 +211,8 @@ function pintar(){cartoes($('gPlanos'),PLANOS,D.precos,'plano');cartoes($('gMent
   document.querySelectorAll('.dur button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===meses)))}
 document.querySelectorAll('.dur button').forEach(b=>b.onclick=()=>{meses=+b.dataset.m;pintar()});
 function video(id){const v=$('vid');if(!id){v.innerHTML='<div class="semvid">O vídeo chega já já 🎬</div>';return}
-  const fontes=['v/'+encodeURIComponent(id)+'.mp4','https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)];let k=0,somLigado=false;
-  const iframe=()=>{v.innerHTML='<button type="button" class="play" aria-label="Assistir ao vídeo" style="background-image:url(\'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800\')"><span></span><small>Toque para assistir</small></button>';
+  const fixo=id.charAt(0)==='@';const fontes=fixo?['v/'+encodeURIComponent(id.slice(1))+'.mp4']:['v/'+encodeURIComponent(id)+'.mp4','https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)];let k=0,somLigado=false;
+  const iframe=()=>{if(fixo){v.innerHTML='<div class="semvid">Não deu para carregar o vídeo agora. Desce a página que está tudo explicado 👇</div>';return}v.innerHTML='<button type="button" class="play" aria-label="Assistir ao vídeo" style="background-image:url(\'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800\')"><span></span><small>Toque para assistir</small></button>';
     v.querySelector('.play').onclick=()=>{evento('play');v.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vídeo da Brius"></iframe>'}};
   v.innerHTML='<video class="vauto" playsinline muted autoplay preload="auto"></video><button type="button" class="som" aria-label="Ativar o som"><span>🔊</span> Toque para ouvir</button>';
   const el=v.querySelector('video'),bt=v.querySelector('.som');
@@ -231,10 +231,12 @@ function video(id){const v=$('vid');if(!id){v.innerHTML='<div class="semvid">O v
   if(!D||!D.ok){mostrarErro(D&&D.erro);return}
   zap=D.whats&&D.whats.length>=10?(D.whats.length<=11?'55':'')+D.whats:zap;
   const pn=String(D.nome||'').trim().split(/\s+/)[0];
-  $('kick').textContent='Para '+D.nome;$('tit').innerHTML='Oi, '+esc(pn)+'! Gravamos um vídeo <em>pra você</em>';document.title='Oi, '+pn+'! · Brius Agência';
+  const PUB=/^#/.test(String(D.nome||'').trim()); // link público (ex.: #Stories): sem nome e com o vídeo para quem não é cliente
+  if(PUB){$('kick').textContent='Uma proposta pra você';$('tit').innerHTML='Oi! Gravamos um vídeo <em>pra você</em>';document.title='Uma proposta pra você · Brius Agência'}
+  else{$('kick').textContent='Para '+D.nome;$('tit').innerHTML='Oi, '+esc(pn)+'! Gravamos um vídeo <em>pra você</em>';document.title='Oi, '+pn+'! · Brius Agência'}
   const z=linkZap('Oi! Vi a proposta da Brius e queria conversar.');$('topZap').href=z;$('fimZap').href=z;$('fimZap').onclick=()=>evento('escolha','conversar');
   const m=String(D.prazo||'').match(/(\d{1,2})\/(\d{1,2})/);if(m){const ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];$('cDia').textContent=m[1];$('cMes').textContent=ms[+m[2]-1];$('cData').textContent=m[1]+'/'+m[2]}else $('cond').hidden=true;
-  video(D.video);pintar();$('carr').hidden=true;$('pagina').hidden=false;revelar()})();
+  video(PUB?'@stories':D.video);pintar();$('carr').hidden=true;$('pagina').hidden=false;revelar()})();
 function mostrarErro(t){$('carr').hidden=true;$('erro').hidden=false;if(t)$('erroTx').textContent=t;$('topZap').href=linkZap('Oi! Recebi um link da Brius que não abriu.')}
 function revelar(){const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('on'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}
