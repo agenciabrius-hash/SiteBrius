@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://agenciabrius.com.br/img/capa-compartilhar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@600&family=Allura&family=Caveat:wght@600&display=swap">
 <style>
 :root{--ink:#141210;--graphite:#1b1916;--graphite-2:#24211d;--paper:#f4efe7;--bone:#fbf8f3;--muted-d:#b4ab9d;--muted-l:#6b6359;--gold:#b8955a;--gold-soft:#e6d3ae;
 --serif:"Playfair Display",Georgia,serif;--body:"Manrope","Segoe UI",system-ui,sans-serif}
@@ -144,6 +144,11 @@ input:focus{border-color:var(--gold)}
 .am-drop{display:block;padding:18px;border:1.5px dashed #4a443c;border-radius:12px;text-align:center;color:var(--muted-d);font-weight:600;cursor:pointer;transition:border-color .2s,color .2s}
 .am-arq:hover .am-drop,.am-arq:focus-within .am-drop{border-color:var(--gold-soft);color:var(--gold-soft)}
 .am-chk{display:flex!important;align-items:center;gap:10px;color:var(--bone)!important}.am-chk input{width:20px;height:20px;accent-color:var(--gold)}
+.sig{border:1px solid var(--line-d,#3a352f);border-radius:16px;padding:12px;margin:10px 0}.sig-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.sig-t{display:flex;gap:6px}
+.sig-t button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line-d,#3a352f)}.sig-t button[aria-pressed=true]{background:#e6d3ae;color:#141210;border-color:#e6d3ae}
+#sigC{display:block;width:100%;height:auto;aspect-ratio:10/3;background:#fbf8f3;border-radius:12px;touch-action:none;cursor:crosshair}.sig-r{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-d,#9a9183);margin-top:6px}
+.sig-f{display:grid;grid-template-columns:1fr;gap:8px}.sig-f button{all:unset;cursor:pointer;background:#fbf8f3;color:#14213d;border-radius:12px;padding:12px 10px;text-align:center;font-size:30px;line-height:1.1;border:2px solid transparent;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.sig-f button[aria-pressed=true]{border-color:#b8955a;box-shadow:0 0 0 3px rgba(184,149,90,.35)}
+.sig-dica{font-size:12px;color:var(--muted-d,#9a9183);margin:6px 0 0}.sig-prev{background:#fbf8f3;border-radius:12px;padding:8px;margin:8px 0;text-align:center}.sig-prev img{max-width:100%;height:80px;object-fit:contain}
 .ctp-cpf{display:block;font-size:12px;margin-top:4px;color:var(--muted-d,#9a9183)}.ctp-cpf.ok{color:#7fc49a}.ctp-cpf.erro{color:#e8a598;font-weight:700}
 .ctp-box{padding:10px 12px;border-radius:12px;background:rgba(230,211,174,.08);border:1px solid rgba(230,211,174,.3);font-size:13.5px;line-height:1.5;margin:0 0 10px}.ctp-r{background:rgba(224,120,100,.1);border-color:rgba(224,120,100,.5)}.ctp-ok{background:rgba(127,196,154,.1);border-color:rgba(127,196,154,.45)}.ctp-falta{color:#f0a493}.ctp-falta input{border-color:#e07864!important;box-shadow:0 0 0 1px #e07864}
 .am-dica{font-size:13px;color:var(--muted-d);margin:-4px 0 12px;line-height:1.5}
@@ -1291,6 +1296,26 @@ function verPrevia(titulo,html){let m=$('prevModal');if(!m){m=document.createEle
   m.innerHTML='<div class="cm-c"><div class="cm-h"><h2>'+escH(titulo)+'</h2><button type="button" class="am-x" aria-label="Fechar">✕</button></div><div class="cm-f"><p class="am-dica" style="margin:0">É só uma prévia: nada foi salvo nem enviado. Feche para voltar e ajustar o que quiser.</p><button type="button" class="btn">Voltar ao formulário</button></div></div>';
   const ifr=document.createElement('iframe');ifr.className='cm-doc';ifr.title='Prévia do contrato';ifr.setAttribute('sandbox','');ifr.srcdoc=html;m.querySelector('.cm-c').insertBefore(ifr,m.querySelector('.cm-f'));
   m.hidden=false;const fechar=()=>{m.hidden=true;m.innerHTML=''};m.querySelector('.am-x').onclick=fechar;m.querySelector('.cm-f .btn').onclick=fechar}
+// ---- assinatura do contrato: desenhar com o dedo ou escrever o nome numa fonte cursiva (vira uma imagem PNG que vai no PDF)
+const SIG_FONTES=[['Great Vibes','400'],['Dancing Script','600'],['Allura','400'],['Caveat','600']];
+function assinaturaCampo(){const cv=$('sigC'),ctx=cv.getContext('2d');let modo='d',fonte=-1,tracos=0,des=false,ult=null;
+  try{SIG_FONTES.forEach(f=>document.fonts.load(f[1]+' 40px "'+f[0]+'"').then(()=>{if(modo==='e')pintarF()}))}catch(e){}
+  ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14213d';
+  const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height]};
+  const ini=e=>{e.preventDefault();des=true;ult=pt(e);ctx.beginPath();ctx.moveTo(ult[0],ult[1]);ctx.lineTo(ult[0]+.1,ult[1]+.1);ctx.stroke();tracos++};
+  const mov=e=>{if(!des)return;e.preventDefault();const p=pt(e);ctx.beginPath();ctx.moveTo(ult[0],ult[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();ult=p;tracos++};
+  const fim=()=>{des=false};
+  cv.addEventListener('pointerdown',ini);cv.addEventListener('pointermove',mov);window.addEventListener('pointerup',fim);cv.addEventListener('pointerleave',fim);
+  $('sigLimpar').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);tracos=0};
+  const nomeAtual=()=>($('ctrNome').value.trim()||'Seu nome');
+  const pintarF=()=>{$('sigF').innerHTML=SIG_FONTES.map((f,i)=>'<button type="button" data-sf="'+i+'" aria-pressed="'+(i===fonte)+'" style="font-family:\''+f[0]+'\',cursive;font-weight:'+f[1]+'">'+escH(nomeAtual())+'</button>').join('');
+    $('sigF').querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{fonte=+b.dataset.sf;pintarF()})};
+  $('ctrNome').addEventListener('input',()=>{if(modo==='e')pintarF()});
+  document.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{modo=b.dataset.sm;document.querySelectorAll('[data-sm]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('sigD').hidden=modo!=='d';$('sigE').hidden=modo!=='e';if(modo==='e')pintarF()});
+  return {modo:()=>modo,png:nome=>{if(modo==='d'){if(tracos<8)return '';const o=document.createElement('canvas');o.width=600;o.height=180;o.getContext('2d').drawImage(cv,0,0,600,180);return o.toDataURL('image/png')}
+    if(fonte<0)return '';const f=SIG_FONTES[fonte],o=document.createElement('canvas');o.width=600;o.height=180;const x=o.getContext('2d');let tam=92;x.fillStyle='#14213d';x.textBaseline='middle';
+    do{x.font=f[1]+' '+tam+'px "'+f[0]+'"';tam-=4}while(x.measureText(nome).width>560&&tam>30);x.textAlign='center';x.fillText(nome,300,95);return o.toDataURL('image/png')}}}
+
 function cpfOk(c){c=String(c||'').replace(/\D/g,'');if(!/^\d{11}$/.test(c)||/^(\d)\1{10}$/.test(c))return false;const dv=n=>{let t=0;for(let i=0;i<n;i++)t+=+c[i]*(n+1-i);const r=t*10%11;return r===10?0:r};return dv(9)===+c[9]&&dv(10)===+c[10]}
 async function formContratoPadrao(g){const D=g.dados||{};const ev=D.evento||g.evento||'';
   toast('Buscando os dados do cliente…');let S={},FALTA=[],CONF=[],fontes=[];
@@ -1416,14 +1441,19 @@ async function abrirContrato(c,admin){
   else if(pend&&!admin){
     f.innerHTML='<label class="cm-li"><input type="checkbox" id="ctrLi"> <span>Li o contrato inteiro e concordo com todas as cláusulas.</span></label>'+
       '<div class="am-2"><label>Nome completo<input id="ctrNome" autocomplete="name" maxlength="120" placeholder="Seu nome completo"></label><label>CPF<input id="ctrCpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></label></div>'+
+      '<div class="sig"><div class="sig-h"><b>Sua assinatura</b><div class="sig-t" role="tablist"><button type="button" data-sm="d" aria-pressed="true">✍️ Desenhar</button><button type="button" data-sm="e" aria-pressed="false">🔤 Escrever</button></div></div>'+
+      '<div id="sigD"><canvas id="sigC" width="900" height="270" aria-label="Desenhe sua assinatura"></canvas><div class="sig-r"><span>Assine com o dedo ou o mouse</span><button type="button" class="lk" id="sigLimpar">Limpar</button></div></div>'+
+      '<div id="sigE" hidden><div class="sig-f" id="sigF"></div><p class="sig-dica">Escolha o estilo. Usamos o nome completo que você escreveu acima.</p></div></div>'+
       '<p class="msg" id="ctrMsg" role="status"></p><button type="button" class="btn" id="ctrOk">✍️ Aceitar contrato</button><p style="margin:0;font-size:12px;color:var(--muted-d)">Ao aceitar, registramos seu nome, CPF, e-mail de acesso, data e hora. Você recebe a cópia em PDF por e-mail.</p>';
+    const SIG=assinaturaCampo();
     const cpf=$('ctrCpf');cpf.oninput=()=>{let v=cpf.value.replace(/\D/g,'').slice(0,11);cpf.value=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
     $('ctrOk').onclick=()=>{const nome=$('ctrNome').value.trim(),cp=cpf.value.replace(/\D/g,'');
       if(!$('ctrLi').checked)return msg($('ctrMsg'),'Marque que você leu e concorda com o contrato.',true);
       if(nome.split(/\s+/).length<2)return msg($('ctrMsg'),'Escreva seu nome completo.',true);
       if(cp.length!==11)return msg($('ctrMsg'),'Confira o CPF (11 números).',true);
-      confirmar('Aceitar o contrato?','<p class="cf-dica">Você está aceitando <b>'+escH(c.titulo)+'</b> como <b>'+escH(nome)+'</b>, CPF '+escH(cpf.value)+'.</p><p class="cf-dica">Esse aceite tem o mesmo valor de uma assinatura.</p>','✍️ Sim, aceito',async()=>{
-        const r=await api({acao:'aceitarcontrato',sessao:guardar.get(),id:c.id,nome:nome,cpf:cp,li:true,nav:navigator.userAgent});
+      const ass=SIG.png(nome);if(!ass)return msg($('ctrMsg'),SIG.modo()==='d'?'Desenhe sua assinatura no quadro.':'Escolha um estilo de assinatura.',true);
+      confirmar('Aceitar o contrato?','<p class="cf-dica">Você está aceitando <b>'+escH(c.titulo)+'</b> como <b>'+escH(nome)+'</b>, CPF '+escH(cpf.value)+'.</p><div class="sig-prev"><img alt="Sua assinatura" src="'+ass+'"></div><p class="cf-dica">Essa assinatura vai no contrato e tem o mesmo valor de uma assinatura no papel.</p>','✍️ Sim, assinar',async()=>{
+        const r=await api({acao:'aceitarcontrato',sessao:guardar.get(),id:c.id,nome:nome,cpf:cp,li:true,nav:navigator.userAgent,assinatura:ass});
         if(!r.ok){msg($('ctrMsg'),r.erro||'Não foi possível registrar.',true);throw new Error(r.erro||'Não foi possível registrar.')}
         c.status='Aceito';c.aceitoEm=r.aceitoEm;pintarContratos(contratos,admin);
         f.innerHTML='<div class="cm-ok">✓ Contrato aceito em '+escH(r.aceitoEm)+'. Mandamos a cópia em PDF para o seu e-mail.</div><button type="button" class="btn sec" id="ctrPdf">⬇ Baixar PDF</button>';
