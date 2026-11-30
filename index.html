@@ -1444,10 +1444,8 @@ const ALBUNS=[{"t": "Ensaio de bodas Sirlene & Valdinei", "c": "casamentos", "p"
     if(!(j.posts||[]).length)return;
     const ps=j.posts.slice(0,12).map(p=>p.img);const k=ps.join('|');if(k!==ultPosts){ultPosts=k;encher(ps)}
   }).catch(()=>{});
+  // carrega uma vez ao abrir a página; o Apps Script guarda a resposta do Instagram por algumas horas (menos chamadas à API da Meta)
   carregarIG();
-  // confere os posts sozinho a cada 3 minutos (só com a página visível) e quando a pessoa volta para a aba
-  setInterval(()=>{if(!document.hidden)carregarIG()},180000);
-  let volta=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-volta>60000){volta=Date.now();carregarIG()}});
   // visualizador de stories
   const v=document.getElementById('igv'),media=document.getElementById('igvMedia'),bars=document.getElementById('igvBars');let lista=[],k=0,tmr=null;
   function abrir(l,i){if(!l||!l.length)return;lista=l;v.hidden=false;document.body.style.overflow='hidden';bars.innerHTML=l.map(()=>'<i></i>').join('');mostrar(i);document.getElementById('igvX').focus()}
