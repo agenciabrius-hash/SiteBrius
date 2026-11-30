@@ -146,6 +146,8 @@ input:focus{border-color:var(--gold)}
 .am-chk{display:flex!important;align-items:center;gap:10px;color:var(--bone)!important}.am-chk input{width:20px;height:20px;accent-color:var(--gold)}
 .pc-dl{display:block;width:100%;margin:10px 0 0;border:1px solid rgba(127,196,154,.55);background:rgba(127,196,154,.12);color:#bfe6cd;border-radius:999px;padding:11px 14px;font:700 14px var(--body,inherit);font-family:inherit;cursor:pointer}.pc-dl:disabled{opacity:.7}
 .dc-card{border:1px solid rgba(184,149,90,.55);background:linear-gradient(180deg,rgba(184,149,90,.12),rgba(184,149,90,.04));border-radius:20px;padding:18px;margin:0 0 16px}.dc-card h3{margin:0 0 6px;font-size:19px}.dc-card>p{margin:0 0 12px;color:var(--muted-d,#b4ab9d);font-size:14.5px}.dc-card .btn{width:100%}.dc-ok{color:#bfe6cd;border-color:rgba(127,196,154,.5);background:rgba(127,196,154,.1);font-weight:600}
+.imp-como{background:rgba(184,149,90,.1);border:1px solid rgba(184,149,90,.4);border-radius:16px;padding:14px 16px;margin:0 0 14px}.imp-como b{font-size:14.5px}.imp-como ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5}.imp-como li{margin:0 0 6px}.imp-como li b{font-size:13.5px}
+.imp-op{display:grid;gap:8px;margin:0 0 14px}.imp-op label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-d,#3a352f);border-radius:14px;padding:12px 14px;cursor:pointer;margin:0}.imp-op input{margin-top:3px;accent-color:#b8955a;width:18px;height:18px;flex:0 0 auto}.imp-op span b{display:block;font-size:15px}.imp-op span small{display:block;font-size:12.5px;color:var(--muted-d,#9a9183);margin-top:2px;font-weight:500}.imp-op label:has(input:checked){border-color:#b8955a;background:rgba(184,149,90,.08)}
 .sig{border:1px solid var(--line-d,#3a352f);border-radius:16px;padding:12px;margin:10px 0}.sig-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.sig-t{display:flex;gap:6px}
 .sig-t button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line-d,#3a352f)}.sig-t button[aria-pressed=true]{background:#e6d3ae;color:#141210;border-color:#e6d3ae}
 #sigC{display:block;width:100%;height:auto;aspect-ratio:10/3;background:#fbf8f3;border-radius:12px;touch-action:none;cursor:crosshair}.sig-r{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-d,#9a9183);margin-top:6px}
@@ -2079,14 +2081,22 @@ function admIndicacoes(g){const I=g.indicacao;if(!I)return;const nm=escH(g.clien
 const primeiroNomeJS=n=>String(n||'').trim().split(/\s+/)[0]||'o cliente';
 // ---- cliente: pedir orçamento de álbum / quadro / fotos impressas
 function pedirImpressao(g){const nf=g.arquivos.filter(a=>g.fav.has(a.id)).length;
-  const tp=[['album','📖','Álbum'],['quadro','🖼️','Quadro / canvas'],['fotos','📷','Fotos impressas'],['outro','✨','Outra ideia']];
-  modal('Álbum, quadro ou fotos impressas','<p class="am-dica" style="margin-top:0">Escolha o que você quer e quais fotos. A gente faz o orçamento com a gráfica e te passa o valor em até 2 dias úteis, sem compromisso.</p>'+
-    '<div class="pp-tp imp-tp">'+tp.map(([k,i,t],n)=>'<label><input type="checkbox" name="tp" value="'+k+'"'+(n===0?' checked':'')+'><span><b>'+i+' '+t+'</b></span></label>').join('')+'</div>'+
+  const tp=[['album','📖','Álbum','Capa dura, páginas com várias fotos. Ex.: 20×20 ou 30×30 cm, de 20 a 40 páginas.'],['quadro','🖼️','Quadro / canvas','Uma foto grande para a parede. Ex.: 30×40, 40×60 ou 60×90 cm, com moldura ou canvas.'],
+    ['fotos','📷','Fotos impressas','Fotos soltas em papel fotográfico. Ex.: 10×15, 15×21 ou 20×30 cm.'],['outro','✨','Outra ideia','Caneca, porta-retrato, lembrancinha… conta pra gente.']];
+  modal('📖 Álbum, quadro ou fotos impressas',
+    '<div class="imp-como"><b>Como funciona</b><ol>'+
+      '<li><b>Você escolhe</b> abaixo o que quer imprimir e quais fotos (as suas ❤️ favoritas).</li>'+
+      '<li><b>O pedido chega por e-mail para a Brius</b>, já com as fotos escolhidas.</li>'+
+      '<li><b>A gente faz o orçamento com a gráfica</b> e te manda o valor no WhatsApp em até 2 dias úteis.</li>'+
+      '<li><b>Só imprime se você aprovar.</b> O pedido é sem compromisso: você vê o valor antes e decide.</li></ol></div>'+
+    '<p class="am-dica">O que você quer? (pode marcar mais de um)</p>'+
+    '<div class="imp-op">'+tp.map(([k,i,t,d],n)=>'<label><input type="checkbox" name="tp" value="'+k+'"'+(n===0?' checked':'')+'><span><b>'+i+' '+t+'</b><small>'+d+'</small></span></label>').join('')+'</div>'+
     '<label>Quais fotos?<select name="fav">'+(nf?'<option value="1" selected>Minhas favoritas ('+nf+' foto'+(nf>1?'s':'')+')</option>':'')+'<option value="0"'+(nf?'':' selected')+'>Ainda vou escolher (vocês me ajudam)</option></select></label>'+
-    (nf?'':'<p class="am-dica">Dica: toque no ❤️ das fotos que você mais gosta antes de pedir. Assim já vão junto no pedido.</p>')+
-    '<label>Detalhes (opcional)<textarea name="obs" rows="3" maxlength="1000" placeholder="Ex.: álbum de umas 30 fotos, quadro grande para a sala, 20 fotos 15x21…"></textarea></label>',
+    (nf?'':'<p class="am-dica">Dica: antes de pedir, toque no ❤️ das fotos que você mais gosta. Assim elas já vão junto no pedido.</p>')+
+    '<label>Detalhes (opcional)<textarea name="obs" rows="3" maxlength="1000" placeholder="Ex.: álbum de umas 30 fotos, quadro 40×60 para a sala, 20 fotos 15×21…"></textarea></label>',
     async f=>{const tipos=[...f.querySelectorAll('[name=tp]:checked')].map(x=>x.value);if(!tipos.length)throw new Error('Escolha pelo menos uma opção.');
-      await chamar({acao:'impressao',id:g.id,tipos:tipos,fav:f.fav.value==='1',obs:f.obs.value});toast('✓ Pedido enviado! A gente te passa o valor em breve.')},'Pedir orçamento')}
+      await chamar({acao:'impressao',id:g.id,tipos:tipos,fav:f.fav.value==='1',obs:f.obs.value});
+      setTimeout(()=>modal('✓ Pedido enviado!','<p style="margin:0 0 10px">A Brius recebeu seu pedido por e-mail'+(f.fav.value==='1'?' com as suas '+nf+' fotos favoritas':'')+'.</p><p class="am-dica" style="margin:0">Agora a gente faz o orçamento com a gráfica e te manda o valor <b>no WhatsApp em até 2 dias úteis</b>. Nada é impresso sem você aprovar.</p>',async()=>{},'Entendi'),60)},'Enviar pedido de orçamento')}
 // ---- cliente: indique a Brius (só desconto)
 function pintarIndicacao(I){const box=$('gInd');if(!box)return;if(!I){box.hidden=true;box.innerHTML='';return}box.hidden=false;
   const txt='Oi! Fiz um trabalho com a Brius Agência (fotografia e vídeo) e recomendo muito 🤍 Pelo meu link você ganha '+I.pct+'% de desconto no primeiro serviço: '+I.link;
