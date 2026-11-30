@@ -136,7 +136,7 @@ footer{border-top:1px solid #2c2925;padding:24px 16px;text-align:center;color:#8
     <div class="wrap">
       <div class="kick rv">A Brius grava pra você</div>
       <h2 class="rv">Planos mensais de <em>vídeo</em></h2>
-      <div class="rv"><div class="dur" role="group" aria-label="Duração do contrato"><button type="button" data-m="3">3 meses</button><button type="button" data-m="6">6 meses</button><button type="button" data-m="12">12 meses</button></div><p class="dur-n">Valor por mês. Quanto mais tempo, menor o valor.</p></div>
+      <p class="lead rv" id="intTxt">Toque em <b>Tenho interesse</b> no que mais combina com você. A gente te chama no WhatsApp e monta a melhor condição para o seu caso.</p>
       <div class="planos" id="gPlanos"></div>
       <div class="inc rv"><span>Planejamento das ideias</span><span>1 visita de gravação por mês</span><span>Edição com legendas e trilha</span><span>Formato vertical (Reels)</span><span>1 rodada de ajustes</span><span>Entrega em até 7 dias</span></div>
     </div>
@@ -203,14 +203,12 @@ const MENTORIA=[
   {k:'presencial',n:'Presencial',q:'A gente vai até você ensinar na prática',it:['Visita de cerca de 3 horas no seu espaço','Na prática: gravar, acertar a luz, enquadrar e editar','Playbook com roteiros e rotina de postagem','Um encontro online para corrigir os seus primeiros vídeos','Dúvidas pelo WhatsApp por 30 dias']}];
 const evento=(ev,plano)=>{if(PREV||!T)return;try{fetch(API+'?acao=proposta&t='+encodeURIComponent(T)+'&ev='+ev+(plano?'&plano='+encodeURIComponent(plano):''),{keepalive:true})}catch(e){}};
 const linkZap=txt=>'https://wa.me/'+zap+'?text='+encodeURIComponent(txt);
-function cartoes(el,lista,precos,rotulo){const unico=rotulo==='mentoria';const idx=unico?0:{3:0,6:1,12:2}[meses];const dest=D.destaque||(rotulo==='plano'?'crescimento':'');
-  el.innerHTML=lista.map(p=>{const v=(precos[p.k]||[])[idx]||0;const d=p.k===dest;
-    return '<div class="plano'+(d?' dest':'')+'">'+(d?'<span class="tag">'+(D.destaque?'Pensado pra você':'Mais escolhido')+'</span>':'')+'<h3>'+esc(p.n)+'</h3><span class="q">'+esc(p.q)+'</span>'+(()=>{const ch=D.cheio&&(D.cheio[p.k]||[])[idx]||0;return ch>v&&v?'<div class="cheio"><s>'+brl(ch)+'</s><span>Preço de cliente Brius</span></div>':''})()+'<div class="preco">'+(v?brl(v):'—')+' <small>'+(unico?'valor único':'/mês')+'</small></div><ul>'+p.it.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
-      '<a class="btn'+(d?'':' sec')+'" target="_blank" rel="noopener" data-plano="'+p.k+(unico?'':'-'+meses)+'" href="'+linkZap('Oi! Vi a proposta da Brius e quero '+(unico?'a mentoria '+p.n.toLowerCase()+' ('+brl(v)+', valor único)':'o plano '+p.n+' ('+meses+' meses, '+brl(v)+'/mês)')+'. Pode me passar os próximos passos?')+'">Quero '+(rotulo==='mentoria'?'essa mentoria':'esse plano')+'</a></div>'}).join('');
+function cartoes(el,lista,precos,rotulo){const unico=rotulo==='mentoria';const dest=D.destaque||(rotulo==='plano'?'crescimento':'');
+  el.innerHTML=lista.map(p=>{const d=p.k===dest;const nome=unico?'a mentoria '+p.n.toLowerCase():'o plano '+p.n;
+    return '<div class="plano'+(d?' dest':'')+'">'+(d?'<span class="tag">'+(D.destaque?'Pensado pra você':'Mais escolhido')+'</span>':'')+'<h3>'+esc(p.n)+'</h3><span class="q">'+esc(p.q)+'</span><ul>'+p.it.map(i=>'<li>'+esc(i)+'</li>').join('')+(unico?'':'<li>Contrato de 3, 6 ou 12 meses</li>')+'</ul>'+
+      '<a class="btn'+(d?'':' sec')+'" target="_blank" rel="noopener" data-plano="'+p.k+'" href="'+linkZap('Oi! Vi a proposta da Brius e tenho interesse n'+nome+'. Pode me explicar como funciona e os valores?')+'">💛 Tenho interesse</a></div>'}).join('');
   el.querySelectorAll('[data-plano]').forEach(a=>a.addEventListener('click',()=>evento('escolha',a.dataset.plano)))}
-function pintar(){cartoes($('gPlanos'),PLANOS,D.precos,'plano');cartoes($('gMentoria'),MENTORIA,D.precos,'mentoria');
-  document.querySelectorAll('.dur button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===meses)))}
-document.querySelectorAll('.dur button').forEach(b=>b.onclick=()=>{meses=+b.dataset.m;pintar()});
+function pintar(){cartoes($('gPlanos'),PLANOS,D.precos,'plano');cartoes($('gMentoria'),MENTORIA,D.precos,'mentoria')}
 function video(id){const v=$('vid');if(!id){v.innerHTML='<div class="semvid">O vídeo chega já já 🎬</div>';return}
   const fixo=id.charAt(0)==='@';const fontes=fixo?['v/'+encodeURIComponent(id.slice(1))+'.mp4']:['v/'+encodeURIComponent(id)+'.mp4','https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)];let k=0,somLigado=false;
   const iframe=()=>{if(fixo){v.innerHTML='<div class="semvid">Não deu para carregar o vídeo agora. Desce a página que está tudo explicado 👇</div>';return}v.innerHTML='<button type="button" class="play" aria-label="Assistir ao vídeo" style="background-image:url(\'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800\')"><span></span><small>Toque para assistir</small></button>';
