@@ -638,9 +638,9 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
     <div class="abas" id="gAbas"></div>
     <div id="gDados"></div>
     <div id="gContratos"></div>
+    <div id="gConteudo"></div>
     <div id="gInd" hidden></div>
     <div id="gTrab" hidden></div>
-    <div id="gConteudo"></div>
   </section>
 
   <section class="acesso" id="telaCarregando"><span class="sp" aria-label="Carregando"></span></section>
@@ -807,7 +807,7 @@ function abrir(i,manterFiltro){
   g.fav=new Set(g.fav||[]);
   const favs=g.arquivos.filter(a=>g.fav.has(a.id));
   const tudo=document.createElement('button');tudo.className='btn';tudo.textContent='Baixar tudo';tudo.onclick=()=>abrirBaixarTudo(g);
-  $('gAcoes').appendChild(tudo);
+  if(g.arquivos.length||g.admin)$('gAcoes').appendChild(tudo);
   if(favs.length){const bf=document.createElement('button');bf.className='btn sec';bf.textContent='Baixar favoritas ('+favs.length+')';
     bf.onclick=()=>abrirBaixarTudo({evento:g.evento+' - favoritas',arquivos:g.arquivos.filter(a=>g.fav.has(a.id))});$('gAcoes').appendChild(bf)}
   if(!g.admin&&!g.leitura&&g.arquivos.length){const bi=document.createElement('button');bi.className='btn sec';bi.textContent='📖 Álbum ou quadro';bi.onclick=()=>pedirImpressao(g);$('gAcoes').appendChild(bi);
@@ -1611,7 +1611,7 @@ function mostrarLinkFamilia(r){const txt='Olha as fotos! 📸 '+r.link;
   $('famCop').onclick=async()=>{try{await navigator.clipboard.writeText(r.link);$('famCop').textContent='Copiado ✓'}catch(e){toast(r.link)}}}
 // ---- cliente: "Ache sua foto" para os convidados (quando a Brius ligou para o evento)
 function pintarAcheCliente(g){const c=$('gConteudo');if(!c||c.querySelector('.ache-card'))return;const a=g.ache;
-  c.insertAdjacentHTML('afterbegin','<div class="imp-card ache-card"><span class="ic">🤳</span><div><b>Seus convidados acham as fotos deles pela selfie</b><small>Mande o link no grupo do evento: cada convidado tira uma selfie e baixa só as fotos em que aparece.</small></div><div class="qr-bts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Achem as suas fotos do '+(a.nome||'evento')+' pela selfie! 📸 '+a.link)+'">Mandar no WhatsApp</a><button type="button" class="btn sec" data-ac="cop">Copiar link</button>'+(a.qr?'<button type="button" class="btn sec" data-ac="qr">Cartaz com QR</button>':'')+'</div></div>');
+  c.insertAdjacentHTML('afterbegin','<div class="imp-card ache-card"><span class="ic">🤳</span><div><b>Seus convidados acham as fotos deles pela selfie</b><small>Mande o link no grupo do evento: cada convidado tira uma selfie e baixa só as fotos em que aparece.'+(a.pronto===false?' <b>As fotos entram depois do evento</b>, mas o link e o QR já podem ser enviados.':'')+'</small></div><div class="qr-bts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Achem as suas fotos do '+(a.nome||'evento')+' pela selfie! 📸 '+a.link)+'">Mandar no WhatsApp</a><button type="button" class="btn sec" data-ac="cop">Copiar link</button>'+(a.qr?'<button type="button" class="btn sec" data-ac="qr">Cartaz com QR</button>':'')+'</div></div>');
   const k=c.querySelector('.ache-card');k.querySelector('[data-ac=cop]').onclick=async e=>{try{await navigator.clipboard.writeText(a.link);e.target.textContent='Copiado ✓'}catch(x){toast(a.link)}};
   const q=k.querySelector('[data-ac=qr]');if(q)q.onclick=async()=>{q.textContent='Gerando…';try{const u=await cartazQr({nome:a.nome,data:a.data},a.qr);const l=document.createElement('a');l.href=u;l.download='QR '+(a.nome||'evento')+'.png';document.body.appendChild(l);l.click();l.remove();q.textContent='Cartaz com QR'}catch(e){toast(e.message);q.textContent='Cartaz com QR'}}}
 // ---- admin: "Ache sua foto" para convidados de festa (evento privado com código, fotos copiadas da galeria)
