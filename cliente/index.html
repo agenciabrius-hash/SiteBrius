@@ -537,6 +537,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .ep-t{flex:1;min-width:0}.ep-t b{display:block;font-size:14px}.ep-t small{display:block;color:var(--muted-d);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ep-b{flex:none;padding:8px 11px;border:1px solid #4a443c;border-radius:10px;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.ep-b:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
 .ep-b{position:relative}.ep-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.pc-adm2 .pc-edit{grid-column:1/-1;color:var(--gold-soft);border-color:var(--gold)}
+.ep-av{display:flex!important;align-items:center;gap:8px;font-weight:600;margin:4px 0 8px}.ep-av input{width:18px;height:18px;accent-color:var(--gold)}
 .ep-l.nova{border-color:#7fc49a}.ep-l.nova small{color:#7fc49a}.ep-l.fora{opacity:.45}.ep-l.fora img{filter:grayscale(1)}
 .pc-adm2 .pc-data:hover{color:var(--gold-soft);border-color:var(--gold)}.pc-adm2 .pc-del:hover{color:#f0a28f;border-color:#f0a28f}
 .fx{background:var(--graphite);border:1px solid #3a352f;border-radius:18px;padding:16px;margin:18px 0}
@@ -1187,7 +1188,7 @@ function editarPost(g,p){
   const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs)+'</div>':'')+
     '<div class="ep">'+linhas+'</div>'+arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true)+
     '<label>Legenda<textarea name="leg" rows="6" maxlength="2200">'+escH(p.legenda||'')+'</textarea></label>'+
-    '<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
+    (g.propria?'':'<label class="ep-av"><input type="checkbox" name="avisar" checked> Avisar o cliente por e-mail que o post foi atualizado</label>')+'<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
     async(f,st)=>{
       const troca={},tirar=[];
       f.querySelectorAll('.ep-l').forEach(l=>{const i=+l.dataset.i,inp=l.querySelector('input');if(l.classList.contains('fora'))tirar.push(p.arquivos[i].id);else if(inp.files[0])troca[i]=inp.files[0]});
@@ -1202,8 +1203,8 @@ function editarPost(g,p){
         for(const fl of mais){n++;const nome=(m?m[1]+(prox++)+m[3]:b+' '+(prox++))+ext(fl);
           await subir(ult.pp,[fl],()=>nome,t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')))}}
       prog('Salvando…');
-      await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,legenda:mudouLeg?leg:undefined});
-      await admRecarregar('✏️ Post atualizado · o cliente vai ver “Nova versão”')},'Salvar alterações');
+      const j=await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,legenda:mudouLeg?leg:undefined,avisar:!!(f.avisar&&f.avisar.checked)});
+      await admRecarregar('✏️ Post atualizado'+(j.avisou?' · e-mail enviado para '+j.avisou:' · o cliente vai ver “Nova versão”'))},'Salvar alterações');
   f.querySelectorAll('.ep-l').forEach(l=>{const inp=l.querySelector('input'),im=l.querySelector('img'),sm=l.querySelector('small'),x=l.querySelector('.ep-x');
     if(p.arquivos.length<2)x.hidden=true;
     inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;l.classList.remove('fora');sm.textContent='Nova: '+fl.name;l.classList.add('nova');
