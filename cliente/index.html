@@ -533,6 +533,11 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .aval:hover{transform:translateY(-1px);border-color:var(--gold)}.aval .st{color:#f5c451;font-size:16px;letter-spacing:1px;white-space:nowrap}.aval b{display:block;font-size:14.5px}.aval small{color:var(--muted-d);font-size:12.5px}.aval .go{margin-left:auto;font:700 13px var(--body);color:var(--gold-soft);white-space:nowrap}
 @media(max-width:520px){.aval{flex-wrap:wrap}.aval .go{margin-left:0}}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.ep{display:grid;gap:8px;margin:0 0 12px}.ep-l{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #3a352f;border-radius:12px}.ep-l img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.ep-t{flex:1;min-width:0}.ep-t b{display:block;font-size:14px}.ep-t small{display:block;color:var(--muted-d);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-b{flex:none;padding:8px 11px;border:1px solid #4a443c;border-radius:10px;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.ep-b:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+.ep-b{position:relative}.ep-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.pc-adm2 .pc-edit{grid-column:1/-1;color:var(--gold-soft);border-color:var(--gold)}
+.ep-l.nova{border-color:#7fc49a}.ep-l.nova small{color:#7fc49a}.ep-l.fora{opacity:.45}.ep-l.fora img{filter:grayscale(1)}
 .pc-adm2 .pc-data:hover{color:var(--gold-soft);border-color:var(--gold)}.pc-adm2 .pc-del:hover{color:#f0a28f;border-color:#f0a28f}
 .fx{background:var(--graphite);border:1px solid #3a352f;border-radius:18px;padding:16px;margin:18px 0}
 .fx-h .btn{padding:9px 16px;font-size:13.5px}.fx-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.fx-h small{color:var(--muted-d);font-size:13px}.fx-h small b{color:var(--bone)}
@@ -1172,6 +1177,39 @@ async function baixarPost(p,b){const ext=a=>a.t==='video'?'mp4':'jpg';
     for(const f of fs){salvar(f,f.name);await new Promise(r=>setTimeout(r,700))}
     b.textContent=ANDROID?'✓ Salvo na galeria':'✓ Baixado';setTimeout(()=>{b.textContent=t0},4000)}
   catch(e){alert(e.message||'Não foi possível baixar agora.');b.textContent=t0}b.disabled=false}
+// Admin: trocar imagem/vídeo, tirar ou adicionar arquivos e mudar a legenda de um post.
+// Os arquivos novos vão para a mesma pasta do Drive com o mesmo nome; os antigos vão para a lixeira.
+// O post muda de versão e o cliente vê "Nova versão" para aprovar de novo.
+function editarPost(g,p){
+  const baseDe=n=>n.replace(/\.[^.]+$/,'');
+  const linhas=p.arquivos.map((a,i)=>'<div class="ep-l" data-i="'+i+'"><img src="'+thumb(a.id).replace('w600','w200')+'" alt=""><span class="ep-t"><b>'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+(p.arquivos.length>1?' '+(i+1):'')+'</b><small>Atual</small></span>'+
+    '<label class="ep-b">🔁 Trocar<input type="file" accept="image/*,video/*" class="ep-in"></label><button type="button" class="ep-b ep-x">🗑</button></div>').join('');
+  const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs)+'</div>':'')+
+    '<div class="ep">'+linhas+'</div>'+arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true)+
+    '<label>Legenda<textarea name="leg" rows="6" maxlength="2200">'+escH(p.legenda||'')+'</textarea></label>'+
+    '<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
+    async(f,st)=>{
+      const troca={},tirar=[];
+      f.querySelectorAll('.ep-l').forEach(l=>{const i=+l.dataset.i,inp=l.querySelector('input');if(l.classList.contains('fora'))tirar.push(p.arquivos[i].id);else if(inp.files[0])troca[i]=inp.files[0]});
+      const mais=[...f.mais.files],leg=f.leg.value,mudouLeg=leg.trim()!==(p.legenda||'').trim();
+      if(!Object.keys(troca).length&&!tirar.length&&!mais.length&&!mudouLeg)throw new Error('Nada foi alterado.');
+      if(tirar.length===p.arquivos.length&&!mais.length)throw new Error('O post precisa ficar com pelo menos uma imagem ou vídeo.');
+      if(p.arquivos.some(a=>!a.pp))throw new Error('Atualize a página (o painel ainda está com a versão antiga) e tente de novo.');
+      let n=0;const tot=Object.keys(troca).length+mais.length;const prog=t=>st&&st(t);
+      for(const i of Object.keys(troca)){const a=p.arquivos[i],fl=troca[i];n++;
+        await subir(a.pp,[fl],()=>baseDe(a.n)+ext(fl),t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')));tirar.push(a.id)}
+      if(mais.length){const ult=p.arquivos[p.arquivos.length-1],b=baseDe(ult.n),m=b.match(/^(.*?)(\d{1,2})(\)?)$/);let prox=m?+m[2]+1:2;
+        for(const fl of mais){n++;const nome=(m?m[1]+(prox++)+m[3]:b+' '+(prox++))+ext(fl);
+          await subir(ult.pp,[fl],()=>nome,t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')))}}
+      prog('Salvando…');
+      await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,legenda:mudouLeg?leg:undefined});
+      await admRecarregar('✏️ Post atualizado · o cliente vai ver “Nova versão”')},'Salvar alterações');
+  f.querySelectorAll('.ep-l').forEach(l=>{const inp=l.querySelector('input'),im=l.querySelector('img'),sm=l.querySelector('small'),x=l.querySelector('.ep-x');
+    if(p.arquivos.length<2)x.hidden=true;
+    inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;l.classList.remove('fora');sm.textContent='Nova: '+fl.name;l.classList.add('nova');
+      if(/^image\//.test(fl.type))im.src=URL.createObjectURL(fl)};
+    x.onclick=()=>{l.classList.toggle('fora');sm.textContent=l.classList.contains('fora')?'Vai sair do post':(inp.files[0]?'Nova: '+inp.files[0].name:'Atual');x.textContent=l.classList.contains('fora')?'↩':'🗑'}});
+}
 function cartao(g,p,n){
   const c=document.createElement('article');c.className='pc';c.dataset.k=p.k;c.style.animationDelay=Math.min(n*60,400)+'ms';
   const st=ST[p.status]||ST.Aguardando;let dt='Sem data';
@@ -1188,7 +1226,7 @@ function cartao(g,p,n){
     (p.status==='Aprovado'&&v?'<button type="button" class="pc-dl">⬇️ '+(p.arquivos.some(x=>x.t==='video')?(v>1?'Baixar os '+v+' arquivos':'Baixar o vídeo'):(v>1?'Baixar as '+v+' imagens':'Baixar a imagem'))+' no celular</button>':'')+
     (p.pub?'<a class="pc-pubok" href="'+escH(p.pub.link)+'" target="_blank" rel="noopener">📤 Publicado no Instagram em '+escH(p.pub.quando)+' · ver post ↗</a>':(g.admin&&g.igPub&&!p.pub&&p.data&&p.data>=hojeISO()?'<label class="pc-ag">🕒 '+(g.autopub?(p.status==='Aprovado'?'Sai sozinho em ':'Se aprovado, sai em '):'Horário de publicação · ')+p.data.split('-').reverse().slice(0,2).join('/')+' às <input type="time" class="pc-hora" value="'+escH(p.hora||g.horaPadrao||'18:00')+'" aria-label="Horário de publicação"></label>':'')+
     (g.admin&&g.igPub&&p.status==='Aprovado'?'<button type="button" class="pc-pub">📤 Publicar no Instagram agora</button>':''))+
-    (g.admin&&!g.propria?'<div class="pc-adm">👁️ Visualização da agência · quem aprova é o cliente</div>':g.leitura?'<div class="pc-adm">👁️ Só visualização · quem aprova é a cliente</div>':'')+'<button type="button" class="pc-sh" title="Gera um link que mostra só este post (sem aprovar nem ver os outros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar só este post</button>'+(g.admin&&!p.pub?'<div class="pc-adm2"><button type="button" class="pc-data">📅 Mudar data</button><button type="button" class="pc-del">🗑 Excluir post</button></div>':'')+'<div class="pc-ac"'+((g.admin&&!g.propria)||g.leitura?' hidden':'')+'><button class="ap'+(p.status==='Aprovado'?' feito':'')+'">'+(p.status==='Aprovado'?(p.pub?'✓ Aprovado':'✓ Aprovado · desfazer'):'✓ Aprovar')+'</button><button class="rf'+(p.status==='Refazer'?' feito':'')+'">'+(p.status==='Refazer'?'✎ Editar pedido':'✎ Pedir ajuste')+'</button></div>'+
+    (g.admin&&!g.propria?'<div class="pc-adm">👁️ Visualização da agência · quem aprova é o cliente</div>':g.leitura?'<div class="pc-adm">👁️ Só visualização · quem aprova é a cliente</div>':'')+'<button type="button" class="pc-sh" title="Gera um link que mostra só este post (sem aprovar nem ver os outros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar só este post</button>'+(g.admin&&!p.pub?'<div class="pc-adm2"><button type="button" class="pc-edit">✏️ Editar post</button><button type="button" class="pc-data">📅 Mudar data</button><button type="button" class="pc-del">🗑 Excluir post</button></div>':'')+'<div class="pc-ac"'+((g.admin&&!g.propria)||g.leitura?' hidden':'')+'><button class="ap'+(p.status==='Aprovado'?' feito':'')+'">'+(p.status==='Aprovado'?(p.pub?'✓ Aprovado':'✓ Aprovado · desfazer'):'✓ Aprovar')+'</button><button class="rf'+(p.status==='Refazer'?' feito':'')+'">'+(p.status==='Refazer'?'✎ Editar pedido':'✎ Pedir ajuste')+'</button></div>'+
     '<div class="pc-aj" hidden><textarea maxlength="1500" placeholder="O que precisa mudar? Ex.: trocar a foto da capa, corrigir o preço na arte, mudar a música do vídeo…"></textarea><div class="bts"><button class="cc">Cancelar</button><button class="env">Enviar pedido</button></div></div>'+
     (p.quando&&p.status!=='Aprovado'?'<span class="pc-q">Respondido em '+escH(p.quando)+'</span>':'')+'</div>';
   // carrossel
@@ -1221,6 +1259,7 @@ function cartao(g,p,n){
       salvandoFundo++;chamar({acao:'adm_postdata',ent:g.id,k:antes.k,data:nd}).finally(()=>salvandoFundo--).then(j=>{if(j.k){const velho=p.k;p.k=j.k;if(j.titulo)p.titulo=j.titulo;if(j.v)p.v=j.v;
           const el=document.querySelector('.pc[data-k="'+CSS.escape(velho)+'"]');if(el){const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2)}}toast('✓ Data salva no Drive')})
         .catch(x=>{Object.assign(p,antes);gsMes=mesAntes;const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2);toast('Não deu para mudar a data: '+x.message)})},'Salvar data');
+  const be=c.querySelector('.pc-edit');if(be)be.onclick=()=>editarPost(g,p);
   const bx=c.querySelector('.pc-del');if(bx)bx.onclick=()=>confirmar('Excluir este post?',itensConf([p])+'<p class="cf-dica">Os arquivos vão para a <b>lixeira do Google Drive</b> (dá para recuperar por 30 dias) e o post sai do calendário'+(g.propria?'':' do cliente')+'.</p>','🗑 Sim, excluir',
     async()=>{await chamar({acao:'adm_postexcluir',ent:g.id,k:p.k});await admRecarregar('🗑 Post excluído')});
   const hi=c.querySelector('.pc-hora');if(hi)hi.onchange=async()=>{const v=hi.value;hi.disabled=true;
