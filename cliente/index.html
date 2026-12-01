@@ -532,6 +532,43 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .aval{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(184,149,90,.16),var(--graphite));border:1px solid rgba(184,149,90,.45);color:var(--bone);text-decoration:none;transition:transform .15s,border-color .2s}
 .aval:hover{transform:translateY(-1px);border-color:var(--gold)}.aval .st{color:#f5c451;font-size:16px;letter-spacing:1px;white-space:nowrap}.aval b{display:block;font-size:14.5px}.aval small{color:var(--muted-d);font-size:12.5px}.aval .go{margin-left:auto;font:700 13px var(--body);color:var(--gold-soft);white-space:nowrap}
 @media(max-width:520px){.aval{flex-wrap:wrap}.aval .go{margin-left:0}}
+/* ---- Imóveis ---- */
+.imv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 10px}.imv-top b{font:700 20px var(--body);display:block}.imv-top small{color:var(--muted-d);font-size:13px}
+.imv-ac{display:flex;gap:8px}.imv-ac .btn{width:auto;padding:11px 16px;font-size:14px}
+.imv-dica{color:var(--muted-d);font-size:13.5px;line-height:1.5;margin:0 0 12px;background:var(--graphite);border:1px solid #3a352f;border-radius:12px;padding:10px 13px}
+.imv-f{margin:0 0 14px}
+.imv-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.imv-c{background:var(--graphite);border:1px solid #3a352f;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:gsEntra .35s both}
+.imv-capa{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:4/3;background:#24211d}.imv-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.imv-c:hover .imv-capa img{transform:scale(1.04)}
+.imv-sem{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted-d);font-size:13px}
+.imv-st{position:absolute;top:10px;left:10px;font:700 11px var(--body);letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#7fc49a;color:#10261a}.imv-st.res{background:#e6d3ae;color:#3a2c12}.imv-st.fim{background:#f0a28f;color:#3b1209}
+.imv-n{position:absolute;right:10px;bottom:10px;background:rgba(10,9,8,.72);color:#fff;font:600 12px var(--body);padding:4px 9px;border-radius:999px}
+.imv-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.imv-b h3{margin:0;font:700 17px var(--body);line-height:1.3}.imv-bai{margin:0;color:var(--muted-d);font-size:13px}
+.imv-pr{margin:2px 0}.imv-pr b{font:800 20px var(--body);color:var(--gold-soft)}.imv-pr b small{font-size:13px;font-weight:600}.imv-pr>small{display:block;color:var(--muted-d);font-size:12.5px;margin-top:2px}.imv-pr .sc{font-size:15px;color:var(--muted-d)}
+.imv-fi{display:flex;flex-wrap:wrap;gap:6px}.imv-fi span{font-size:12.5px;color:var(--muted-d);border:1px solid #3a352f;border-radius:999px;padding:4px 10px}.imv-fi b{color:var(--bone)}
+.imv-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}.imv-bt .btn{padding:11px 10px;font-size:13.5px}
+.imv-det[hidden],.imv-lb[hidden]{display:none}.imv-det{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.82);display:flex;justify-content:center;overflow:auto;padding:16px;animation:gsEntra .25s both}
+.imv-dc{background:var(--ink);border:1px solid #3a352f;border-radius:20px;width:min(100%,920px);height:max-content;margin:auto 0}
+.imv-dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--ink);border-bottom:1px solid #3a352f;border-radius:20px 20px 0 0}.imv-dh b{font:700 18px var(--body);display:block}.imv-dh small{color:var(--muted-d);font-size:13px}
+.imv-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid #3a352f;display:grid;place-items:center;color:var(--bone);flex:none}.imv-x:hover{border-color:var(--gold-soft)}
+.imv-db{padding:16px 18px 22px}.imv-db h4{font:700 15px var(--body);margin:20px 0 10px}
+.imv-acs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 14px}.imv-acs .btn{padding:12px 14px;font-size:14px}
+.imv-res{position:relative;background:var(--graphite);border:1px solid #3a352f;border-radius:16px;padding:16px}.imv-res .imv-st{position:static;display:inline-block;margin-bottom:6px}.imv-tx{color:var(--muted-d);font-size:13.5px;margin:2px 0 8px}
+.imv-it{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.imv-it span{font-size:13px;background:#2c2823;border-radius:8px;padding:5px 10px}.imv-it span::before{content:'✓ ';color:var(--gold-soft)}
+.imv-ds{color:var(--muted-d);font-size:14px;line-height:1.6;margin:12px 0 0}
+.imv-adm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.imv-adm button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px 14px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer}.imv-adm button:hover{color:var(--gold-soft);border-color:var(--gold)}.imv-adm #imvDel:hover{color:#f0a28f;border-color:#f0a28f}
+.imv-igs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.imv-ig{background:#fff;border-radius:14px;overflow:hidden}.imv-ig iframe{width:100%;height:560px;border:0;display:block}.imv-ig a{display:block;text-align:center;padding:9px;font:600 13px var(--body);color:#7A1C26;text-decoration:none}
+.imv-fh{display:flex;justify-content:space-between;align-items:center;gap:10px}.imv-fh .btn{width:auto;padding:9px 14px;font-size:13.5px;margin-top:10px}
+.imv-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.imv-gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#24211d;aspect-ratio:1}.imv-ft{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}.imv-ft img{width:100%;height:100%;object-fit:cover;display:block}
+.imv-gal figcaption{position:absolute;right:6px;bottom:6px;display:flex;gap:5px}.imv-gal figcaption button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,9,8,.75);color:#fff;font-size:14px;cursor:pointer}.imv-gal figcaption button.on{color:#e6d3ae}
+.imv-sub{position:absolute;left:6px;top:6px;background:rgba(10,9,8,.7);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imv-vd{display:grid;gap:8px}.imv-vd .btn{justify-content:space-between;padding:11px 14px;font-size:13.5px}.imv-vd small{color:var(--muted-d)}
+.imv-lb{position:fixed;inset:0;z-index:65;background:#000}.imv-lb .imv-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(0,0,0,.5)}
+.imv-lbt{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.imv-lbt::-webkit-scrollbar{display:none}.imv-lbt div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center}.imv-lbt img{max-width:100%;max-height:100%;object-fit:contain}
+.imv-lbn{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font:600 13px var(--body);background:rgba(0,0,0,.5);padding:5px 12px;border-radius:999px}
+.imv-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.imv-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:560px){.imv-5{grid-template-columns:repeat(3,1fr)}.imv-bt{grid-template-columns:1fr}}
+.am-b label small{color:var(--muted-d);font-weight:500}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
 .ep{display:grid;gap:8px;margin:0 0 12px}.ep-l{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #3a352f;border-radius:12px}.ep-l img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
 .ep-t{flex:1;min-width:0}.ep-t b{display:block;font-size:14px}.ep-t small{display:block;color:var(--muted-d);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -906,7 +943,7 @@ function abrirGestao(g){
     '<div>'+ig+'<h2>'+escH(m.nome||g.evento)+'</h2>'+(m.resp?'<p class="resp">'+escH(m.resp)+'</p>':'')+((tel||mail)?'<div class="mk-ct">'+tel+mail+'</div>':'')+'</div>'+
     '<div class="mk-prog"><div class="mk-anel" id="gsAnel"><span id="gsPct">0<small>aprovados</small></span></div><p id="gsResumo"></p></div></div>'+
     gsNavHtml(g)+
-    '<div class="gs-pan" data-p="mens"><div class="mens" id="gsMens" hidden></div></div><div class="gs-pan" data-p="grav"><div class="cap" id="gsCap" hidden></div></div>'+'<div class="gs-pan" data-p="rot"><div class="cap rot" id="gsRot"></div></div>'+(g.admin&&g.parPedidos?'<div class="gs-pan" data-p="ron"><div class="cap rec" id="gsRec"></div></div>':'')+
+    '<div class="gs-pan" data-p="mens"><div class="mens" id="gsMens" hidden></div></div><div class="gs-pan" data-p="grav"><div class="cap" id="gsCap" hidden></div></div>'+'<div class="gs-pan" data-p="rot"><div class="cap rot" id="gsRot"></div></div>'+(g.imov?'<div class="gs-pan" data-p="imov"><div class="imv" id="gsImov"></div></div>':'')+(g.admin&&g.parPedidos?'<div class="gs-pan" data-p="ron"><div class="cap rec" id="gsRec"></div></div>':'')+
     (g.admin?'<div class="gs-pan" data-p="auto"><div class="gs-auto"><p><b>🤖 Publicação automática</b><br><span id="gsAutoT"></span>'+(g.igPub&&!g.propria?'<span class="ig-corte">Posts que não saírem pelo site, a partir de <input type="date" id="gsCorte" value="'+escH(g.igCorte||'2026-12-01')+'">, aparecem como publicados pela cliente.</span>':'')+'</p><button type="button" class="sw" id="gsAuto" role="switch" aria-checked="'+!!g.autopub+'" aria-label="Publicação automática"></button></div></div>':'')+
     '<div class="gs-pan" data-p="posts"><div class="gs-bar"><div class="gs-f" id="gsF"></div><button class="btn gs-todos" id="gsTodos" hidden>✓ Aprovar todos os pendentes</button></div>'+
     '<div class="gs-cal"><div class="gs-cal-h"><button type="button" id="gsAnt" aria-label="Mês anterior">‹</button><b id="gsMesT"></b><button type="button" id="gsProx" aria-label="Próximo mês">›</button></div><div class="gs-gr" id="gsGr"></div></div>'+
@@ -1007,11 +1044,12 @@ function escolherCapt(g){const C=g.capt;const disp={};(C.disp||[]).forEach(x=>di
 }
 // ---- seções do calendário (botões no topo para não ficar tudo empilhado)
 let gsSec='posts';
-function gsNavHtml(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.admin)it.push(['auto','🤖','Publicação']);
+function gsNavHtml(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.imov)it.splice(1,0,['imov','🏠','Imóveis']);if(g.admin)it.push(['auto','🤖','Publicação']);
   return '<nav class="gs-nav" id="gsNav" aria-label="Seções">'+it.filter(([k])=>k!=='grav'||g.capt).filter(([k])=>k!=='mens'||(!g.propria&&(g.mensalidade||g.admin))).map(([k,i,t])=>'<button type="button" data-p="'+k+'" aria-pressed="false"><span class="ic">'+i+'</span>'+t+'<i class="bd" hidden></i></button>').join('')+'<span class="ind"></span></nav>'}
 function gsIr(p,rolar){const nav=$('gsNav');if(!nav)return;if(!nav.querySelector('[data-p="'+p+'"]'))p='posts';gsSec=p;
   document.querySelectorAll('.gs-pan').forEach(x=>{const on=x.dataset.p===p;if(on&&x.hidden){x.hidden=false;x.classList.remove('entra');void x.offsetWidth;x.classList.add('entra')}else x.hidden=!on});
   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));gsInd();
+  if(p==='imov'){const g=galerias[atual];if(g&&g.imov)abrirImoveis(g)}
   if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
 function gsInd(){const nav=$('gsNav');if(!nav)return;const b=nav.querySelector('[aria-pressed="true"]'),i=nav.querySelector('.ind');if(b&&i){i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';
   const r=b.offsetLeft-nav.scrollLeft;if(r<0||r+b.offsetWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}}
@@ -1027,6 +1065,101 @@ addEventListener('resize',()=>gsInd());
 // ---- roteiros da gravação (gestão): a Brius coloca, a cliente aprova; PDF com os links
 const igEmbed=u=>{const m=String(u||'').match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i);return m?'https://www.instagram.com/'+(m[1].toLowerCase()==='p'?'p':'reel')+'/'+m[2]+'/embed':''};
 const diaPost=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')};
+// ---- Imóveis (corretores): cada pasta do Drive = 1 imóvel + ficha na planilha.
+// O link para o cliente final (../imovel/?i=TOKEN) mostra só fotos, valor e ficha, na identidade da corretora.
+const IMV={};
+const imvR=v=>{v=String(v||'').trim();if(!v)return'';if(!/^[R$\s\d.,]+$/.test(v))return escH(v);const n=parseFloat(v.replace(/[^\d,]/g,'').replace(',','.'));return n>0?'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2}):escH(v)};
+const imvLink=o=>new URL('../imovel/?i='+o.token,location.href).href;
+const imvTh=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+(w||600);
+const imvSt=o=>o.status||'Disponível';
+const imvStC=s=>({'Disponível':'ok','Reservado':'res','Vendido':'fim','Alugado':'fim'}[s]||'ok');
+const imvPreco=o=>{const v=imvR(o.venda),a=imvR(o.aluguel);return v&&a?'<b>'+v+'</b><small>ou '+a+'/mês de aluguel</small>':v?'<b>'+v+'</b>':a?'<b>'+a+'<small>/mês</small></b>':'<b class="sc">Valor sob consulta</b>'};
+const imvFicha=o=>[[o.area,'m²'],[o.quartos,+o.quartos===1?'quarto':'quartos'],[o.suites,+o.suites===1?'suíte':'suítes'],[o.banheiros,+o.banheiros===1?'banheiro':'banheiros'],[o.vagas,+o.vagas===1?'vaga':'vagas']].filter(x=>x[0]).map(x=>'<span><b>'+escH(x[0])+'</b> '+x[1]+'</span>').join('');
+const imvIgs=o=>String(o.instagram||'').split(/\s+/).map(u=>u.trim()).filter(u=>igEmbed(u));
+async function imvCopiar(o){const l=imvLink(o);try{await navigator.clipboard.writeText(l);toast('🔗 Link copiado · é só colar na conversa com o cliente')}catch(e){prompt('Copie o link do imóvel:',l)}}
+async function abrirImoveis(g,renovar){IMV.g=g;const box=$('gsImov');if(!box)return;
+  if(IMV.lista&&IMV.ent===g.id&&!renovar){pintarImoveis();return}
+  if(!IMV.lista||IMV.ent!==g.id)box.innerHTML='<p class="vazio">Carregando os imóveis do Drive…</p>';
+  try{const j=await chamar({acao:'imoveis',op:'lista',ent:g.id,renovar:!!renovar});IMV.lista=j.imoveis||[];IMV.whats=j.whats||'';IMV.ent=g.id;pintarImoveis();if(renovar)toast('✓ Imóveis atualizados do Drive')}
+  catch(e){box.innerHTML='<p class="vazio">'+escH(e.message)+' <button type="button" class="lk" id="imvTenta">Tentar de novo</button></p>';$('imvTenta').onclick=()=>abrirImoveis(g,true)}}
+function pintarImoveis(){const g=IMV.g,L=IMV.lista||[],box=$('gsImov');if(!box)return;
+  const n=s=>L.filter(o=>imvSt(o)===s).length;const f=IMV.f||'todos';
+  const vis=L.filter(o=>f==='todos'||imvSt(o)===f||(f==='Vendido'&&imvSt(o)==='Alugado'));
+  box.innerHTML='<div class="imv-top"><div><b>🏠 Imóveis</b><small>'+L.length+' imóve'+(L.length===1?'l':'is')+' · '+n('Disponível')+' disponíve'+(n('Disponível')===1?'l':'is')+(n('Reservado')?' · '+n('Reservado')+' reservado'+(n('Reservado')>1?'s':''):'')+(n('Vendido')+n('Alugado')?' · '+(n('Vendido')+n('Alugado'))+' vendido'+(n('Vendido')+n('Alugado')>1?'s':'')+'/alugado'+(n('Vendido')+n('Alugado')>1?'s':''):'')+'</small></div>'+
+    '<div class="imv-ac">'+(g.admin?'<button type="button" class="btn" id="imvNovo">+ Novo imóvel</button>':'')+'<button type="button" class="btn sec" id="imvAtu" title="Puxa de novo as pastas e fotos do Drive">↻ Atualizar</button></div></div>'+
+    '<p class="imv-dica">Toque em <b>🔗 Copiar link</b> para mandar ao seu cliente. Ele vê só as fotos, o valor e a ficha do imóvel, com um botão para falar com você no WhatsApp.</p>'+
+    (L.length?'<div class="gs-f imv-f">'+[['todos','Todos',L.length],['Disponível','Disponíveis',n('Disponível')],['Reservado','Reservados',n('Reservado')],['Vendido','Vendidos/alugados',n('Vendido')+n('Alugado')]].filter(x=>x[0]==='todos'||x[2]).map(([k,t,c])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(f===k)+'">'+t+' ('+c+')</button>').join('')+'</div>':'')+
+    '<div class="imv-gr">'+(vis.length?vis.map(o=>'<article class="imv-c" data-p="'+escH(o.pasta)+'"><button type="button" class="imv-capa" data-ver>'+(o.capa?'<img src="'+imvTh(o.capa,800)+'" alt="" loading="lazy">':'<span class="imv-sem">Sem fotos ainda</span>')+
+      '<span class="imv-st '+imvStC(imvSt(o))+'">'+escH(imvSt(o))+'</span><span class="imv-n">📷 '+o.fotos.length+(imvIgs(o).length?' · ▶ '+imvIgs(o).length:'')+'</span></button>'+
+      '<div class="imv-b"><h3>'+escH(o.titulo||o.pastaNome)+'</h3>'+((o.tipo||o.bairro)?'<p class="imv-bai">'+escH([o.tipo,o.bairro].filter(Boolean).join(' · '))+'</p>':'')+'<p class="imv-pr">'+imvPreco(o)+'</p>'+(imvFicha(o)?'<div class="imv-fi">'+imvFicha(o)+'</div>':'')+
+      '<div class="imv-bt"><button type="button" class="btn imv-cp">🔗 Copiar link</button><button type="button" class="btn sec" data-ver>Ver imóvel</button></div></div></article>').join(''):'<p class="vazio">'+(L.length?'Nenhum imóvel neste filtro.':'Nenhum imóvel ainda.'+(g.admin?' Crie uma pasta dentro da pasta de imóveis no Drive ou toque em “+ Novo imóvel”.':''))+'</p>')+'</div>';
+  box.querySelectorAll('.imv-f [data-f]').forEach(b=>b.onclick=()=>{IMV.f=b.dataset.f;pintarImoveis()});
+  $('imvAtu').onclick=()=>{$('imvAtu').disabled=true;abrirImoveis(g,true)};
+  if($('imvNovo'))$('imvNovo').onclick=()=>imvForm(null);
+  box.querySelectorAll('.imv-c').forEach(c=>{const o=L.find(x=>x.pasta===c.dataset.p);c.querySelector('.imv-cp').onclick=()=>imvCopiar(o);c.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verImovel(o))});
+}
+function verImovel(o){const g=IMV.g;let d=$('imvDet');
+  if(!d){d=document.createElement('div');d.id='imvDet';d.className='imv-det';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d)}
+  const igs=imvIgs(o),link=imvLink(o),fs=o.fotos||[];
+  const itens=String(o.itens||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);
+  d.innerHTML='<div class="imv-dc"><div class="imv-dh"><div><b>'+escH(o.titulo||o.pastaNome)+'</b><small>'+escH([o.tipo,o.bairro].filter(Boolean).join(' · '))+'</small></div><button type="button" class="imv-x" aria-label="Fechar">✕</button></div><div class="imv-db">'+
+    '<div class="imv-acs"><button type="button" class="btn" id="imvCp">🔗 Copiar link para o cliente</button><a class="btn sec" href="https://wa.me/?text='+encodeURIComponent((o.titulo||'Imóvel')+'\n'+link)+'" target="_blank" rel="noopener">💬 Enviar no WhatsApp</a><a class="btn sec" href="'+escH(link)+'" target="_blank" rel="noopener">👁️ Ver como o cliente vê</a></div>'+
+    '<div class="imv-res"><span class="imv-st '+imvStC(imvSt(o))+'">'+escH(imvSt(o))+'</span><p class="imv-pr">'+imvPreco(o)+'</p>'+((o.cond||o.iptu)?'<p class="imv-tx">'+[o.cond?'Condomínio '+imvR(o.cond)+'/mês':'',o.iptu?'IPTU '+imvR(o.iptu)+'/mês':''].filter(Boolean).join(' · ')+'</p>':'')+(imvFicha(o)?'<div class="imv-fi">'+imvFicha(o)+'</div>':'')+
+      (itens.length?'<div class="imv-it">'+itens.map(x=>'<span>'+escH(x)+'</span>').join('')+'</div>':'')+(o.descricao?'<p class="imv-ds">'+escH(o.descricao).replace(/\n/g,'<br>')+'</p>':'')+
+      (g.admin&&!(o.venda||o.aluguel||o.quartos)?'<p class="imv-dica">⚠️ A ficha ainda está vazia. Toque em “✏️ Editar ficha” para colocar valor, quartos e o que o imóvel tem.</p>':'')+'</div>'+
+    (g.admin?'<div class="imv-adm"><button type="button" id="imvEd">✏️ Editar ficha e vídeos</button><button type="button" id="imvFt">📷 Adicionar fotos</button><button type="button" id="imvDel">🗑 Excluir imóvel</button></div>':'')+
+    (igs.length?'<h4>▶ Vídeos do Instagram</h4><div class="imv-igs">'+igs.map(u=>'<div class="imv-ig"><iframe src="'+escH(igEmbed(u))+'" loading="lazy" allowfullscreen scrolling="no" title="Vídeo do imóvel"></iframe><a href="'+escH(u)+'" target="_blank" rel="noopener">Abrir no Instagram ↗</a></div>').join('')+'</div>':'')+
+    '<div class="imv-fh"><h4>📷 Fotos ('+fs.length+')</h4>'+(fs.length?'<button type="button" class="btn sec" id="imvBx">⬇ Baixar todas</button>':'')+'</div>'+
+    (fs.length?'<div class="imv-gal">'+fs.map((f,i)=>'<figure data-i="'+i+'"><button type="button" class="imv-ft" aria-label="Ampliar foto '+(i+1)+'"><img src="'+imvTh(f.id,600)+'" alt="" loading="lazy"></button>'+(f.sub?'<span class="imv-sub">'+escH(f.sub)+'</span>':'')+
+      '<figcaption><button type="button" data-bx="'+i+'" title="Baixar esta foto">⬇</button>'+(g.admin?'<button type="button" data-capa="'+escH(f.id)+'" title="Usar como capa"'+(f.id===o.capa?' class="on"':'')+'>'+(f.id===o.capa?'★':'☆')+'</button><button type="button" data-tira="'+escH(f.id)+'" title="Tirar foto">🗑</button>':'')+'</figcaption></figure>').join('')+'</div>':'<p class="vazio">Nenhuma foto na pasta deste imóvel ainda.</p>')+
+    ((o.videos||[]).length?'<h4>🎬 Vídeos no Drive ('+o.videos.length+')</h4><div class="imv-vd">'+o.videos.map((v,i)=>'<button type="button" class="btn sec" data-vd="'+i+'">⬇ '+escH(v.n)+' <small>'+MB(v.s||0)+'</small></button>').join('')+'</div>':'')+
+    '</div></div>';
+  d.hidden=false;document.body.style.overflow='hidden';
+  const fechar=()=>{d.hidden=true;document.body.style.overflow=''};d.querySelector('.imv-x').onclick=fechar;d.onclick=e=>{if(e.target===d)fechar()};
+  d.onkeydown=e=>{if(e.key==='Escape')fechar()};
+  $('imvCp').onclick=()=>imvCopiar(o);
+  const arq=f=>({id:f.id,t:f.t||'foto',n:f.n,s:f.s});
+  if($('imvBx'))$('imvBx').onclick=e=>baixarPost({titulo:o.titulo,arquivos:fs.map(arq)},e.currentTarget);
+  d.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>baixarPost({titulo:o.titulo,arquivos:[arq(fs[+b.dataset.bx])]},b));
+  d.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>baixarPost({titulo:o.titulo,arquivos:[arq(o.videos[+b.dataset.vd])]},b));
+  d.querySelectorAll('.imv-ft').forEach(b=>b.onclick=()=>imvLb(fs,+b.closest('figure').dataset.i));
+  if(!g.admin)return;
+  $('imvEd').onclick=()=>imvForm(o);
+  $('imvFt').onclick=()=>{const f=modal('📷 Adicionar fotos',arqCampo('fotos','Fotos ou vídeos do imóvel',true,'image/*,video/*')+'<p class="am-dica">Vão para a pasta “'+escH(o.pastaNome)+'” no Drive.</p>',async(f,st)=>{const fl=[...f.fotos.files];if(!fl.length)throw new Error('Escolha as fotos.');
+      await subir(o.pasta,fl,null,st);await chamar({acao:'imoveis',op:'fotos_ok',ent:g.id,pasta:o.pasta});await imvRecarregar(o.pasta);toast('📷 '+fl.length+' arquivo'+(fl.length>1?'s':'')+' adicionado'+(fl.length>1?'s':''))},'Enviar')};
+  $('imvDel').onclick=()=>confirmar('Excluir este imóvel?','<p class="cf-dica"><b>'+escH(o.titulo||o.pastaNome)+'</b> sai do site e a pasta dele vai para a <b>lixeira do Google Drive</b> (dá para recuperar por 30 dias). O link que já foi enviado para clientes para de funcionar.</p>','🗑 Sim, excluir',async()=>{
+      await chamar({acao:'imoveis',op:'excluir',ent:g.id,pasta:o.pasta});fechar();IMV.lista=IMV.lista.filter(x=>x.pasta!==o.pasta);pintarImoveis();toast('🗑 Imóvel excluído')});
+  d.querySelectorAll('[data-capa]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await chamar({acao:'imoveis',op:'salvar',ent:g.id,pasta:o.pasta,dados:{capa:b.dataset.capa}});o.capa=b.dataset.capa;verImovel(o);pintarImoveis();toast('★ Capa trocada')}catch(e){toast(e.message);b.disabled=false}});
+  d.querySelectorAll('[data-tira]').forEach(b=>b.onclick=()=>confirmar('Tirar esta foto?','<p class="cf-dica">A foto vai para a lixeira do Google Drive (dá para recuperar por 30 dias).</p>','🗑 Tirar foto',async()=>{
+      await chamar({acao:'imoveis',op:'tirar_foto',ent:g.id,pasta:o.pasta,id:b.dataset.tira});o.fotos=o.fotos.filter(x=>x.id!==b.dataset.tira);if(o.capa===b.dataset.tira)o.capa=o.fotos[0]?o.fotos[0].id:'';verImovel(o);pintarImoveis();toast('🗑 Foto retirada')}));
+}
+async function imvRecarregar(pasta){await abrirImoveis(IMV.g,true);const o=(IMV.lista||[]).find(x=>x.pasta===pasta);if(o&&$('imvDet')&&!$('imvDet').hidden)verImovel(o)}
+function imvLb(fs,i){let lb=$('imvLb');if(!lb){lb=document.createElement('div');lb.id='imvLb';lb.className='imv-lb';document.body.appendChild(lb)}
+  lb.innerHTML='<button type="button" class="imv-x" aria-label="Fechar">✕</button><div class="imv-lbt">'+fs.map(f=>'<div><img src="'+imvTh(f.id,1600)+'" alt="" loading="lazy"></div>').join('')+'</div><span class="imv-lbn"></span>';
+  lb.hidden=false;const t=lb.querySelector('.imv-lbt'),nn=lb.querySelector('.imv-lbn');const pos=()=>{nn.textContent=(Math.round(t.scrollLeft/t.clientWidth)+1)+' / '+fs.length};
+  requestAnimationFrame(()=>{t.scrollLeft=i*t.clientWidth;pos()});t.onscroll=pos;
+  lb.querySelector('.imv-x').onclick=()=>{lb.hidden=true}}
+function imvForm(o){const g=IMV.g,v=k=>escH(o?o[k]||'':'');
+  const sel=(n,rot,ops,val)=>'<label>'+rot+'<select name="'+n+'">'+ops.map(x=>'<option'+(x===val?' selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+  const dois=(a,b)=>'<div class="imv-2">'+a+b+'</div>';
+  const f=modal(o?'✏️ Editar imóvel':'🏠 Novo imóvel',campo('titulo','Nome do imóvel (vira o nome da pasta no Drive)','text',' required maxlength="120" value="'+v('titulo')+'" placeholder="Ex.: Casa na Vila Invernada"')+
+    dois(sel('tipo','Tipo',['','Apartamento','Casa','Sobrado','Cobertura','Studio','Terreno','Comercial'],o?o.tipo:''),campo('bairro','Bairro','text',' maxlength="80" value="'+v('bairro')+'"'))+
+    dois(sel('finalidade','Para',['Venda','Aluguel','Venda e aluguel'],o?o.finalidade||'Venda':'Venda'),sel('status','Situação',['Disponível','Reservado','Vendido','Alugado'],o?imvSt(o):'Disponível'))+
+    dois(campo('venda','Valor de venda (R$)','text',' inputmode="decimal" value="'+v('venda')+'" placeholder="1.080.000"'),campo('aluguel','Aluguel por mês (R$)','text',' inputmode="decimal" value="'+v('aluguel')+'"'))+
+    dois(campo('cond','Condomínio (R$/mês)','text',' inputmode="decimal" value="'+v('cond')+'"'),campo('iptu','IPTU (R$/mês)','text',' inputmode="decimal" value="'+v('iptu')+'"'))+
+    '<div class="imv-5">'+campo('area','Área (m²)','text',' inputmode="decimal" value="'+v('area')+'"')+campo('quartos','Quartos','number',' min="0" value="'+v('quartos')+'"')+campo('suites','Suítes','number',' min="0" value="'+v('suites')+'"')+campo('banheiros','Banheiros','number',' min="0" value="'+v('banheiros')+'"')+campo('vagas','Vagas','number',' min="0" value="'+v('vagas')+'"')+'</div>'+
+    '<label>O que o imóvel tem <small>(um por linha)</small><textarea name="itens" rows="4" maxlength="2000" placeholder="Área gourmet com churrasqueira&#10;Quintal&#10;Armários planejados">'+v('itens')+'</textarea></label>'+
+    '<label>Descrição<textarea name="descricao" rows="4" maxlength="3000">'+v('descricao')+'</textarea></label>'+
+    '<label>Vídeos do Instagram <small>(cole os links, um por linha · aparecem só para a corretora, não no link do cliente)</small><textarea name="instagram" rows="3" maxlength="2000" placeholder="https://www.instagram.com/reel/...">'+v('instagram')+'</textarea></label>'+
+    (o?'':arqCampo('fotos','Fotos do imóvel (opcional)',true,'image/*,video/*')),
+    async(f,st)=>{const dados={};['titulo','tipo','bairro','finalidade','status','venda','aluguel','cond','iptu','area','quartos','suites','banheiros','vagas','itens','descricao','instagram'].forEach(k=>dados[k]=f[k].value.trim());
+      if(!dados.titulo)throw new Error('Coloque o nome do imóvel.');
+      const ruins=dados.instagram.split(/\s+/).filter(u=>u&&!igEmbed(u));if(ruins.length)throw new Error('Este link não é de um post/reel do Instagram: '+ruins[0]);
+      if(o){await chamar({acao:'imoveis',op:'salvar',ent:g.id,pasta:o.pasta,dados:dados});Object.assign(o,dados);pintarImoveis();if($('imvDet')&&!$('imvDet').hidden)verImovel(o);toast('✓ Imóvel salvo');return}
+      st&&st('Criando a pasta no Drive…');const j=await chamar({acao:'imoveis',op:'novo',ent:g.id,titulo:dados.titulo,dados:dados});
+      const fl=[...f.fotos.files];if(fl.length){await subir(j.pasta,fl,null,st);await chamar({acao:'imoveis',op:'fotos_ok',ent:g.id,pasta:j.pasta})}
+      await abrirImoveis(g,true);toast('🏠 Imóvel criado')},o?'Salvar':'Criar imóvel');
+}
 function pintarRoteiros(g){const box=$('gsRot');if(!box)return;const L=g.roteiros||[];const hj=hojeISO();const brD=d=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})};
   const dias=[...new Set(L.map(r=>r.data))].sort();const prox=g.capt&&(g.capt.minhas||[]).filter(x=>x.data>=hj&&x.status!=='Sem gravação').map(x=>x.data).sort()[0];
   const cli=!g.admin,pode=cli&&!VER&&!g.leitura;
