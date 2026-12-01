@@ -567,6 +567,12 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .imv-lb{position:fixed;inset:0;z-index:65;background:#000}.imv-lb .imv-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(0,0,0,.5)}
 .imv-lbt{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.imv-lbt::-webkit-scrollbar{display:none}.imv-lbt div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center}.imv-lbt img{max-width:100%;max-height:100%;object-fit:contain}
 .imv-lbn{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font:600 13px var(--body);background:rgba(0,0,0,.5);padding:5px 12px;border-radius:999px}
+.imv-cola{background:var(--graphite);border:1px dashed var(--gold);border-radius:14px;padding:12px;margin:0 0 14px}.imv-cola .btn{width:100%;margin-top:6px}.imv-colam{font-size:13.5px;line-height:1.5;margin:8px 0 0;color:var(--bone)}.imv-colam b{color:var(--gold-soft)}
+.imv-pre{outline:2px solid #7fc49a;outline-offset:1px;transition:outline-color 1s}
+.imv-vit{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#2a2018,#1c1915);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 14px}.imv-vit b{display:block;font-size:15px}.imv-vit small{color:var(--muted-d);font-size:12.5px;line-height:1.5;display:block;max-width:520px}
+.imv-vw{position:absolute;left:10px;bottom:10px;background:rgba(10,9,8,.72);color:#fff;font:600 12px var(--body);padding:4px 9px;border-radius:999px}
+.imv-sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.imv-st2{background:#2c2823;border-radius:12px;padding:10px 12px}.imv-st2 b{display:block;font:800 24px var(--body);color:var(--gold-soft)}.imv-st2 small{color:var(--muted-d);font-size:12.5px}
+.imv-tb{width:100%;border-collapse:collapse;font-size:13.5px}.imv-tb th{text-align:left;color:var(--muted-d);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid #3a352f}.imv-tb td{padding:7px 4px;border-bottom:1px solid #2c2823}.imv-tb td+td,.imv-tb th+th{text-align:center;width:72px}
 .imv-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.imv-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:560px){.imv-5{grid-template-columns:repeat(3,1fr)}.imv-bt{grid-template-columns:1fr}}
 .am-b label small{color:var(--muted-d);font-weight:500}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
@@ -1069,7 +1075,14 @@ const diaPost=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return x.toLoca
 // O link para o cliente final (../imovel/?i=TOKEN) mostra só fotos, valor e ficha, na identidade da corretora.
 const IMV={};
 const imvR=v=>{v=String(v||'').trim();if(!v)return'';if(!/^[R$\s\d.,]+$/.test(v))return escH(v);const n=parseFloat(v.replace(/[^\d,]/g,'').replace(',','.'));return n>0?'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2}):escH(v)};
-const imvLink=o=>new URL('../imovel/?i='+o.token,location.href).href;
+const imvOrig=()=>{const g=IMV.g||{};return g.admin?'agencia':g.parceiro?'trafego':'corretora'};
+const imvLink=(o,orig)=>new URL('../imovel/?i='+o.token+'&o='+(orig||imvOrig()),location.href).href;
+const imvVitLink=orig=>new URL('../imovel/?v='+IMV.vitrine+'&o='+(orig||imvOrig()),location.href).href;
+const IMV_ORIG={corretora:'Link enviado pela corretora',trafego:'Anúncios (tráfego)',vitrine:'Pela vitrine',agencia:'Link da agência',link:'Outros'};
+const imvSoma=(st,k)=>Object.values((st||{})[k]||{}).reduce((a,b)=>a+b,0);
+const imvStatsHtml=st=>{const ks=[...new Set(Object.keys((st||{}).v||{}).concat(Object.keys((st||{}).c||{})))];if(!ks.length)return '<p class="imv-dica" style="margin:0">Ainda ninguém abriu o link deste imóvel.</p>';
+  return '<div class="imv-sts"><div class="imv-st2"><b>'+imvSoma(st,'v')+'</b><small>aberturas do link</small></div><div class="imv-st2"><b>'+imvSoma(st,'c')+'</b><small>tocaram em “Quero visitar”</small></div></div>'+
+  '<table class="imv-tb"><tr><th>De onde veio</th><th>Abriram</th><th>WhatsApp</th></tr>'+ks.sort((a,b)=>((st.v||{})[b]||0)-((st.v||{})[a]||0)).map(k=>'<tr><td>'+escH(IMV_ORIG[k]||k)+'</td><td>'+((st.v||{})[k]||0)+'</td><td>'+((st.c||{})[k]||0)+'</td></tr>').join('')+'</table>'+(st.u?'<p class="imv-dica" style="margin:8px 0 0">Última atividade: '+new Date(st.u).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</p>':'')};
 const imvTh=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+(w||600);
 const imvSt=o=>o.status||'Disponível';
 const imvStC=s=>({'Disponível':'ok','Reservado':'res','Vendido':'fim','Alugado':'fim'}[s]||'ok');
@@ -1080,7 +1093,7 @@ async function imvCopiar(o){const l=imvLink(o);try{await navigator.clipboard.wri
 async function abrirImoveis(g,renovar){IMV.g=g;const box=$('gsImov');if(!box)return;
   if(IMV.lista&&IMV.ent===g.id&&!renovar){pintarImoveis();return}
   if(!IMV.lista||IMV.ent!==g.id)box.innerHTML='<p class="vazio">Carregando os imóveis do Drive…</p>';
-  try{const j=await chamar({acao:'imoveis',op:'lista',ent:g.id,renovar:!!renovar});IMV.lista=j.imoveis||[];IMV.whats=j.whats||'';IMV.ent=g.id;pintarImoveis();if(renovar)toast('✓ Imóveis atualizados do Drive')}
+  try{const j=await chamar({acao:'imoveis',op:'lista',ent:g.id,renovar:!!renovar});IMV.lista=j.imoveis||[];IMV.whats=j.whats||'';IMV.vitrine=j.vitrine||'';IMV.vitStats=j.vitStats||{};IMV.podeEditar=!!j.podeEditar;IMV.ent=g.id;pintarImoveis();if(renovar)toast('✓ Imóveis atualizados do Drive')}
   catch(e){box.innerHTML='<p class="vazio">'+escH(e.message)+' <button type="button" class="lk" id="imvTenta">Tentar de novo</button></p>';$('imvTenta').onclick=()=>abrirImoveis(g,true)}}
 function pintarImoveis(){const g=IMV.g,L=IMV.lista||[],box=$('gsImov');if(!box)return;
   const n=s=>L.filter(o=>imvSt(o)===s).length;const f=IMV.f||'todos';
@@ -1088,12 +1101,14 @@ function pintarImoveis(){const g=IMV.g,L=IMV.lista||[],box=$('gsImov');if(!box)r
   box.innerHTML='<div class="imv-top"><div><b>🏠 Imóveis</b><small>'+L.length+' imóve'+(L.length===1?'l':'is')+' · '+n('Disponível')+' disponíve'+(n('Disponível')===1?'l':'is')+(n('Reservado')?' · '+n('Reservado')+' reservado'+(n('Reservado')>1?'s':''):'')+(n('Vendido')+n('Alugado')?' · '+(n('Vendido')+n('Alugado'))+' vendido'+(n('Vendido')+n('Alugado')>1?'s':'')+'/alugado'+(n('Vendido')+n('Alugado')>1?'s':''):'')+'</small></div>'+
     '<div class="imv-ac">'+(g.admin?'<button type="button" class="btn" id="imvNovo">+ Novo imóvel</button>':'')+'<button type="button" class="btn sec" id="imvAtu" title="Puxa de novo as pastas e fotos do Drive">↻ Atualizar</button></div></div>'+
     '<p class="imv-dica">Toque em <b>🔗 Copiar link</b> para mandar ao seu cliente. Ele vê só as fotos, o valor e a ficha do imóvel, com um botão para falar com você no WhatsApp.</p>'+
+    (IMV.vitrine?'<div class="imv-vit"><div><b>🏪 Vitrine: todos os disponíveis num link só</b><small>Para a bio do Instagram ou para quem pergunta “o que você tem aí?”. Vendidos e reservados saem sozinhos.'+(imvSoma(IMV.vitStats,'v')?' · 👁 '+imvSoma(IMV.vitStats,'v')+' aberturas · 💬 '+imvSoma(IMV.vitStats,'c')+' no WhatsApp':'')+'</small></div><div class="imv-ac"><button type="button" class="btn" id="imvVitCp">🔗 Copiar link da vitrine</button><a class="btn sec" href="'+escH(imvVitLink('previa'))+'" target="_blank" rel="noopener">👁️ Ver</a></div></div>':'')+
     (L.length?'<div class="gs-f imv-f">'+[['todos','Todos',L.length],['Disponível','Disponíveis',n('Disponível')],['Reservado','Reservados',n('Reservado')],['Vendido','Vendidos/alugados',n('Vendido')+n('Alugado')]].filter(x=>x[0]==='todos'||x[2]).map(([k,t,c])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(f===k)+'">'+t+' ('+c+')</button>').join('')+'</div>':'')+
     '<div class="imv-gr">'+(vis.length?vis.map(o=>'<article class="imv-c" data-p="'+escH(o.pasta)+'"><button type="button" class="imv-capa" data-ver>'+(o.capa?'<img src="'+imvTh(o.capa,800)+'" alt="" loading="lazy">':'<span class="imv-sem">Sem fotos ainda</span>')+
-      '<span class="imv-st '+imvStC(imvSt(o))+'">'+escH(imvSt(o))+'</span><span class="imv-n">📷 '+o.fotos.length+(imvIgs(o).length?' · ▶ '+imvIgs(o).length:'')+'</span></button>'+
+      '<span class="imv-st '+imvStC(imvSt(o))+'">'+escH(imvSt(o))+'</span><span class="imv-n">📷 '+o.fotos.length+(imvIgs(o).length?' · ▶ '+imvIgs(o).length:'')+'</span>'+(imvSoma(o.stats,'v')?'<span class="imv-vw" title="Aberturas do link · toques no WhatsApp">👁 '+imvSoma(o.stats,'v')+' · 💬 '+imvSoma(o.stats,'c')+'</span>':'')+'</button>'+
       '<div class="imv-b"><h3>'+escH(o.titulo||o.pastaNome)+'</h3>'+((o.tipo||o.bairro)?'<p class="imv-bai">'+escH([o.tipo,o.bairro].filter(Boolean).join(' · '))+'</p>':'')+'<p class="imv-pr">'+imvPreco(o)+'</p>'+(imvFicha(o)?'<div class="imv-fi">'+imvFicha(o)+'</div>':'')+
       '<div class="imv-bt"><button type="button" class="btn imv-cp">🔗 Copiar link</button><button type="button" class="btn sec" data-ver>Ver imóvel</button></div></div></article>').join(''):'<p class="vazio">'+(L.length?'Nenhum imóvel neste filtro.':'Nenhum imóvel ainda.'+(g.admin?' Crie uma pasta dentro da pasta de imóveis no Drive ou toque em “+ Novo imóvel”.':''))+'</p>')+'</div>';
   box.querySelectorAll('.imv-f [data-f]').forEach(b=>b.onclick=()=>{IMV.f=b.dataset.f;pintarImoveis()});
+  if($('imvVitCp'))$('imvVitCp').onclick=async()=>{const l=imvVitLink();try{await navigator.clipboard.writeText(l);toast('🔗 Link da vitrine copiado')}catch(e){prompt('Copie o link da vitrine:',l)}};
   $('imvAtu').onclick=()=>{$('imvAtu').disabled=true;abrirImoveis(g,true)};
   if($('imvNovo'))$('imvNovo').onclick=()=>imvForm(null);
   box.querySelectorAll('.imv-c').forEach(c=>{const o=L.find(x=>x.pasta===c.dataset.p);c.querySelector('.imv-cp').onclick=()=>imvCopiar(o);c.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verImovel(o))});
@@ -1103,11 +1118,12 @@ function verImovel(o){const g=IMV.g;let d=$('imvDet');
   const igs=imvIgs(o),link=imvLink(o),fs=o.fotos||[];
   const itens=String(o.itens||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);
   d.innerHTML='<div class="imv-dc"><div class="imv-dh"><div><b>'+escH(o.titulo||o.pastaNome)+'</b><small>'+escH([o.tipo,o.bairro].filter(Boolean).join(' · '))+'</small></div><button type="button" class="imv-x" aria-label="Fechar">✕</button></div><div class="imv-db">'+
-    '<div class="imv-acs"><button type="button" class="btn" id="imvCp">🔗 Copiar link para o cliente</button><a class="btn sec" href="https://wa.me/?text='+encodeURIComponent((o.titulo||'Imóvel')+'\n'+link)+'" target="_blank" rel="noopener">💬 Enviar no WhatsApp</a><a class="btn sec" href="'+escH(link)+'" target="_blank" rel="noopener">👁️ Ver como o cliente vê</a></div>'+
+    '<div class="imv-acs"><button type="button" class="btn" id="imvCp">🔗 Copiar link para o cliente</button><a class="btn sec" href="https://wa.me/?text='+encodeURIComponent((o.titulo||'Imóvel')+'\n'+link)+'" target="_blank" rel="noopener">💬 Enviar no WhatsApp</a><a class="btn sec" href="'+escH(imvLink(o,'previa'))+'" target="_blank" rel="noopener">👁️ Ver como o cliente vê</a></div>'+
     '<div class="imv-res"><span class="imv-st '+imvStC(imvSt(o))+'">'+escH(imvSt(o))+'</span><p class="imv-pr">'+imvPreco(o)+'</p>'+((o.cond||o.iptu)?'<p class="imv-tx">'+[o.cond?'Condomínio '+imvR(o.cond)+'/mês':'',o.iptu?'IPTU '+imvR(o.iptu)+'/mês':''].filter(Boolean).join(' · ')+'</p>':'')+(imvFicha(o)?'<div class="imv-fi">'+imvFicha(o)+'</div>':'')+
       (itens.length?'<div class="imv-it">'+itens.map(x=>'<span>'+escH(x)+'</span>').join('')+'</div>':'')+(o.descricao?'<p class="imv-ds">'+escH(o.descricao).replace(/\n/g,'<br>')+'</p>':'')+
-      (g.admin&&!(o.venda||o.aluguel||o.quartos)?'<p class="imv-dica">⚠️ A ficha ainda está vazia. Toque em “✏️ Editar ficha” para colocar valor, quartos e o que o imóvel tem.</p>':'')+'</div>'+
-    (g.admin?'<div class="imv-adm"><button type="button" id="imvEd">✏️ Editar ficha e vídeos</button><button type="button" id="imvFt">📷 Adicionar fotos</button><button type="button" id="imvDel">🗑 Excluir imóvel</button></div>':'')+
+      ((g.admin||IMV.podeEditar)&&!(o.venda||o.aluguel||o.quartos)?'<p class="imv-dica">⚠️ A ficha ainda está vazia. Toque em “✏️ Editar ficha” e cole o anúncio do imóvel: o site preenche valor, quartos e o resto sozinho.</p>':'')+'</div>'+
+    (g.admin?'<div class="imv-adm"><button type="button" id="imvEd">✏️ Editar ficha e vídeos</button><button type="button" id="imvFt">📷 Adicionar fotos</button><button type="button" id="imvDel">🗑 Excluir imóvel</button></div>':IMV.podeEditar?'<div class="imv-adm"><button type="button" id="imvEd">✏️ Editar ficha</button></div>':'')+
+    '<h4>📈 Quem viu este imóvel</h4><div class="imv-res">'+imvStatsHtml(o.stats)+'</div>'+
     (igs.length?'<h4>▶ Vídeos do Instagram</h4><div class="imv-igs">'+igs.map(u=>'<div class="imv-ig"><iframe src="'+escH(igEmbed(u))+'" loading="lazy" allowfullscreen scrolling="no" title="Vídeo do imóvel"></iframe><a href="'+escH(u)+'" target="_blank" rel="noopener">Abrir no Instagram ↗</a></div>').join('')+'</div>':'')+
     '<div class="imv-fh"><h4>📷 Fotos ('+fs.length+')</h4>'+(fs.length?'<button type="button" class="btn sec" id="imvBx">⬇ Baixar todas</button>':'')+'</div>'+
     (fs.length?'<div class="imv-gal">'+fs.map((f,i)=>'<figure data-i="'+i+'"><button type="button" class="imv-ft" aria-label="Ampliar foto '+(i+1)+'"><img src="'+imvTh(f.id,600)+'" alt="" loading="lazy"></button>'+(f.sub?'<span class="imv-sub">'+escH(f.sub)+'</span>':'')+
@@ -1123,8 +1139,8 @@ function verImovel(o){const g=IMV.g;let d=$('imvDet');
   d.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>baixarPost({titulo:o.titulo,arquivos:[arq(fs[+b.dataset.bx])]},b));
   d.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>baixarPost({titulo:o.titulo,arquivos:[arq(o.videos[+b.dataset.vd])]},b));
   d.querySelectorAll('.imv-ft').forEach(b=>b.onclick=()=>imvLb(fs,+b.closest('figure').dataset.i));
+  if($('imvEd'))$('imvEd').onclick=()=>imvForm(o);
   if(!g.admin)return;
-  $('imvEd').onclick=()=>imvForm(o);
   $('imvFt').onclick=()=>{const f=modal('📷 Adicionar fotos',arqCampo('fotos','Fotos ou vídeos do imóvel',true,'image/*,video/*')+'<p class="am-dica">Vão para a pasta “'+escH(o.pastaNome)+'” no Drive.</p>',async(f,st)=>{const fl=[...f.fotos.files];if(!fl.length)throw new Error('Escolha as fotos.');
       await subir(o.pasta,fl,null,st);await chamar({acao:'imoveis',op:'fotos_ok',ent:g.id,pasta:o.pasta});await imvRecarregar(o.pasta);toast('📷 '+fl.length+' arquivo'+(fl.length>1?'s':'')+' adicionado'+(fl.length>1?'s':''))},'Enviar')};
   $('imvDel').onclick=()=>confirmar('Excluir este imóvel?','<p class="cf-dica"><b>'+escH(o.titulo||o.pastaNome)+'</b> sai do site e a pasta dele vai para a <b>lixeira do Google Drive</b> (dá para recuperar por 30 dias). O link que já foi enviado para clientes para de funcionar.</p>','🗑 Sim, excluir',async()=>{
@@ -1139,10 +1155,51 @@ function imvLb(fs,i){let lb=$('imvLb');if(!lb){lb=document.createElement('div');
   lb.hidden=false;const t=lb.querySelector('.imv-lbt'),nn=lb.querySelector('.imv-lbn');const pos=()=>{nn.textContent=(Math.round(t.scrollLeft/t.clientWidth)+1)+' / '+fs.length};
   requestAnimationFrame(()=>{t.scrollLeft=i*t.clientWidth;pos()});t.onscroll=pos;
   lb.querySelector('.imv-x').onclick=()=>{lb.hidden=true}}
+// Lê um anúncio colado (texto livre ou "Campo: valor") e separa os campos da ficha.
+function imvParse(txt){
+  const T=String(txt||'').replace(/\r/g,'').replace(/[*_]/g,''),low=T.toLowerCase(),o={};
+  const NUM={um:1,uma:1,dois:2,duas:2,'três':3,tres:3,quatro:4,cinco:5,seis:6};const nn=x=>{x=String(x).toLowerCase();return NUM[x]!=null?String(NUM[x]):x};
+  const W='(\\d{1,2}|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis)';
+  const num=(antes,depois)=>{let m=low.match(new RegExp('(?:^|[^\\d])'+W+'[ \\t]*(?:'+antes+')'));if(m)return nn(m[1]);m=low.match(new RegExp('(?:'+depois+')[ \\t]*[:\\-–]?[ \\t]*'+W+'\\b'));return m?nn(m[1]):''};
+  o.quartos=num('quartos?|dormit[óo]rios?|dorms?\\b','quartos?|dormit[óo]rios?|dorms?');
+  o.suites=num('su[íi]tes?','su[íi]tes?');
+  o.banheiros=num('banheiros?|wcs?\\b','banheiros?');
+  o.vagas=num('vagas?','vagas?(?: de garagem)?|garagem');
+  let m=low.match(/(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:m²|m2|mts?\b|metros)/);if(m)o.area=m[1];
+  const dinheiro=x=>{if(!x)return'';let v=x[1],mult=(x[2]||'').trim();let n=parseFloat(v.replace(/\./g,'').replace(',','.'));if(/^mi/.test(mult))n*=1e6;else if(/^mil/.test(mult))n*=1e3;return n>0?String(Math.round(n*100)/100):''};
+  const V='(?:r\\$\\s*)?(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:,\\d{1,2})?)(\\s*(?:milh[õo]es|milh[ãa]o|mil\\b|mi\\b))?';
+  const val=lab=>{const r=low.match(new RegExp('(?:'+lab+')[^\\d\\n]{0,25}?'+V));return dinheiro(r)};
+  o.cond=val('condom[íi]nio|\\bcond\\.?');o.iptu=val('iptu');o.aluguel=val('aluguel|loca[çc][ãa]o|alugar');
+  o.venda=val('venda|valor|pre[çc]o|por apenas|\\bpor\\b');
+  if(/iptu[^\n]{0,30}(?:anual|ao ano|\/ano)/.test(low)&&o.iptu)o.iptu=String(Math.round(+o.iptu/12));
+  const todos=[...low.matchAll(/r\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)(\s*(?:milh[õo]es|milh[ãa]o|mil\b|mi\b))?/g)].map(dinheiro).map(Number);
+  if(!o.venda||+o.venda<30000){const big=todos.filter(n=>n>=30000&&String(n)!==o.aluguel).sort((a,b)=>b-a)[0];if(big)o.venda=String(big);else if(o.venda&&+o.venda<30000&&!o.aluguel&&/alug|loca/.test(low)){o.aluguel=o.venda;o.venda=''}else if(+o.venda<30000)o.venda=''}
+  if(o.aluguel&&+o.aluguel>=30000&&!o.venda){o.venda=o.aluguel;o.aluguel=''}
+  const tipos=[['cobertura','Cobertura'],['sobrado','Sobrado'],['st[úu]dio|kitnet|kitinete','Studio'],['terreno|lote\\b','Terreno'],['sala comercial|ponto comercial|galp[ãa]o|loja\\b','Comercial'],['apartamento|\\bapto\\b|\\bap\\b','Apartamento'],['\\bcasa\\b','Casa']];
+  for(const [re,t] of tipos)if(new RegExp(re).test(low)){o.tipo=t;break}
+  o.finalidade=o.venda&&o.aluguel?'Venda e aluguel':o.aluguel?'Aluguel':o.venda?'Venda':'';
+  m=T.match(/bairro\s*[:\-–]\s*([^\n,;.]{3,50})/i)||T.match(/\b(?:no|na|em)\s+((?:Vila|Jardim|Jd\.?|Parque|Pq\.?|Alto|Ch[áa]cara|Cidade|Conjunto)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú]+){0,3})/);
+  if(!m){const B=['Mooca','Tatuapé','Ipiranga','Vila Prudente','Carrão','Aricanduva','Penha','Vila Formosa','Água Rasa','Belém','Sapopemba','São Lucas','Vila Alpina','Vila Ema','Anália Franco','Vila Matilde','Cambuci','Aclimação','Sacomã','Vila Carrão','Vila Invernada','Vila Independência','Alto da Boa Vista','Limão'];const b=B.find(x=>low.includes(x.toLowerCase()));if(b)m=[0,b]}
+  if(m)o.bairro=m[1].trim();
+  // o que o imóvel tem (linhas curtas / marcadas) e descrição (frases longas)
+  const ruim=/^📍|à venda|a venda|para alugar|para venda|aluga-se|vende-se|r\$|https?:|www\.|@|#|\(?\d{2}\)?\s?9?\d{4}-?\d{4}|whats|creci|agende|ligue|contato|chama|link na bio|direct|^\s*(?:valor|pre[çc]o|venda|aluguel|loca[çc][ãa]o|iptu|condom[íi]nio|bairro|tipo|finalidade)\b/i;
+  const campoNum=/^\s*(?:\d+|um|uma|dois|duas|tr[eê]s|quatro|cinco)\s*(?:quartos?|dormit|dorms?|su[íi]tes?|banheiros?|vagas?)\b|^\s*(?:quartos?|dormit[óo]rios?|su[íi]tes?|banheiros?|vagas?|[áa]rea)\s*[:\-–]/i;
+  const itens=[],desc=[];
+  T.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const marcado=/^[\-•*▪➡→✓✔✅☑️🔹🔸⭐🏡🏠📍🛏🚿🚗🛁🌳🍖💎✨👉▶►]/u.test(l);
+    if(/^📍/u.test(l))return;
+    let limpo=l.replace(/^[\s\-•*▪➡→✓✔✅☑️🔹🔸⭐🏡🏠📍🛏🚿🚗🛁🌳🍖💎✨👉▶►️]+/u,'').trim();
+    if(!limpo||ruim.test(limpo))return;
+    const dp=limpo.match(/^[^:]{3,30}:\s*(.+)$/);if(dp&&dp[1].split(/,|;/).length>1)limpo=dp[1];
+    if(limpo.length<=70&&(marcado||!/[.!?]$/.test(limpo))){limpo.split(/\s*[,;|]\s*/).forEach(x=>{x=x.replace(/[.!]+$/,'').trim();if(x.length>2&&!campoNum.test(x)&&!/^\d+\s*m/.test(x.toLowerCase()))itens.push(x.charAt(0).toUpperCase()+x.slice(1))})}
+    else if(limpo.length>70)desc.push(limpo)});
+  if(itens.length)o.itens=[...new Set(itens)].slice(0,25).join('\n');
+  if(desc.length)o.descricao=desc.join('\n').slice(0,1200);
+  Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});return o}
 function imvForm(o){const g=IMV.g,v=k=>escH(o?o[k]||'':'');
   const sel=(n,rot,ops,val)=>'<label>'+rot+'<select name="'+n+'">'+ops.map(x=>'<option'+(x===val?' selected':'')+'>'+x+'</option>').join('')+'</select></label>';
   const dois=(a,b)=>'<div class="imv-2">'+a+b+'</div>';
-  const f=modal(o?'✏️ Editar imóvel':'🏠 Novo imóvel',campo('titulo','Nome do imóvel (vira o nome da pasta no Drive)','text',' required maxlength="120" value="'+v('titulo')+'" placeholder="Ex.: Casa na Vila Invernada"')+
+  const f=modal(o?'✏️ Editar imóvel':'🏠 Novo imóvel','<div class="imv-cola"><label>📋 Colar o anúncio inteiro <small>(cole o texto do imóvel do jeito que está: o site separa valor, quartos, vagas e o resto. Depois é só conferir e salvar.)</small><textarea name="cola" rows="5" placeholder="Ex.: Apartamento com 2 dormitórios, 1 suíte, 65 m², 1 vaga. Valor R$ 450.000. Condomínio R$ 480. IPTU R$ 90. Varanda gourmet, piscina, academia..."></textarea></label><button type="button" class="btn sec" id="imvColaOk">✨ Preencher a ficha com esse texto</button><p class="imv-colam" id="imvColaMsg" hidden></p></div>'+
+    campo('titulo',g.admin?'Nome do imóvel (vira o nome da pasta no Drive)':'Nome do imóvel','text',' required maxlength="120" value="'+v('titulo')+'" placeholder="Ex.: Casa na Vila Invernada"')+
     dois(sel('tipo','Tipo',['','Apartamento','Casa','Sobrado','Cobertura','Studio','Terreno','Comercial'],o?o.tipo:''),campo('bairro','Bairro','text',' maxlength="80" value="'+v('bairro')+'"'))+
     dois(sel('finalidade','Para',['Venda','Aluguel','Venda e aluguel'],o?o.finalidade||'Venda':'Venda'),sel('status','Situação',['Disponível','Reservado','Vendido','Alugado'],o?imvSt(o):'Disponível'))+
     dois(campo('venda','Valor de venda (R$)','text',' inputmode="decimal" value="'+v('venda')+'" placeholder="1.080.000"'),campo('aluguel','Aluguel por mês (R$)','text',' inputmode="decimal" value="'+v('aluguel')+'"'))+
@@ -1151,7 +1208,7 @@ function imvForm(o){const g=IMV.g,v=k=>escH(o?o[k]||'':'');
     '<label>O que o imóvel tem <small>(um por linha)</small><textarea name="itens" rows="4" maxlength="2000" placeholder="Área gourmet com churrasqueira&#10;Quintal&#10;Armários planejados">'+v('itens')+'</textarea></label>'+
     '<label>Descrição<textarea name="descricao" rows="4" maxlength="3000">'+v('descricao')+'</textarea></label>'+
     '<label>Vídeos do Instagram <small>(cole os links, um por linha · aparecem só para a corretora, não no link do cliente)</small><textarea name="instagram" rows="3" maxlength="2000" placeholder="https://www.instagram.com/reel/...">'+v('instagram')+'</textarea></label>'+
-    (o?'':arqCampo('fotos','Fotos do imóvel (opcional)',true,'image/*,video/*')),
+    (o||!g.admin?'':arqCampo('fotos','Fotos do imóvel (opcional)',true,'image/*,video/*')),
     async(f,st)=>{const dados={};['titulo','tipo','bairro','finalidade','status','venda','aluguel','cond','iptu','area','quartos','suites','banheiros','vagas','itens','descricao','instagram'].forEach(k=>dados[k]=f[k].value.trim());
       if(!dados.titulo)throw new Error('Coloque o nome do imóvel.');
       const ruins=dados.instagram.split(/\s+/).filter(u=>u&&!igEmbed(u));if(ruins.length)throw new Error('Este link não é de um post/reel do Instagram: '+ruins[0]);
@@ -1159,6 +1216,12 @@ function imvForm(o){const g=IMV.g,v=k=>escH(o?o[k]||'':'');
       st&&st('Criando a pasta no Drive…');const j=await chamar({acao:'imoveis',op:'novo',ent:g.id,titulo:dados.titulo,dados:dados});
       const fl=[...f.fotos.files];if(fl.length){await subir(j.pasta,fl,null,st);await chamar({acao:'imoveis',op:'fotos_ok',ent:g.id,pasta:j.pasta})}
       await abrirImoveis(g,true);toast('🏠 Imóvel criado')},o?'Salvar':'Criar imóvel');
+  const NOMES={venda:'venda',aluguel:'aluguel',cond:'condomínio',iptu:'IPTU',area:'área',quartos:'quartos',suites:'suítes',banheiros:'banheiros',vagas:'vagas',tipo:'tipo',bairro:'bairro',finalidade:'finalidade',itens:'o que tem',descricao:'descrição'};
+  const aplicar=()=>{const d=imvParse(f.cola.value),ks=Object.keys(d).filter(k=>f[k]);const msg=$('imvColaMsg');msg.hidden=false;
+    if(!f.cola.value.trim()){msg.textContent='Cole o texto do anúncio primeiro.';return}
+    ks.forEach(k=>{const el=f[k];if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===d[k]))return;el.value=d[k];el.classList.add('imv-pre');setTimeout(()=>el.classList.remove('imv-pre'),2500)});
+    msg.innerHTML=ks.length?'✅ Preenchido: <b>'+ks.map(k=>NOMES[k]).join(', ')+'</b>. Confira os campos abaixo e toque em Salvar.':'Não encontrei valores nesse texto. Preencha os campos abaixo.'};
+  $('imvColaOk').onclick=aplicar;f.cola.addEventListener('paste',()=>setTimeout(aplicar,60));
 }
 function pintarRoteiros(g){const box=$('gsRot');if(!box)return;const L=g.roteiros||[];const hj=hojeISO();const brD=d=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})};
   const dias=[...new Set(L.map(r=>r.data))].sort();const prox=g.capt&&(g.capt.minhas||[]).filter(x=>x.data>=hj&&x.status!=='Sem gravação').map(x=>x.data).sort()[0];
