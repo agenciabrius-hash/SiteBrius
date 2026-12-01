@@ -575,6 +575,39 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .imv-tb{width:100%;border-collapse:collapse;font-size:13.5px}.imv-tb th{text-align:left;color:var(--muted-d);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid #3a352f}.imv-tb td{padding:7px 4px;border-bottom:1px solid #2c2823}.imv-tb td+td,.imv-tb th+th{text-align:center;width:72px}
 .imv-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.imv-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:560px){.imv-5{grid-template-columns:repeat(3,1fr)}.imv-bt{grid-template-columns:1fr}}
 .am-b label small{color:var(--muted-d);font-weight:500}
+/* ---- marcar na imagem ---- */
+.mk-bt{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #f0a28f;color:#f3d3ca;border-radius:12px;padding:11px;font:700 13.5px var(--body)}.mk-bt:hover{background:rgba(240,162,143,.08)}.mk-n{color:#f0a28f;font-weight:600}
+.mk-ver{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border-radius:999px;background:rgba(240,162,143,.16);color:#f3d3ca;font:700 12.5px var(--body)}
+.mk-ov{position:fixed;inset:0;z-index:85;background:rgba(10,9,8,.9);display:flex;justify-content:center;overflow:auto;padding:12px}
+.mk-c{background:var(--ink);border:1px solid #3a352f;border-radius:20px;width:min(100%,620px);height:max-content;margin:auto 0;padding:14px 14px 16px}
+.mk-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:0 0 10px}.mk-h b{display:block;font:700 17px var(--body)}.mk-h small{color:var(--muted-d);font-size:13px}
+.mk-x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid #3a352f;display:grid;place-items:center;flex:none}
+.mk-st{display:flex;justify-content:center;background:#0e0d0b;border-radius:14px;padding:6px}
+.mk-w{position:relative;display:inline-block;line-height:0;max-width:100%}.mk-w img{max-width:100%;max-height:58vh;cursor:crosshair;border-radius:8px;user-select:none;-webkit-user-select:none}
+.mk-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#f0a28f;color:#2a120c;border:3px solid #fff;display:grid;place-items:center;font:800 13px/1 var(--body);box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none;animation:mkPin .3s both}
+@keyframes mkPin{from{transform:translate(-50%,-50%) scale(.2)}}
+.mk-th{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0}.mk-th button{all:unset;cursor:pointer;position:relative;flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden;opacity:.55;outline:2px solid transparent;outline-offset:-2px}.mk-th button.on{opacity:1;outline-color:#f0a28f}.mk-th img{width:100%;height:100%;object-fit:cover}.mk-th i{position:absolute;right:3px;top:3px;font:800 10px var(--body);font-style:normal;background:#f0a28f;color:#2a120c;border-radius:999px;padding:1px 5px}
+.mk-l{display:grid;gap:8px;margin:12px 0 0}.mk-i{display:flex;align-items:center;gap:8px}.mk-i>span{flex:none;width:26px;height:26px;border-radius:50%;background:#f0a28f;color:#2a120c;display:grid;place-items:center;font:800 12.5px var(--body)}
+.mk-i input{flex:1;min-width:0;font:500 15px var(--body);color:var(--bone);background:var(--graphite);border:1px solid #3a352f;border-radius:10px;padding:11px 12px;outline:none}.mk-i input:focus{border-color:#f0a28f}.mk-i button{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;color:var(--muted-d);border-radius:50%}.mk-i p{margin:0;font-size:14.5px}
+.mk-dica{color:var(--muted-d);font-size:13px;margin:10px 0 0}.mk-f{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}.mk-f .btn:only-child{grid-column:1/-1}
+/* ---- enviar material ---- */
+.mat-c{background:var(--graphite);border:1px solid #3a352f;border-radius:18px;padding:16px;display:grid;gap:10px}.mat-c>b{font:700 17px var(--body)}.mat-c>small{color:var(--muted-d);font-size:13.5px;line-height:1.5}
+.mat-z{position:relative;display:grid;place-items:center;text-align:center;min-height:120px;border:2px dashed var(--gold);border-radius:16px;cursor:pointer;padding:16px;color:var(--muted-d);font-size:14px;background:rgba(230,211,174,.04)}.mat-z b{color:var(--gold-soft)}.mat-z input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mat-o{display:grid;gap:6px;font-weight:600;font-size:14px}.mat-o small{color:var(--muted-d);font-weight:500}.mat-o textarea{font:500 14.5px/1.5 var(--body);color:var(--bone);background:var(--ink);border:1px solid #3a352f;border-radius:12px;padding:12px;outline:none;resize:vertical}
+.mat-p{margin:0;font-size:13.5px;color:var(--gold-soft)}.mat-t{font:700 15px var(--body);margin:18px 0 8px}.mat-l{display:grid;gap:8px}.mat-i{background:var(--graphite);border:1px solid #3a352f;border-radius:12px;padding:10px 13px}.mat-q{font-size:13px;color:var(--muted-d)}.mat-q b{color:var(--bone)}.mat-i p{margin:4px 0 0;font-size:14px}.mat-i a{display:inline-block;margin-top:6px;color:var(--gold-soft);font-weight:700;font-size:13px;text-decoration:none}
+/* ---- resumo do relatório ---- */
+.rel-res{background:linear-gradient(135deg,#2a2018,#1c1915);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 14px}.rel-res h4{margin:0 0 10px;font:700 15px var(--body);color:var(--gold-soft)}
+.rr-top{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:rgba(0,0,0,.25);border-radius:12px;padding:8px}.rr-top img,.rr-sem{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:grid;place-items:center;background:#2c2823;font-size:26px}
+.rr-top small{display:block;color:var(--gold-soft);font-size:12px;font-weight:700}.rr-top b{display:block;font-size:15px}.rr-top em{font-style:normal;color:var(--muted-d);font-size:12.5px}
+.rel-res ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}.rel-res li{font-size:14.5px;line-height:1.5}.rel-res li b{color:var(--gold-soft)}
+/* ---- novidades (tour) ---- */
+.nov{position:fixed;inset:0;z-index:90}.nov-b{position:absolute;inset:0;background:rgba(10,9,8,.78)}
+.nov-h{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,9,8,.78),0 0 0 3px var(--gold-soft);transition:all .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.nov-c{position:fixed;background:var(--bone);color:#1c1915;border-radius:18px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .35s,left .35s;animation:gsEntra .3s both}
+.nov-c.meio{top:0!important;left:0!important;right:0;bottom:0;margin:auto;height:max-content;width:min(340px,calc(100vw - 24px))!important}
+.nov-c b{display:block;font:800 17px var(--body);margin:0 0 6px}.nov-c p{margin:0;font-size:14.5px;line-height:1.55;color:#3a352f}.nov-c p b{display:inline;font-size:inherit;margin:0}
+.nov-n{display:inline-block;font:700 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#8a6d3b;margin:0 0 4px}
+.nov-bt{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px}.nov-bt .btn{width:auto;padding:11px 22px}.nov-p{all:unset;cursor:pointer;color:#6b6359;font:600 13.5px var(--body);padding:8px}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
 .ep{display:grid;gap:8px;margin:0 0 12px}.ep-l{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #3a352f;border-radius:12px}.ep-l img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
 .ep-t{flex:1;min-width:0}.ep-t b{display:block;font-size:14px}.ep-t small{display:block;color:var(--muted-d);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -800,9 +833,36 @@ async function carregarGaleria(forcar){
     cacheGravar(j);
     if(jaTela||rapido){if(hashDados(j)!==ultimoHash&&(forcar||!ocupadoAgora()))aplicarDados(j)}
     else{pintarTudo(j)}
+    setTimeout(()=>novidades(),1500);
   }catch(err){if(!jaTela&&!rapido){mostrar('telaLogin');msg($('mLogin'),'Não foi possível carregar agora. Tente de novo.',true)}else if(rapido)toast('Sem conexão agora: mostrando os últimos dados.')}
   finally{sincronizando(false)}
 }
+// ---- Novidades: quando o site ganha algo novo, mostra um passo a passo na próxima vez que o cliente entra (OK a cada passo)
+const NOVIDADES={v:'2026-12-01',passos:[
+  {quando:g=>!!g.imov,alvo:()=>document.querySelector('#gsNav [data-p="imov"]'),titulo:'🏠 Seus imóveis',texto:g=>g.parceiro?'Todos os imóveis da Vivi num lugar só. Copie o link de um imóvel para usar nos anúncios: a pessoa vê só fotos, valor e ficha, e fala com a Vivi no WhatsApp.':'Todos os seus imóveis do Drive num lugar só. Copie o link e mande para o cliente: ele vê só as fotos, o valor e a ficha, e fala com você no WhatsApp.'},
+  {quando:g=>!!g.imov,alvo:()=>document.querySelector('#gsNav [data-p="imov"]'),titulo:'🏪 Vitrine e quem viu',texto:g=>'Lá dentro tem a <b>Vitrine</b> (todos os disponíveis num link só, para a bio do Instagram) e, em cada imóvel, <b>quantas pessoas abriram o link</b> e tocaram no WhatsApp.'+(g.parceiro?' Os links que você copia aparecem como “Anúncios”.':' E você pode <b>editar a ficha colando o anúncio inteiro</b>: o site separa valor, quartos e vagas sozinho.')},
+  {quando:g=>!g.leitura&&!g.admin,prep:()=>gsIr('posts'),alvo:()=>{const b=[...document.querySelectorAll('.pc .rf')].find(x=>x.offsetParent);return b||document.querySelector('#gsNav [data-p="posts"]')},titulo:'📍 Pedir ajuste marcando na imagem',texto:()=>'Quando quiser mudar algo num post, toque em <b>Pedir ajuste</b> e depois em <b>📍 Marcar na imagem</b>. Toque no ponto da arte e escreva o que mudar ali. Acabou o “qual parte?” 😉'},
+  {quando:g=>!!g.material&&!g.admin,alvo:()=>document.querySelector('#gsNav [data-p="mat"]'),titulo:'📤 Enviar material',texto:()=>'Mande fotos e vídeos direto para a Brius, com uma observação (ex.: “fotos do imóvel novo”, “unhas de hoje”). Vai direto para o nosso Drive, sem se perder no WhatsApp.'},
+  {quando:()=>true,alvo:()=>document.querySelector('#gsNav [data-p="rel"]'),titulo:'📊 Relatório com resumo',texto:()=>'No topo do relatório agora aparece um <b>resumo do mês</b>: o melhor post, quantos seguidores você ganhou e o que funcionou, sem precisar ler gráfico.'}]};
+function novidades(forcar){if(document.querySelector('.nov'))return;try{if(!forcar&&localStorage.getItem('brius_nov')===NOVIDADES.v)return}catch(e){}
+  const g=galerias[atual];if(!g||g.tipo!=='gestao'||g.admin||VER||!$('gsNav'))return;
+  const ps=NOVIDADES.passos.filter(x=>x.quando(g));if(!ps.length)return;
+  const todos=[{titulo:'✨ O site foi atualizado!',texto:()=>'Preparamos algumas novidades na sua área. São '+ps.length+' passos rápidos: toque em <b>OK</b> para ver cada uma.'}].concat(ps,[{titulo:'Pronto! 💛',texto:()=>'Essas são as novidades. Qualquer dúvida, é só chamar a Brius.'}]);
+  const ov=document.createElement('div');ov.className='nov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.innerHTML='<div class="nov-b"></div><div class="nov-h" hidden></div><div class="nov-c"></div>';document.body.appendChild(ov);
+  const hole=ov.querySelector('.nov-h'),bg=ov.querySelector('.nov-b'),card=ov.querySelector('.nov-c');let i=0,alvo=null;
+  const fim=()=>{try{localStorage.setItem('brius_nov',NOVIDADES.v)}catch(e){}ov.remove();removeEventListener('resize',pos);removeEventListener('scroll',pos,true)};
+  function pos(){if(!alvo||!alvo.isConnected){hole.hidden=true;bg.hidden=false;card.classList.add('meio');card.style.top=card.style.left=card.style.width='';return}
+    const r=alvo.getBoundingClientRect(),m=6;hole.hidden=false;bg.hidden=true;card.classList.remove('meio');
+    Object.assign(hole.style,{top:(r.top-m)+'px',left:(r.left-m)+'px',width:(r.width+2*m)+'px',height:(r.height+2*m)+'px'});
+    const cw=Math.min(340,innerWidth-24),ch=card.offsetHeight;let top=r.bottom+14;if(top+ch>innerHeight-10)top=Math.max(10,r.top-ch-14);
+    card.style.top=top+'px';card.style.left=Math.max(12,Math.min(innerWidth-cw-12,r.left+r.width/2-cw/2))+'px';card.style.width=cw+'px'}
+  async function passo(){const x=todos[i];if(x.prep)try{x.prep()}catch(e){}
+    alvo=x.alvo?x.alvo():null;if(alvo){alvo.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,120))}
+    const ult=i===todos.length-1;
+    card.innerHTML=(i&&!ult?'<span class="nov-n">'+i+' de '+ps.length+'</span>':'')+'<b>'+x.titulo+'</b><p>'+x.texto(g)+'</p><div class="nov-bt">'+(ult||!i?'':'<button type="button" class="nov-p">Pular</button>')+'<button type="button" class="btn nov-ok">'+(ult?'Entendi 💛':i?'OK':'Ver novidades')+'</button></div>';
+    card.querySelector('.nov-ok').onclick=()=>{if(ult)fim();else{i++;passo()}};const pl=card.querySelector('.nov-p');if(pl)pl.onclick=fim;
+    pos();card.querySelector('.nov-ok').focus()}
+  addEventListener('resize',pos);addEventListener('scroll',pos,true);passo()}
 function pintarTudo(j){
     if(VER&&!$('verBar')){const b=document.createElement('div');b.id='verBar';b.innerHTML='<span>👁️ Você está vendo como <b>'+escH(j.nome||'o cliente')+'</b> vê. Modo só de olhar: nada que você tocar aqui muda para o cliente.</span><button type="button">Fechar</button>';document.body.prepend(b);b.querySelector('button').onclick=()=>{try{sessionStorage.removeItem('brius_ver')}catch(e){}window.close();setTimeout(()=>location.href='./',300)}}
     galerias=j.galerias;$('gOla').textContent='Olá, '+(j.nome||'')+'!'+(j.parceiro?((j.trabalhos||[]).length||!j.galerias.length?' · equipe Brius':' · acesso de visualização'):'');ultimoHash=hashDados(j);
@@ -949,7 +1009,7 @@ function abrirGestao(g){
     '<div>'+ig+'<h2>'+escH(m.nome||g.evento)+'</h2>'+(m.resp?'<p class="resp">'+escH(m.resp)+'</p>':'')+((tel||mail)?'<div class="mk-ct">'+tel+mail+'</div>':'')+'</div>'+
     '<div class="mk-prog"><div class="mk-anel" id="gsAnel"><span id="gsPct">0<small>aprovados</small></span></div><p id="gsResumo"></p></div></div>'+
     gsNavHtml(g)+
-    '<div class="gs-pan" data-p="mens"><div class="mens" id="gsMens" hidden></div></div><div class="gs-pan" data-p="grav"><div class="cap" id="gsCap" hidden></div></div>'+'<div class="gs-pan" data-p="rot"><div class="cap rot" id="gsRot"></div></div>'+(g.imov?'<div class="gs-pan" data-p="imov"><div class="imv" id="gsImov"></div></div>':'')+(g.admin&&g.parPedidos?'<div class="gs-pan" data-p="ron"><div class="cap rec" id="gsRec"></div></div>':'')+
+    '<div class="gs-pan" data-p="mens"><div class="mens" id="gsMens" hidden></div></div><div class="gs-pan" data-p="grav"><div class="cap" id="gsCap" hidden></div></div>'+'<div class="gs-pan" data-p="rot"><div class="cap rot" id="gsRot"></div></div>'+(g.imov?'<div class="gs-pan" data-p="imov"><div class="imv" id="gsImov"></div></div>':'')+(g.material?'<div class="gs-pan" data-p="mat"><div class="mat" id="gsMat"></div></div>':'')+(g.admin&&g.parPedidos?'<div class="gs-pan" data-p="ron"><div class="cap rec" id="gsRec"></div></div>':'')+
     (g.admin?'<div class="gs-pan" data-p="auto"><div class="gs-auto"><p><b>🤖 Publicação automática</b><br><span id="gsAutoT"></span>'+(g.igPub&&!g.propria?'<span class="ig-corte">Posts que não saírem pelo site, a partir de <input type="date" id="gsCorte" value="'+escH(g.igCorte||'2026-12-01')+'">, aparecem como publicados pela cliente.</span>':'')+'</p><button type="button" class="sw" id="gsAuto" role="switch" aria-checked="'+!!g.autopub+'" aria-label="Publicação automática"></button></div></div>':'')+
     '<div class="gs-pan" data-p="posts"><div class="gs-bar"><div class="gs-f" id="gsF"></div><button class="btn gs-todos" id="gsTodos" hidden>✓ Aprovar todos os pendentes</button></div>'+
     '<div class="gs-cal"><div class="gs-cal-h"><button type="button" id="gsAnt" aria-label="Mês anterior">‹</button><b id="gsMesT"></b><button type="button" id="gsProx" aria-label="Próximo mês">›</button></div><div class="gs-gr" id="gsGr"></div></div>'+
@@ -1050,12 +1110,13 @@ function escolherCapt(g){const C=g.capt;const disp={};(C.disp||[]).forEach(x=>di
 }
 // ---- seções do calendário (botões no topo para não ficar tudo empilhado)
 let gsSec='posts';
-function gsNavHtml(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.imov)it.splice(1,0,['imov','🏠','Imóveis']);if(g.admin)it.push(['auto','🤖','Publicação']);
+function gsNavHtml(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.imov)it.splice(1,0,['imov','🏠','Imóveis']);if(g.material)it.splice(it.findIndex(x=>x[0]==='mens'),0,['mat','📤',g.admin?'Material da cliente':'Enviar material']);if(g.admin)it.push(['auto','🤖','Publicação']);
   return '<nav class="gs-nav" id="gsNav" aria-label="Seções">'+it.filter(([k])=>k!=='grav'||g.capt).filter(([k])=>k!=='mens'||(!g.propria&&(g.mensalidade||g.admin))).map(([k,i,t])=>'<button type="button" data-p="'+k+'" aria-pressed="false"><span class="ic">'+i+'</span>'+t+'<i class="bd" hidden></i></button>').join('')+'<span class="ind"></span></nav>'}
 function gsIr(p,rolar){const nav=$('gsNav');if(!nav)return;if(!nav.querySelector('[data-p="'+p+'"]'))p='posts';gsSec=p;
   document.querySelectorAll('.gs-pan').forEach(x=>{const on=x.dataset.p===p;if(on&&x.hidden){x.hidden=false;x.classList.remove('entra');void x.offsetWidth;x.classList.add('entra')}else x.hidden=!on});
   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));gsInd();
   if(p==='imov'){const g=galerias[atual];if(g&&g.imov)abrirImoveis(g)}
+  if(p==='mat'){const g=galerias[atual];if(g&&g.material)pintarMaterial(g)}
   if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
 function gsInd(){const nav=$('gsNav');if(!nav)return;const b=nav.querySelector('[aria-pressed="true"]'),i=nav.querySelector('.ind');if(b&&i){i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';
   const r=b.offsetLeft-nav.scrollLeft;if(r<0||r+b.offsetWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}}
@@ -1223,6 +1284,25 @@ function imvForm(o){const g=IMV.g,v=k=>escH(o?o[k]||'':'');
     msg.innerHTML=ks.length?'✅ Preenchido: <b>'+ks.map(k=>NOMES[k]).join(', ')+'</b>. Confira os campos abaixo e toque em Salvar.':'Não encontrei valores nesse texto. Preencha os campos abaixo.'};
   $('imvColaOk').onclick=aplicar;f.cola.addEventListener('paste',()=>setTimeout(aplicar,60));
 }
+// ---- Enviar material para a agência (fotos e vídeos vão direto para o Drive da Brius, com uma observação)
+function pintarMaterial(g){const box=$('gsMat');if(!box)return;const L=g.material||[];
+  const hist=L.length?'<h4 class="mat-t">'+(g.admin?'O que a cliente enviou':'Seus envios')+'</h4><div class="mat-l">'+L.map(x=>'<div class="mat-i"><span class="mat-q">📤 '+escH(x.q)+' · <b>'+x.n+' arquivo'+(x.n>1?'s':'')+'</b></span>'+(x.nota?'<p>'+escH(x.nota)+'</p>':'')+(g.admin&&x.pasta?'<a href="https://drive.google.com/drive/folders/'+escH(x.pasta)+'" target="_blank" rel="noopener">Abrir no Drive ↗</a>':'')+'</div>').join('')+'</div>':'<p class="vazio" style="margin:10px 0 0">'+(g.admin?'A cliente ainda não enviou nada por aqui.':'Você ainda não enviou nada por aqui.')+'</p>';
+  if(g.admin){box.innerHTML='<div class="mat-c"><b>📤 Material enviado pela cliente</b><small>O que a cliente manda por aqui vai para a pasta “Brius · Material dos clientes” no Drive, e chega um e-mail para vocês.</small></div>'+hist;return}
+  box.innerHTML='<div class="mat-c"><b>📤 Mande fotos e vídeos para a Brius</b><small>Foto de trabalho novo, vídeo dos bastidores, imóvel novo… Vai direto para o nosso Drive e a gente recebe um aviso. Pode mandar vários de uma vez, inclusive vídeos grandes.</small>'+
+    '<label class="mat-z"><input type="file" id="matF" multiple accept="image/*,video/*,.heic,.pdf"><span id="matZ"><b>Toque para escolher</b> fotos e vídeos</span></label>'+
+    '<label class="mat-o">O que é esse material? <small>(opcional)</small><textarea id="matN" rows="3" maxlength="1500" placeholder="Ex.: fotos do imóvel novo da Rua X · unhas de hoje para o post de sexta · vídeo para o Reel"></textarea></label>'+
+    '<button type="button" class="btn" id="matE" disabled>📤 Enviar para a Brius</button><p class="mat-p" id="matP" hidden></p></div>'+hist;
+  const inp=$('matF'),z=$('matZ'),bt=$('matE');
+  inp.onchange=()=>{const fs=[...inp.files];bt.disabled=!fs.length;const t=fs.reduce((a,f)=>a+f.size,0);z.innerHTML=fs.length?'<b>'+fs.length+' arquivo'+(fs.length>1?'s':'')+'</b> escolhido'+(fs.length>1?'s':'')+' · '+MB(t)+' · toque para trocar':'<b>Toque para escolher</b> fotos e vídeos'};
+  bt.onclick=async()=>{const fs=[...inp.files];if(!fs.length)return;const nota=$('matN').value.trim();const lote=Math.random().toString(36).slice(2,8)+Date.now().toString(36);
+    const pr=$('matP');pr.hidden=false;bt.disabled=true;inp.disabled=true;const ant=window.onbeforeunload;window.onbeforeunload=()=>'Os arquivos ainda estão sendo enviados.';
+    try{for(let i=0;i<fs.length;i++){const f=fs[i];pr.textContent='Enviando '+(i+1)+' de '+fs.length+'… ('+f.name+')';
+        const j=await chamar({acao:'mat_upload',ent:g.id,lote:lote,nome:f.name,tipo:f.type||'application/octet-stream',tamanho:f.size,origem:location.origin,nota:nota});
+        await putDrive(j.url,f,pc=>{pr.textContent='Enviando '+(i+1)+' de '+fs.length+'… ('+f.name+') '+pc+'%'})}
+      pr.textContent='Finalizando…';const j=await chamar({acao:'mat_fim',ent:g.id,lote:lote,qtd:fs.length,nota:nota});g.material=j.material||g.material;
+      pintarMaterial(g);toast('📤 '+fs.length+' arquivo'+(fs.length>1?'s':'')+' enviado'+(fs.length>1?'s':'')+' para a Brius!')}
+    catch(e){pr.textContent='⚠️ '+(e.message||'Não foi possível enviar agora.')+' Tente de novo.';bt.disabled=false;inp.disabled=false}
+    finally{window.onbeforeunload=ant||null}}}
 function pintarRoteiros(g){const box=$('gsRot');if(!box)return;const L=g.roteiros||[];const hj=hojeISO();const brD=d=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})};
   const dias=[...new Set(L.map(r=>r.data))].sort();const prox=g.capt&&(g.capt.minhas||[]).filter(x=>x.data>=hj&&x.status!=='Sem gravação').map(x=>x.data).sort()[0];
   const cli=!g.admin,pode=cli&&!VER&&!g.leitura;
@@ -1345,12 +1425,29 @@ function pintarGestao(g){
   if(igMes.length){const box=document.createElement('div');box.className='igl';
     box.innerHTML='<h4>📷 No Instagram neste mês</h4><p class="igl-s">Posts que já estão no perfil. Os que não passaram pela aprovação aparecem aqui sozinhos.</p>'+igMes.map(x=>cartaoIg(g,x)).join('');L.appendChild(box)}
 }
+// ---- Resumo do mês no topo do relatório: melhor post, seguidores e uma frase do que funcionou
+function resumoMes(g){const ins=g.insights,m=ins&&ins.conectado&&ins.meses&&ins.meses[gsMes];if(!m||!m.top||!m.top.length)return null;
+  const al=p=>p.alc||p.vis||0,b=m.top[0],x=m.mediaAlc&&m.posts>1?al(b)/m.mediaAlc:0;
+  const vz=n=>(n>=10?Math.round(n):Math.round(n*10)/10).toString().replace('.',',')+'x';
+  const nomeT=t=>{t=String(t||'post');return /reel/i.test(t)?'Reel':/carross/i.test(t)?'carrossel':/v[íi]deo/i.test(t)?'vídeo':/imagem|foto/i.test(t)?'post de imagem':t.toLowerCase()};
+  const plural=t=>{t=nomeT(t);return t==='Reel'?'Reels':t==='carrossel'?'carrosséis':t==='vídeo'?'vídeos':t==='post de imagem'?'posts de imagem':t+'s'};
+  const dd=String(b.d||'').split('-').reverse().slice(0,2).join('/');
+  const fr=[];
+  fr.push('Seu '+nomeT(b.t)+(dd?' de '+dd:'')+' foi o destaque do mês: '+(x>=1.4?'teve <b>'+vz(x)+' mais alcance</b> que a média dos seus posts':'alcançou <b>'+fmt(al(b))+' pessoas</b>')+'.');
+  const cres=m.inicio!=null&&m.seguidores?m.seguidores-m.inicio:null;
+  if(cres!=null)fr.push(cres>0?'Você ganhou <b>'+fmt(cres)+' seguidore'+(cres>1?'s':'')+'</b> no mês'+(m.seguidores?' (agora são '+fmt(m.seguidores)+')':'')+'.':cres===0?'O número de seguidores ficou estável no mês.':'O perfil terminou o mês com '+fmt(-cres)+' seguidor'+(cres<-1?'es':'')+' a menos (normal acontecer: o Instagram limpa contas inativas).');
+  const pt=m.porTipo||{},ts=Object.keys(pt).filter(t=>pt[t].n>0).map(t=>[t,pt[t].alc/pt[t].n]).sort((a,c)=>c[1]-a[1]);
+  if(ts.length>1&&ts[1][1]>0&&ts[0][1]/ts[1][1]>=1.3)fr.push('O que funcionou: os <b>'+plural(ts[0][0])+'</b> alcançaram em média '+vz(ts[0][1]/ts[1][1])+' mais que os '+plural(ts[1][0])+'. Vale manter esse formato.');
+  else if((m.salvos||0)>0||(m.compart||0)>0)fr.push('O que funcionou: seus posts foram <b>salvos '+fmt(m.salvos||0)+' vezes</b> e <b>compartilhados '+fmt(m.compart||0)+'</b>, sinal de conteúdo útil que as pessoas querem guardar e mandar para alguém.');
+  const d=document.createElement('div');d.className='rel-res';
+  d.innerHTML='<h4>✨ Resumo do mês</h4><a class="rr-top" href="'+escH(b.url)+'" target="_blank" rel="noopener">'+(b.img?'<img src="'+escH(b.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="rr-sem">🏆</span>')+'<span><small>🏆 Melhor post do mês</small><b>'+escH(nomeT(b.t))+(dd?' · '+escH(dd):'')+'</b><em>👁 '+fmt(al(b))+' · ❤ '+fmt(b.cur||0)+' · 💬 '+fmt(b.com||0)+'</em></span></a><ul>'+fr.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+  return d}
 function pintarRelatorio(g,mesP){
   const box=$('gsRelC');if(!box)return;const [a,mm]=(gsMes||'').split('-').map(Number);
   $('gsRelT').textContent=a?MESES[mm-1]+' '+a:'';
   const imprimir=()=>{const bt=document.createElement('button');bt.type='button';bt.className='btn sec rel-imp';bt.textContent='🖨️ Imprimir / salvar em PDF';
     bt.onclick=()=>{try{gsIr('rel')}catch(e){}$('gsRel').open=true;document.body.classList.add('imprimindo-rel');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('imprimindo-rel'),500)},120)};box.appendChild(bt)};
-  if(!mesP.length){box.innerHTML='<p class="vazio" style="margin:6px 0 0">Nenhum post do calendário neste mês.</p>';const bi=blocoInsights(g);if(bi)box.appendChild(bi);imprimir();return}
+  if(!mesP.length){box.innerHTML='<p class="vazio" style="margin:6px 0 0">Nenhum post do calendário neste mês.</p>';const rs=resumoMes(g);if(rs)box.prepend(rs);const bi=blocoInsights(g);if(bi)box.appendChild(bi);imprimir();return}
   const ap=mesP.filter(p=>p.status==='Aprovado').length,rf=mesP.filter(p=>p.status==='Refazer').length,pd=mesP.filter(pend).length;
   const tipos={};mesP.forEach(p=>tipos[p.tipo]=(tipos[p.tipo]||0)+1);const max=Math.max(...Object.values(tipos));
   const sem=[0,0,0,0,0];mesP.forEach(p=>{if(p.data)sem[Math.min(4,Math.floor((+p.data.slice(8)-1)/7))]++});const ms=Math.max(1,...sem);
@@ -1361,6 +1458,7 @@ function pintarRelatorio(g,mesP){
     '<p class="rel-taxa">'+(mesP.length?Math.round(ap/mesP.length*100):0)+'% aprovado · '+(ap+rf?Math.round(mesP.filter(p=>p.status==='Aprovado').length/(ap+rf)*100):0)+'% de aprovação entre os respondidos</p>'+
     '<button type="button" class="btn sec rel-imp">🖨️ Imprimir / salvar em PDF</button>';
   const bi=blocoInsights(g);if(bi)box.insertBefore(bi,box.querySelector('.rel-taxa'));
+  {const rs=resumoMes(g);if(rs)box.prepend(rs)}
   {const b0=box.querySelector('.rel-imp');if(b0)b0.remove();imprimir()}
 }
 // ---- baixar o post aprovado (vídeo e/ou imagens do carrossel) direto no celular: no iPhone vai para o Fotos pelo menu Compartilhar
@@ -1381,7 +1479,7 @@ function editarPost(g,p){
   const baseDe=n=>n.replace(/\.[^.]+$/,'');
   const linhas=p.arquivos.map((a,i)=>'<div class="ep-l" data-i="'+i+'"><img src="'+thumb(a.id).replace('w600','w200')+'" alt=""><span class="ep-t"><b>'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+(p.arquivos.length>1?' '+(i+1):'')+'</b><small>Atual</small></span>'+
     '<label class="ep-b">🔁 Trocar<input type="file" accept="image/*,video/*" class="ep-in"></label><button type="button" class="ep-b ep-x">🗑</button></div>').join('');
-  const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs)+'</div>':'')+
+  const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver" id="epMk">📍 Ver as marcações na imagem</button>':'')+'</div>':'')+
     '<div class="ep">'+linhas+'</div>'+arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true)+
     '<label>Legenda<textarea name="leg" rows="6" maxlength="2200">'+escH(p.legenda||'')+'</textarea></label>'+
     (g.propria?'':'<label class="ep-av"><input type="checkbox" name="avisar" checked> Avisar o cliente por e-mail que o post foi atualizado</label>')+'<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
@@ -1401,11 +1499,35 @@ function editarPost(g,p){
       prog('Salvando…');
       const j=await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,legenda:mudouLeg?leg:undefined,avisar:!!(f.avisar&&f.avisar.checked)});
       await admRecarregar('✏️ Post atualizado'+(j.avisou?' · e-mail enviado para '+j.avisou:' · o cliente vai ver “Nova versão”'))},'Salvar alterações');
+  if(f.querySelector('#epMk'))f.querySelector('#epMk').onclick=()=>marcarImagem(p,p.marcas,false);
   f.querySelectorAll('.ep-l').forEach(l=>{const inp=l.querySelector('input'),im=l.querySelector('img'),sm=l.querySelector('small'),x=l.querySelector('.ep-x');
     if(p.arquivos.length<2)x.hidden=true;
     inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;l.classList.remove('fora');sm.textContent='Nova: '+fl.name;l.classList.add('nova');
       if(/^image\//.test(fl.type))im.src=URL.createObjectURL(fl)};
     x.onclick=()=>{l.classList.toggle('fora');sm.textContent=l.classList.contains('fora')?'Vai sair do post':(inp.files[0]?'Nova: '+inp.files[0].name:'Atual');x.textContent=l.classList.contains('fora')?'↩':'🗑'}});
+}
+// ---- Marcar pontos na imagem do post (pedido de ajuste): toque na imagem para pôr um número e escreva o que mudar
+const obsSemMarcas=o=>String(o||'').split('\n').filter(l=>!/^📍/.test(l)).join('\n').replace(/^Marcações na imagem$/,'').trim();
+function marcarImagem(p,marcas,editavel,ok){
+  let m=(marcas||[]).map(x=>Object.assign({},x)),cur=0;const A=p.arquivos;if(!A.length)return;
+  if(m.length){const i=A.findIndex(a=>a.id===m[0].f);if(i>=0)cur=i}
+  const ov=document.createElement('div');ov.className='mk-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const fechar=()=>{ov.remove();document.body.style.overflow=''};
+  const pintar=()=>{const a=A[cur];const meus=m.map((x,i)=>[x,i]).filter(([x])=>x.f===a.id);
+    ov.innerHTML='<div class="mk-c"><div class="mk-h"><div><b>'+(editavel?'📍 Marque na imagem':'📍 Marcações do pedido de ajuste')+'</b><small>'+(editavel?'Toque no ponto da arte que precisa mudar e escreva o que fazer.':escH(p.titulo))+'</small></div><button type="button" class="mk-x" aria-label="Fechar">✕</button></div>'+
+      '<div class="mk-st"><div class="mk-w"><img src="'+thumb(a.id).replace('w600','w1200')+'" alt="Imagem '+(cur+1)+'" draggable="false">'+meus.map(([x,i])=>'<span class="mk-pin" style="left:'+(x.x*100)+'%;top:'+(x.y*100)+'%">'+(i+1)+'</span>').join('')+'</div></div>'+
+      (A.length>1?'<div class="mk-th">'+A.map((b,i)=>'<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'"><img src="'+thumb(b.id).replace('w600','w200')+'" alt="">'+(m.some(x=>x.f===b.id)?'<i>'+m.filter(x=>x.f===b.id).length+'</i>':'')+'</button>').join('')+'</div>':'')+
+      (a.t==='video'?'<p class="mk-dica">É um vídeo: a marcação fica na capa. Se for outra parte do vídeo, escreva o momento (ex.: “aos 10 segundos”).</p>':'')+
+      '<div class="mk-l">'+(meus.length?meus.map(([x,i])=>'<div class="mk-i"><span>'+(i+1)+'</span>'+(editavel?'<input type="text" maxlength="300" data-i="'+i+'" value="'+escH(x.t||'')+'" placeholder="O que mudar aqui?"><button type="button" data-del="'+i+'" aria-label="Tirar marcação '+(i+1)+'">✕</button>':'<p>'+escH(x.t||'(sem comentário)')+'</p>')+'</div>').join(''):'<p class="mk-dica">'+(editavel?'Nenhuma marcação nesta imagem ainda. Toque na imagem para marcar.':'Nenhuma marcação nesta imagem.')+'</p>')+'</div>'+
+      '<div class="mk-f">'+(editavel?'<button type="button" class="btn sec mk-cc">Cancelar</button><button type="button" class="btn mk-ok">Pronto'+(m.length?' · '+m.length+' marcaç'+(m.length>1?'ões':'ão'):'')+'</button>':'<button type="button" class="btn mk-cc">Fechar</button>')+'</div></div>';
+    ov.querySelector('.mk-x').onclick=fechar;ov.querySelector('.mk-cc').onclick=fechar;
+    ov.querySelectorAll('.mk-th button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;pintar()});
+    if(!editavel)return;
+    const img=ov.querySelector('.mk-w img');img.onclick=e=>{const r=img.getBoundingClientRect();m.push({f:a.id,x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)),t:''});pintar();const ins=ov.querySelectorAll('.mk-i input');if(ins.length)ins[ins.length-1].focus()};
+    ov.querySelectorAll('.mk-i input').forEach(inp=>inp.oninput=()=>{m[+inp.dataset.i].t=inp.value});
+    ov.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{m.splice(+b.dataset.del,1);pintar()});
+    ov.querySelector('.mk-ok').onclick=()=>{fechar();ok&&ok(m.filter(x=>x.f));if(m.length)toast('📍 '+m.length+' marcaç'+(m.length>1?'ões':'ão')+' · agora toque em “Enviar pedido”')}};
+  ov.onkeydown=e=>{if(e.key==='Escape')fechar()};pintar();
 }
 function cartao(g,p,n){
   const c=document.createElement('article');c.className='pc';c.dataset.k=p.k;c.style.animationDelay=Math.min(n*60,400)+'ms';
@@ -1417,14 +1539,14 @@ function cartao(g,p,n){
     '<span class="tp">'+escH(p.tipo)+(v>1?' · '+v:'')+'</span><span class="st" style="background:'+st.cor+'">'+(g.leitura&&st.r==='Aguardando você'?'Aguardando cliente':st.r)+'</span></div>'+
     '<div class="pc-b"><div class="pc-d">'+escH(dt)+'</div><h3>'+escH(p.titulo)+'</h3>'+
     (p.legenda?'<p class="pc-leg">'+escH(p.legenda)+'</p><button class="pc-mais" hidden>Ver legenda completa</button>':'')+
-    (p.status==='Refazer'&&p.obs?'<div class="pc-obs"><b>Seu pedido de ajuste:</b><br>'+escH(p.obs)+'</div>':'')+
+    (p.status==='Refazer'&&p.obs?'<div class="pc-obs"><b>'+(g.admin||g.leitura?'Pedido de ajuste da cliente:':'Seu pedido de ajuste:')+'</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver">📍 '+(p.marcas.length>1?'Ver as '+p.marcas.length+' marcações':'Ver a marcação')+' na imagem</button>':'')+'</div>':'')+
     (p.status==='Nova versão'?'<div class="pc-obs nv"><b>Nova versão!</b> A Brius atualizou este post'+(p.antes==='Refazer'&&p.obs?' depois do seu pedido: “'+escH(p.obs)+'”':'')+'. Dá uma olhada e responda de novo.</div>':'')+
     (p.status==='Aprovado'?'<div class="pc-obs ok">✓ Você aprovou'+(p.quando?' em '+escH(p.quando):'')+'.</div>':'')+
     (p.status==='Aprovado'&&v?'<button type="button" class="pc-dl">⬇️ '+(p.arquivos.some(x=>x.t==='video')?(v>1?'Baixar os '+v+' arquivos':'Baixar o vídeo'):(v>1?'Baixar as '+v+' imagens':'Baixar a imagem'))+' no celular</button>':'')+
     (p.pub?'<a class="pc-pubok" href="'+escH(p.pub.link)+'" target="_blank" rel="noopener">📤 Publicado no Instagram em '+escH(p.pub.quando)+' · ver post ↗</a>':(g.admin&&g.igPub&&!p.pub&&p.data&&p.data>=hojeISO()?'<label class="pc-ag">🕒 '+(g.autopub?(p.status==='Aprovado'?'Sai sozinho em ':'Se aprovado, sai em '):'Horário de publicação · ')+p.data.split('-').reverse().slice(0,2).join('/')+' às <input type="time" class="pc-hora" value="'+escH(p.hora||g.horaPadrao||'18:00')+'" aria-label="Horário de publicação"></label>':'')+
     (g.admin&&g.igPub&&p.status==='Aprovado'?'<button type="button" class="pc-pub">📤 Publicar no Instagram agora</button>':''))+
     (g.admin&&!g.propria?'<div class="pc-adm">👁️ Visualização da agência · quem aprova é o cliente</div>':g.leitura?'<div class="pc-adm">👁️ Só visualização · quem aprova é a cliente</div>':'')+'<button type="button" class="pc-sh" title="Gera um link que mostra só este post (sem aprovar nem ver os outros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar só este post</button>'+(g.admin&&!p.pub?'<div class="pc-adm2"><button type="button" class="pc-edit">✏️ Editar post</button><button type="button" class="pc-data">📅 Mudar data</button><button type="button" class="pc-del">🗑 Excluir post</button></div>':'')+'<div class="pc-ac"'+((g.admin&&!g.propria)||g.leitura?' hidden':'')+'><button class="ap'+(p.status==='Aprovado'?' feito':'')+'">'+(p.status==='Aprovado'?(p.pub?'✓ Aprovado':'✓ Aprovado · desfazer'):'✓ Aprovar')+'</button><button class="rf'+(p.status==='Refazer'?' feito':'')+'">'+(p.status==='Refazer'?'✎ Editar pedido':'✎ Pedir ajuste')+'</button></div>'+
-    '<div class="pc-aj" hidden><textarea maxlength="1500" placeholder="O que precisa mudar? Ex.: trocar a foto da capa, corrigir o preço na arte, mudar a música do vídeo…"></textarea><div class="bts"><button class="cc">Cancelar</button><button class="env">Enviar pedido</button></div></div>'+
+    '<div class="pc-aj" hidden><button type="button" class="mk-bt">📍 Marcar na imagem <span class="mk-n"></span></button><textarea maxlength="1500" placeholder="O que precisa mudar? Ex.: trocar a foto da capa, corrigir o preço na arte, mudar a música do vídeo… (ou marque o ponto na imagem)"></textarea><div class="bts"><button class="cc">Cancelar</button><button class="env">Enviar pedido</button></div></div>'+
     (p.quando&&p.status!=='Aprovado'?'<span class="pc-q">Respondido em '+escH(p.quando)+'</span>':'')+'</div>';
   // carrossel
   let i=gsIdx[p.k]||0;const tr=c.querySelector('.tr'),pts=[...c.querySelectorAll('.pts i')];
@@ -1441,7 +1563,11 @@ function cartao(g,p,n){
     if(p.status==='Aprovado'&&p.pub){toast('Este post já foi publicado no Instagram.');return}
     if(p.status==='Aprovado')confirmar('Desfazer a aprovação?',itensConf([p])+'<p class="cf-dica">O post volta para “aguardando” e você pode aprovar ou pedir ajuste de novo.</p>','↩ Sim, desfazer',()=>responder(g,[p.k],'Desfazer',''));
     else confirmar('Aprovar este post?',itensConf([p])+'<p class="cf-dica">Viu todas as imagens e a legenda? Se aprovar sem querer, dá para desfazer depois.</p>','✓ Sim, aprovar',()=>responder(g,[p.k],'Aprovado',''))};
-  c.querySelector('.rf').onclick=()=>{aj.hidden=!aj.hidden;if(!aj.hidden){ta.value=p.status==='Refazer'?p.obs||'':'';ta.focus()}};
+  let mk=p.status==='Refazer'&&p.marcas?p.marcas.map(x=>Object.assign({},x)):[];
+  const mkN=()=>{aj.querySelector('.mk-n').textContent=mk.length?'· '+mk.length+' marcaç'+(mk.length>1?'ões':'ão'):''};mkN();
+  aj.querySelector('.mk-bt').onclick=()=>marcarImagem(p,mk,true,m=>{mk=m;mkN()});
+  const mv=c.querySelector('.mk-ver');if(mv)mv.onclick=()=>marcarImagem(p,p.marcas,false);
+  c.querySelector('.rf').onclick=()=>{aj.hidden=!aj.hidden;if(!aj.hidden){ta.value=p.status==='Refazer'?obsSemMarcas(p.obs):'';ta.focus()}};
   aj.querySelector('.cc').onclick=()=>{aj.hidden=true};
   c.querySelector('.pc-sh').onclick=e=>compartilharPost(g,p,e.currentTarget);
   const bd=c.querySelector('.pc-data');if(bd)bd.onclick=()=>modal('Mudar a data do post',itensConf([p])+campo('data','Nova data','date',' required value="'+escH(p.data||'')+'"')+'<p class="am-dica">Os arquivos no Drive são renomeados com a nova data. A aprovação continua valendo.</p>',
@@ -1467,7 +1593,7 @@ function cartao(g,p,n){
     try{const j=await api({acao:'adm_publicar',sessao:guardar.get(),ent:g.id,k:p.k});if(!j.ok){if(j.sair){guardar.set('');location.reload();return}throw new Error(j.erro)}
       p.pub=j.pub;const y=scrollY;pintarGestao(g);window.scrollTo(0,y);toast('📤 Publicado no Instagram!','Ver post',()=>open(j.pub.link,'_blank'),9000)}
     catch(e){bp.disabled=false;bp.textContent='📤 Publicar no Instagram agora';toast(e.message||'Não foi possível publicar agora.',null,null,7000)}});
-  aj.querySelector('.env').onclick=()=>{if(!ta.value.trim()){ta.focus();ta.placeholder='Escreva o que precisa mudar 🙂';return}responder(g,[p.k],'Refazer',ta.value.trim())};
+  aj.querySelector('.env').onclick=()=>{if(!ta.value.trim()&&!mk.length){ta.focus();ta.placeholder='Escreva o que precisa mudar ou marque na imagem 🙂';return}responder(g,[p.k],'Refazer',ta.value.trim(),mk)};
   const dlb=c.querySelector('.pc-dl');if(dlb)dlb.onclick=()=>baixarPost(p,dlb);
   return c;
 }
@@ -1759,17 +1885,18 @@ async function compartilharPost(g,p,b){
   }catch(e){toast(e.message||'Não foi possível gerar o link agora.')}
   b.disabled=false;b.innerHTML=t0;
 }
-async function responder(g,ks,status,obs){
+async function responder(g,ks,status,obs,marcas){
   // muda na tela na hora e envia em segundo plano; se der erro, volta como estava
   const antes={};g.posts.forEach(p=>{if(ks.indexOf(p.k)>=0)antes[p.k]={status:p.status,obs:p.obs,quando:p.quando,antes:p.antes}});
-  const aplicar=(quando)=>g.posts.forEach(p=>{if(ks.indexOf(p.k)>=0){if(status==='Desfazer'){p.status='Aguardando';p.obs='';p.quando=''}else{p.status=status;p.obs=obs;p.quando=quando||p.quando}p.antes=''}});
+  const mkTxt=(p,m)=>m&&m.length?'\n📍 '+m.map((x,n)=>(n+1)+') '+(p.arquivos.length>1?'imagem '+(p.arquivos.findIndex(a=>a.id===x.f)+1)+': ':'')+(x.t||'(sem comentário)')).join(' · '):'';
+  const aplicar=(quando)=>g.posts.forEach(p=>{if(ks.indexOf(p.k)>=0){if(status==='Desfazer'){p.status='Aguardando';p.obs='';p.quando='';p.marcas=null}else{p.status=status;p.obs=status==='Refazer'?(obs||'Marcações na imagem')+mkTxt(p,marcas):obs;p.marcas=status==='Refazer'&&marcas&&marcas.length?marcas:null;p.quando=quando||p.quando}p.antes=''}});
   const repintar=()=>{const y=scrollY;pintarGestao(g);window.scrollTo(0,y);
     const mb=$('gAbas').querySelector('.marca[aria-pressed="true"]');if(mb){const pd=g.posts.filter(pend).length;mb.querySelector('small').textContent=pd?pd+' para aprovar':'Tudo em dia ✓';const bd=mb.querySelector('.mb');if(bd){if(pd)bd.textContent=pd;else bd.remove()}}};
   aplicar(new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',''));repintar();
   ks.forEach(k=>{const el=document.querySelector('.pc[data-k="'+CSS.escape(k)+'"]');if(el)el.classList.add('pop')});
   if(status==='Aprovado')toast(ks.length>1?'✓ '+ks.length+' posts aprovados!':'✓ Post aprovado!','↩ Desfazer',()=>responder(g,ks,'Desfazer',''),9000);
   else toast(status==='Desfazer'?'↩ Aprovação desfeita · o post voltou para “aguardando”':'✎ Pedido de ajuste enviado para a Brius');
-  (async()=>{try{const j=await api({acao:'aprovar',sessao:guardar.get(),ent:g.id,k:ks,status:status,obs:obs});
+  (async()=>{try{const j=await api({acao:'aprovar',sessao:guardar.get(),ent:g.id,k:ks,status:status,obs:obs,marcas:status==='Refazer'?(marcas||[]):[]});
     if(!j.ok){if(j.sair){guardar.set('');location.reload();return}throw new Error(j.erro)}
     if(j.quando&&status!=='Desfazer'){g.posts.forEach(p=>{if(ks.indexOf(p.k)>=0)p.quando=j.quando})}
   }catch(e){g.posts.forEach(p=>{const a=antes[p.k];if(a)Object.assign(p,a)});repintar();toast((e.message||'Não foi possível enviar agora.')+' Nada foi alterado, tente de novo.')}})();
