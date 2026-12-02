@@ -134,7 +134,7 @@
     el.querySelectorAll('.bcal-h button').forEach(b=>b.onclick=()=>{dia=null;mes+=+b.dataset.d;if(mes<0){mes=11;ano--}if(mes>11){mes=0;ano++}pintar()});
     pintar();
     fetch(API+'?acao=eventos').then(r=>r.json()).then(j=>{
-      evs=(j&&j.eventos||[]).filter(e=>e.data&&e.pronto!==false).sort((a,b)=>b.data.localeCompare(a.data));
+      evs=(j&&j.eventos||[]).filter(e=>e.data&&e.pronto!==false&&!e.codigo)/* evento com código é privado: só entra quem tem o link/QR */.sort((a,b)=>b.data.localeCompare(a.data));
       prox=(j&&j.proximos||[]).filter(p=>p.data);
       const mi=d=>(+d.slice(0,4))*12+(+d.slice(5,7)-1),cur=hoje.getFullYear()*12+hoje.getMonth();
       const temNoMes=evs.some(e=>mi(e.data)===cur)||prox.some(p=>mi(p.data)===cur);
