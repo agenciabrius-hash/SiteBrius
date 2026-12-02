@@ -1357,10 +1357,12 @@ function sisFotos(g){const ids=[];(g.posts||[]).forEach(p=>(p.arquivos||[]).forE
 function pintarSistema(g){const box=$('gsSis');if(!box)return;const c=g.cotSis,fs=sisFotos(g);
   box.innerHTML='<div class="sis-card"><div class="sis-th">'+[0,1,2].map(i=>fs[i]?'<img src="'+thumb(fs[i])+'" alt="" loading="lazy">':'<span></span>').join('')+'</div>'+
     '<div class="sis-tx"><small>✨ Novidade da Brius</small><b>Um site só seu, '+escH(((g.marca&&g.marca.resp)||'').split(' ')[0]||'')+'</b><p>Catálogo das suas unhas, agendamento online, lembrete de manutenção e arte pronta para o story. Veja o protótipo de como ficaria, com as fotos dos seus posts, e escolha o que você quer.</p>'+
-    (c?'<p class="sis-ok">✅ Você pediu uma cotação em '+escH(c.quando)+'. A Sabrina vai conversar com você pelo WhatsApp.</p>':'')+
+    (c?'<p class="sis-ok">✅ '+(g.admin?'Ela pediu':'Você pediu')+' uma cotação em '+escH(c.quando)+'.'+(g.admin?'':' A Sabrina vai conversar com você pelo WhatsApp.')+'</p>':'')+
+    (g.admin?'<p class="sis-ok" style="color:var(--gold-soft)">'+(g.cotVisto?'👀 Ela abriu o protótipo '+g.cotVisto.n+'x · primeira vez em '+escH(g.cotVisto.primeira)+(g.cotVisto.n>1?' · última em '+escH(g.cotVisto.ultima):''):'👀 Ela ainda não abriu o protótipo.')+'</p>':'')+
     '<button type="button" class="btn" id="sisAbre">'+(c?'Ver o protótipo de novo':'✨ Ver o protótipo e cotar')+'</button></div></div>';
   $('sisAbre').onclick=()=>abrirPrototipo(g)}
 function abrirPrototipo(g){
+  if(!g.admin&&!VER)chamar({acao:'cotar_visto',ent:g.id}).catch(()=>{}); // avisa a agência que ela abriu
   if(!document.getElementById('fGV')){const l=document.createElement('link');l.id='fGV';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap';document.head.appendChild(l)}
   const fs=sisFotos(g),ph=i=>fs.length?'<img src="'+thumb(fs[i%fs.length])+'" alt="" loading="lazy">':'<span class="sp-ph"></span>',nome=((g.marca&&g.marca.resp)||'Greice Fonseca');
   const EST=[['Alongamento em gel','⏱ 2h30','2h30'],['Encapsulada','⏱ 2h','2h'],['Nail art','⏱ +30 min','+30 min'],['Esmaltação em gel','⏱ 1h','1h'],['Manutenção','⏱ 1h30','1h30'],['Francesinha','⏱ 1h30','1h30']];
