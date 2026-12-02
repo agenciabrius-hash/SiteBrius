@@ -1347,7 +1347,7 @@ function pintarMaterial(g){const box=$('gsMat');if(!box)return;const L=g.materia
     catch(e){pr.textContent='⚠️ '+(e.message||'Não foi possível enviar agora.')+' Tente de novo.';bt.disabled=false;inp.disabled=false}
     finally{window.onbeforeunload=ant||null}}}
 // ---- "Seu site": protótipo de um sistema próprio para a cliente (catálogo, agenda, manutenção, story) + pedido de cotação
-const SIS_ITENS=[['catalogo','💅 Catálogo de unhas','Seus trabalhos separados por estilo, com preço e tempo. A cliente toca em “Quero esse” e cai no seu WhatsApp com a mensagem pronta. Link para a bio do Instagram.'],
+const SIS_ITENS=[['catalogo','💅 Catálogo de unhas','Seus trabalhos separados por estilo, com o tempo de cada um. A cliente toca em “Quero esse” e cai no seu WhatsApp com a mensagem pronta. Link para a bio do Instagram.'],
   ['agenda','📅 Agendamento online','A cliente escolhe o serviço, o dia e o horário livre. Você recebe o pedido e confirma pelo WhatsApp. Acaba o “tem horário sábado?” no direct.'],
   ['manutencao','🔔 Lembrete de manutenção','O sistema lembra você de quem está na hora da manutenção (ex.: 20 dias depois) e já deixa a mensagem pronta para mandar.'],
   ['story','📸 Arte pronta para o story','Você sobe a foto da unha que acabou de fazer e o sistema monta o story com a sua marca. É só baixar e postar.']];
@@ -1355,28 +1355,28 @@ function sisFotos(g){const ids=[];(g.posts||[]).forEach(p=>(p.arquivos||[]).forE
 function pintarSistema(g){const box=$('gsSis');if(!box)return;const c=g.cotSis,fs=sisFotos(g);
   box.innerHTML='<div class="sis-card"><div class="sis-th">'+[0,1,2].map(i=>fs[i]?'<img src="'+thumb(fs[i])+'" alt="" loading="lazy">':'<span></span>').join('')+'</div>'+
     '<div class="sis-tx"><small>✨ Novidade da Brius</small><b>Um site só seu, '+escH(((g.marca&&g.marca.resp)||'').split(' ')[0]||'')+'</b><p>Catálogo das suas unhas, agendamento online, lembrete de manutenção e arte pronta para o story. Veja o protótipo de como ficaria, com as fotos dos seus posts, e escolha o que você quer.</p>'+
-    (c?'<p class="sis-ok">✅ Você pediu uma cotação em '+escH(c.quando)+'. A Brius vai te mandar a proposta pelo WhatsApp.</p>':'')+
+    (c?'<p class="sis-ok">✅ Você pediu uma cotação em '+escH(c.quando)+'. A Sabrina vai conversar com você pelo WhatsApp.</p>':'')+
     '<button type="button" class="btn" id="sisAbre">'+(c?'Ver o protótipo de novo':'✨ Ver o protótipo e cotar')+'</button></div></div>';
   $('sisAbre').onclick=()=>abrirPrototipo(g)}
 function abrirPrototipo(g){
   if(!document.getElementById('fGV')){const l=document.createElement('link');l.id='fGV';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap';document.head.appendChild(l)}
   const fs=sisFotos(g),ph=i=>fs.length?'<img src="'+thumb(fs[i%fs.length])+'" alt="" loading="lazy">':'<span class="sp-ph"></span>',nome=((g.marca&&g.marca.resp)||'Greice Fonseca');
-  const EST=[['Alongamento em gel','a partir de R$ 150','2h30'],['Encapsulada','a partir de R$ 130','2h'],['Nail art','a partir de R$ 15/unha','+30 min'],['Esmaltação em gel','a partir de R$ 70','1h'],['Manutenção','a partir de R$ 100','1h30'],['Francesinha','a partir de R$ 90','1h30']];
+  const EST=[['Alongamento em gel','⏱ 2h30','2h30'],['Encapsulada','⏱ 2h','2h'],['Nail art','⏱ +30 min','+30 min'],['Esmaltação em gel','⏱ 1h','1h'],['Manutenção','⏱ 1h30','1h30'],['Francesinha','⏱ 1h30','1h30']];
   const ov=document.createElement('div');ov.className='sp-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);document.body.style.overflow='hidden';
   const sel=new Set((g.cotSis&&g.cotSis.itens)||SIS_ITENS.map(x=>x[0]));
-  ov.innerHTML='<div class="sp-top"><div><b>✨ Protótipo · Seu site</b><small>Demonstração: as fotos são dos seus posts e os preços, horários e clientes são de exemplo.</small></div><button type="button" class="sp-x" aria-label="Fechar">✕</button></div>'+
+  ov.innerHTML='<div class="sp-top"><div><b>✨ Protótipo · Seu site</b><small>Demonstração: as fotos são dos seus posts e os horários e clientes são de exemplo.</small></div><button type="button" class="sp-x" aria-label="Fechar">✕</button></div>'+
    '<div class="sp-grid"><div class="sp-cel"><div class="sp-fone"><div class="sp-hd"><span class="sp-lg">Gf</span><span><b>'+escH(nome)+'</b><small>Nail Designer</small></span></div>'+
      '<div class="sp-tabs" role="tablist">'+[['cat','Catálogo'],['ag','Agendar'],['man','Manutenção'],['st','Story']].map((t,i)=>'<button type="button" data-t="'+t[0]+'" aria-pressed="'+(!i)+'">'+t[1]+'</button>').join('')+'</div><div class="sp-tela" id="spTela"></div></div>'+
      '<p class="sp-dica">👆 Toque nas abas e nos botões para testar.</p></div>'+
    '<div class="sp-op"><h3>O que você quer no seu site?</h3>'+SIS_ITENS.map(x=>'<label class="sp-it"><input type="checkbox" value="'+x[0]+'"'+(sel.has(x[0])?' checked':'')+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>').join('')+
-     '<label class="sp-obs">Quer contar algo? <small>(opcional)</small><textarea id="spObs" rows="3" maxlength="1500" placeholder="Ex.: atendo só com horário marcado, quero mostrar os valores, tenho 2 profissionais…">'+escH((g.cotSis&&g.cotSis.obs)||'')+'</textarea></label>'+
-     '<button type="button" class="sp-cot" id="spCot">💌 Quero uma cotação</button><p class="sp-msg" id="spMsg">'+(g.cotSis?'Você já pediu em '+escH(g.cotSis.quando)+'. Pode pedir de novo se mudou de ideia.':'Sem compromisso: a Brius te manda a proposta pelo WhatsApp.')+'</p></div></div>';
+     '<label class="sp-obs">Quer contar algo? <small>(opcional)</small><textarea id="spObs" rows="3" maxlength="1500" placeholder="Ex.: atendo só com horário marcado, tenho 2 profissionais…">'+escH((g.cotSis&&g.cotSis.obs)||'')+'</textarea></label>'+
+     '<button type="button" class="sp-cot" id="spCot">💌 Quero uma cotação</button><p class="sp-msg" id="spMsg">'+(g.cotSis?'Você já pediu em '+escH(g.cotSis.quando)+'. Pode pedir de novo se mudou de ideia.':'Sem compromisso: abre uma conversa no WhatsApp com a Sabrina, da Brius.')+'</p></div></div>';
   const fechar=()=>{ov.remove();document.body.style.overflow=''};ov.querySelector('.sp-x').onclick=fechar;ov.onkeydown=e=>{if(e.key==='Escape')fechar()};
   const tela=$('spTela');const aviso=t=>{let a=tela.querySelector('.sp-av');if(!a){a=document.createElement('div');a.className='sp-av';tela.appendChild(a)}a.innerHTML=t;a.classList.remove('on');void a.offsetWidth;a.classList.add('on')};
   const T={
     cat:()=>{tela.innerHTML='<div class="sp-ch">'+['Todos','Alongamento','Encapsulada','Nail art','Gel'].map((c,i)=>'<span'+(i?'':' class="on"')+'>'+c+'</span>').join('')+'</div><div class="sp-gal">'+EST.map((e,i)=>'<button type="button" data-i="'+i+'">'+ph(i)+'<span><b>'+e[0]+'</b><small>'+e[1]+'</small></span></button>').join('')+'</div>';
       tela.querySelectorAll('.sp-ch span').forEach(c=>c.onclick=()=>{tela.querySelectorAll('.sp-ch span').forEach(x=>x.classList.toggle('on',x===c))});
-      tela.querySelectorAll('.sp-gal button').forEach(b=>b.onclick=()=>{const e=EST[+b.dataset.i];tela.innerHTML='<button type="button" class="sp-volta">‹ Catálogo</button><div class="sp-big">'+ph(+b.dataset.i)+'</div><h4>'+e[0]+'</h4><p class="sp-pr">'+e[1]+' · ⏱ '+e[2]+'</p><p class="sp-ds">Feita com produtos de qualidade e acabamento impecável. Dura em média 3 semanas.</p><button type="button" class="sp-zap">💬 Quero esse</button>';
+      tela.querySelectorAll('.sp-gal button').forEach(b=>b.onclick=()=>{const e=EST[+b.dataset.i];tela.innerHTML='<button type="button" class="sp-volta">‹ Catálogo</button><div class="sp-big">'+ph(+b.dataset.i)+'</div><h4>'+e[0]+'</h4><p class="sp-pr">⏱ '+e[2]+' de atendimento</p><p class="sp-ds">Feita com produtos de qualidade e acabamento impecável. Dura em média 3 semanas.</p><button type="button" class="sp-zap">💬 Quero esse</button>';
         tela.querySelector('.sp-volta').onclick=T.cat;tela.querySelector('.sp-zap').onclick=()=>aviso('Abriria o seu WhatsApp com:<br><i>“Oi, Greice! Vi no seu site e quero fazer: <b>'+e[0]+'</b> 💅”</i>')})},
     ag:()=>{const hj=new Date();const ds=[...Array(7)].map((_,i)=>{const d=new Date(hj);d.setDate(hj.getDate()+i+1);return d});let sv=0,di=0,hr='';
       const pint=()=>{tela.innerHTML='<p class="sp-lb">1. Serviço</p><div class="sp-sv">'+EST.slice(0,4).map((e,i)=>'<button type="button" data-s="'+i+'" class="'+(i===sv?'on':'')+'"><b>'+e[0]+'</b><small>'+e[2]+'</small></button>').join('')+'</div>'+
@@ -1391,10 +1391,13 @@ function abrirPrototipo(g){
     st:()=>{tela.innerHTML='<p class="sp-lb">Você escolhe a foto, o sistema monta</p><div class="sp-story">'+ph(1)+'<span class="sp-sg">Gf</span><span class="sp-sb"><b>Encapsulada nude</b><small>agende pelo link na bio ✨</small></span></div><button type="button" class="sp-zap">⬇ Baixar story</button>';
       tela.querySelector('.sp-zap').onclick=()=>aviso('Baixaria a arte pronta para postar no story 📲')}};
   ov.querySelectorAll('.sp-tabs button').forEach(b=>b.onclick=()=>{ov.querySelectorAll('.sp-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));T[b.dataset.t]()});T.cat();
-  $('spCot').onclick=async()=>{const it=[...ov.querySelectorAll('.sp-it input:checked')].map(x=>x.value);const m=$('spMsg');if(!it.length){m.textContent='Marque pelo menos uma parte que você quer.';return}
-    const b=$('spCot');b.disabled=true;b.textContent='Enviando…';
-    try{const j=await chamar({acao:'cotar_sistema',ent:g.id,itens:it,obs:$('spObs').value.trim()});g.cotSis=j.cotSis;m.innerHTML='💛 <b>Pedido enviado!</b> A Brius vai te mandar a proposta pelo WhatsApp.';b.textContent='✓ Cotação pedida';pintarSistema(g)}
-    catch(e){m.textContent=e.message;b.disabled=false;b.textContent='💌 Quero uma cotação'}};
+  $('spCot').onclick=()=>{const it=[...ov.querySelectorAll('.sp-it input:checked')].map(x=>x.value);const m=$('spMsg');if(!it.length){m.textContent='Marque pelo menos uma parte que você quer.';return}
+    const obs=$('spObs').value.trim(),nm=((g.marca&&g.marca.resp)||'').split(' ')[0];
+    const txt='Oi, Sabrina! '+(nm?'Aqui é a '+nm+'. ':'')+'Vi o protótipo do site na minha área da Brius e quero uma cotação de:\n'+it.map(k=>'• '+(SIS_ITENS.find(x=>x[0]===k)||['',k])[1].replace(/^\S+\s/,'')).join('\n')+(obs?'\n\n'+obs:'');
+    if(g.cotWhats)window.open('https://wa.me/'+g.cotWhats+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    m.innerHTML='💛 <b>Pronto!</b> Abrimos a conversa com a Sabrina no WhatsApp. É só enviar a mensagem.';
+    // registra o pedido para a agência (em segundo plano)
+    chamar({acao:'cotar_sistema',ent:g.id,itens:it,obs:obs}).then(j=>{g.cotSis=j.cotSis;pintarSistema(g)}).catch(()=>{})};
 }
 function pintarRoteiros(g){const box=$('gsRot');if(!box)return;const L=g.roteiros||[];const hj=hojeISO();const brD=d=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})};
   const dias=[...new Set(L.map(r=>r.data))].sort();const prox=g.capt&&(g.capt.minhas||[]).filter(x=>x.data>=hj&&x.status!=='Sem gravação').map(x=>x.data).sort()[0];
