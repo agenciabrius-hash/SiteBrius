@@ -2190,7 +2190,7 @@ async function admPropostas(r){if(!r){toast('Abrindo…');try{r=await chamar({ac
   f.querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{const p=r.lista.find(x=>x.t===b.dataset.pc);try{await navigator.clipboard.writeText(p.link);b.textContent='copiado ✓'}catch(e){toast(p.link)}});
   f.querySelectorAll('[data-pa]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='toque de novo (o link para de abrir)';return}try{admPropostas(await chamar({acao:'adm_prop',op:'apagar',t:b.dataset.pa}))}catch(e){toast(e.message)}});
   $('prVid').onchange=async e=>{const v=e.target.files[0];if(!v)return;const lb=e.target.parentNode;try{const pa=await chamar({acao:'adm_prop',op:'pasta'});
-      const id=await subirGrande(pa.pasta,v,v.name,n=>{lb.firstChild.textContent='Enviando… '+n+'%'},true);if(!id)throw new Error('O vídeo não terminou de subir.');
+      const id=await subirGrande(pa.pasta,v,v.name,n=>{lb.firstChild.textContent='Enviando… '+(/%/.test(n)?n:n+'%')},true);if(!id)throw new Error('O vídeo não terminou de subir.');
       admPropostas(await chamar({acao:'adm_prop',op:'video',id:id}));toast('✓ Vídeo da proposta atualizado')}catch(x){toast(x.message||'Não deu para subir o vídeo');lb.firstChild.textContent='Tentar de novo'}}}
 // ---- depoimentos em vídeo (aparecem na página inicial, em Avaliações)
 async function admDepoimentos(lista){if(!lista){toast('Abrindo…');try{lista=(await chamar({acao:'adm_depo',op:'lista'})).lista||[]}catch(e){toast(e.message);return}}
@@ -2199,7 +2199,7 @@ async function admDepoimentos(lista){if(!lista){toast('Abrindo…');try{lista=(a
     '<h3 class="qr-h">Adicionar depoimento</h3>'+arqCampo('video','Vídeo do depoimento (de preferência em pé)',false,'video/*')+'<div class="am-2">'+campo('nome','Nome do cliente','text',' maxlength="80" required')+campo('evento','Evento / serviço','text',' maxlength="80" placeholder="Ex.: Bodas, Casamento, Gestão de redes"')+'</div>'+
     '<p class="am-dica">Peça autorização do cliente para usar o vídeo no site. Dá para esconder ou tirar a qualquer momento (o vídeo continua no Drive).</p>',
     async(fm,st)=>{const v=fm.video.files[0];if(!v)throw new Error('Escolha o vídeo.');const p=await chamar({acao:'adm_depo',op:'pasta'});
-      const id=await subirGrande(p.pasta,v,v.name,n=>st&&st('Enviando o vídeo… '+n+'%'),true);if(!id)throw new Error('O vídeo não terminou de subir. Tente de novo.');
+      const id=await subirGrande(p.pasta,v,v.name,n=>st&&st('Enviando o vídeo… '+(/%/.test(n)?n:n+'%')),true);if(!id)throw new Error('O vídeo não terminou de subir. Tente de novo.');
       const r=await chamar({acao:'adm_depo',op:'nova',id:id,nome:fm.nome.value,evento:fm.evento.value});toast('✓ Depoimento no site');setTimeout(()=>admDepoimentos(r.lista),60)},'Subir depoimento');
   f.querySelectorAll('[data-dp]').forEach(b=>b.onclick=async()=>{if(b.dataset.dp==='tirar'&&!b.dataset.c){b.dataset.c=1;b.textContent='toque de novo para tirar';return}
     try{const r=await chamar({acao:'adm_depo',op:b.dataset.dp,id:b.dataset.id});admDepoimentos(r.lista)}catch(e){toast(e.message)}})}
@@ -2284,7 +2284,7 @@ async function subir(pasta,files,nomeDe,progresso,publico){
   const lista=[...files];let n=0;const ids=[];
   for(const f of lista){
     const nm=nomeDe?nomeDe(f,n,lista.length):f.name;
-    if(f.size>30*1024*1024){ids.push(await subirGrande(pasta,f,nm,p=>progresso&&progresso('Enviando '+(n+1)+' de '+lista.length+'… ('+f.name+') '+p+'%'),publico));n++;continue}
+    if(f.size>30*1024*1024){ids.push(await subirGrande(pasta,f,nm,p=>progresso&&progresso('Enviando '+(n+1)+' de '+lista.length+'… ('+f.name+') '+(/%/.test(p)?p:p+'%')),publico));n++;continue}
     progresso&&progresso('Enviando '+(n+1)+' de '+lista.length+'… ('+f.name+')');
     const j=await api({acao:'adm_arquivo',sessao:guardar.get(),pasta:pasta,nome:nomeDe?nomeDe(f,n,lista.length):f.name,tipo:f.type||'application/octet-stream',b64:await lerB64(f),publico:!!publico});
     if(!j.ok)throw new Error(j.erro||'Falha ao enviar '+f.name);ids.push(j.id);n++}
@@ -2300,7 +2300,7 @@ async function subirGrande(pasta,f,nome,pct,publico){
   if(!j.ok)throw new Error(j.erro||'Não foi possível começar o envio de '+f.name);
   const ant=window.onbeforeunload;window.onbeforeunload=()=>'O vídeo ainda está sendo enviado.';
   try{const id=await new Promise((ok,erro)=>{const x=new XMLHttpRequest();x.open('PUT',j.url);x.setRequestHeader('Content-Type',f.type||'application/octet-stream');
-      x.upload.onprogress=e=>{if(e.lengthComputable)pct(Math.floor(e.loaded/e.total*100))};
+      x.upload.onprogress=e=>{if(e.lengthComputable){const v=Math.floor(e.loaded/e.total*100);pct(v>=100?'100% · o Drive está finalizando o vídeo, só um instante…':v)}};
       x.onload=()=>{if(x.status===200||x.status===201){let r={};try{r=JSON.parse(x.responseText)}catch(e){}ok(r.id||'')}else erro(new Error('O Drive recusou o envio de '+f.name+' ('+x.status+'). Tente de novo.'))};
       x.onerror=()=>erro(new Error('A conexão caiu enviando '+f.name+'. Tente de novo (ou coloque direto no Drive).'));x.send(f)});
     await api({acao:'adm_upload_fim',sessao:guardar.get(),pasta:pasta,id:id,publico:!!publico});return id}
@@ -2381,10 +2381,14 @@ function formPost(g,dataPre){
     if(d.tipo==='Stories'&&!/\bstor(y|ies)\b/i.test(tit))tit='Stories '+tit;if(d.tipo==='Reels'&&!/reel/i.test(tit))tit='Reels '+tit;
     const base=dd+'-'+m+'-'+a+' '+tit;const pasta=g.pastaId;
     await subir(pasta,f.arqs.files,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
-    if(d.legenda.trim())await chamar({acao:'adm_texto',pasta:pasta,nome:base,texto:d.legenda.trim()});
-    // horário de publicação: mesma chave que o site usa para o post (data|título)
-    if(d.hora){const k=d.data+'|'+(tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post').toLowerCase();try{await chamar({acao:'adm_hora',ent:g.id,k:k,hora:d.hora})}catch(e){toast('Post adicionado, mas o horário não foi salvo: '+e.message)}}
-    gsMes=a+'-'+m;await admRecarregar('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:''))},'Adicionar post');
+    st('✓ Arquivo no Drive. Salvando legenda e horário…');
+    // legenda e horário ao mesmo tempo (horário: mesma chave que o site usa para o post, data|título)
+    const k=d.data+'|'+(tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post').toLowerCase();
+    await Promise.all([d.legenda.trim()?chamar({acao:'adm_texto',pasta:pasta,nome:base,texto:d.legenda.trim()}):null,
+      d.hora?chamar({acao:'adm_hora',ent:g.id,k:k,hora:d.hora}).catch(e=>toast('Post adicionado, mas o horário não foi salvo: '+e.message)):null]);
+    // fecha na hora; o calendário se atualiza sozinho em segundo plano
+    gsMes=a+'-'+m;toast('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:'')+' · atualizando o calendário…');
+    setTimeout(()=>admRecarregar().catch(e=>toast('O post foi adicionado. Atualize a página para ver.')),0)},'Adicionar post');
 }
 function formProximo(){
   modal('Próximo evento','<div class="am-2">'+campo('data','Data','date',' required')+campo('hora','Horário','time')+'</div>'+campo('nome','Nome do evento','text',' required')+campo('local','Local (ex.: Neo Química Arena)')+
