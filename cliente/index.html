@@ -1690,7 +1690,9 @@ function cartao(g,p,n){
         .catch(x=>{Object.assign(p,antes);gsMes=mesAntes;const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2);toast('Não deu para mudar a data: '+x.message)})},'Salvar data');
   const be=c.querySelector('.pc-edit');if(be)be.onclick=()=>editarPost(g,p);
   const bx=c.querySelector('.pc-del');if(bx)bx.onclick=()=>confirmar('Excluir este post?',itensConf([p])+'<p class="cf-dica">Os arquivos vão para a <b>lixeira do Google Drive</b> (dá para recuperar por 30 dias) e o post sai do calendário'+(g.propria?'':' do cliente')+'.</p>','🗑 Sim, excluir',
-    async()=>{await chamar({acao:'adm_postexcluir',ent:g.id,k:p.k});await admRecarregar('🗑 Post excluído')});
+    async()=>{// some na hora; o Drive termina por trás
+      g.posts=g.posts.filter(x=>x!==p);pintarGestao(g);toast('🗑 Post excluído');
+      chamar({acao:'adm_postexcluir',ent:g.id,k:p.k}).catch(e=>{toast('⚠️ Não deu para excluir: '+e.message);admRecarregar()})});
   const hi=c.querySelector('.pc-hora');if(hi)hi.onchange=async()=>{const v=hi.value;hi.disabled=true;
     try{const j=await api({acao:'adm_hora',sessao:guardar.get(),ent:g.id,k:p.k,hora:v});if(!j.ok){if(j.sair){guardar.set('');location.reload();return}throw new Error(j.erro)}
       p.hora=j.hora||g.horaPadrao;hi.value=p.hora;toast('🕒 Horário salvo: '+p.hora)}catch(e){hi.value=p.hora||g.horaPadrao||'18:00';toast(e.message||'Não foi possível salvar.')}hi.disabled=false};
