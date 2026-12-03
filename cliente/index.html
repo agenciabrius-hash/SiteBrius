@@ -2352,7 +2352,7 @@ function checarContrato(f,html){const ex=f.querySelector('.lim');if(!html){if(ex
   f.querySelector('.lim').scrollIntoView({behavior:'smooth',block:'nearest'});throw new Error('Passa do limite do contrato. Marque a confirmação para continuar.')}
 function formPost(g,dataPre){
   const hj=new Date();const iso=dataPre||new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  modal('Novo post · '+escH(g.marca&&g.marca.nome||g.evento),'<div class="am-2">'+campo('data','Data da publicação','date',' required value="'+iso+'"')+'<label>Tipo<select name="tipo"><option value="">Automático</option><option>Reels</option><option>Carrossel</option><option>Post</option><option>Stories</option></select></label></div>'+
+  modal('Novo post · '+escH(g.marca&&g.marca.nome||g.evento),'<div class="am-2">'+campo('data','Data da publicação','date',' required value="'+iso+'"')+campo('hora','Horário que vai sair','time',' value="'+escH(g.horaPadrao||'18:00')+'"')+'</div><label>Tipo<select name="tipo"><option value="">Automático</option><option>Reels</option><option>Carrossel</option><option>Post</option><option>Stories</option></select></label>'+
     campo('titulo','Título (ex.: Promo Black Friday)','text',' required')+'<label>Legenda (opcional)<textarea name="legenda" rows="5"></textarea></label>'+arqCampo('arqs','Imagem, vídeo ou fotos do carrossel (na ordem)',true),
   async(f,st)=>{const d=Object.fromEntries(new FormData(f));if(!f.arqs.files.length)throw new Error('Escolha a arte ou o vídeo do post.');
     checarContrato(f,excedeContrato(g,d.data,d.tipo||(f.arqs.files.length>1?'Carrossel':/^video/.test(f.arqs.files[0].type)?'Reels':'Post')));
@@ -2361,7 +2361,9 @@ function formPost(g,dataPre){
     const base=dd+'-'+m+'-'+a+' '+tit;const pasta=g.pastaId;
     await subir(pasta,f.arqs.files,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
     if(d.legenda.trim())await chamar({acao:'adm_texto',pasta:pasta,nome:base,texto:d.legenda.trim()});
-    gsMes=a+'-'+m;await admRecarregar('✓ Post adicionado')},'Adicionar post');
+    // horário de publicação: mesma chave que o site usa para o post (data|título)
+    if(d.hora){const k=d.data+'|'+(tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post').toLowerCase();try{await chamar({acao:'adm_hora',ent:g.id,k:k,hora:d.hora})}catch(e){toast('Post adicionado, mas o horário não foi salvo: '+e.message)}}
+    gsMes=a+'-'+m;await admRecarregar('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:''))},'Adicionar post');
 }
 function formProximo(){
   modal('Próximo evento','<div class="am-2">'+campo('data','Data','date',' required')+campo('hora','Horário','time')+'</div>'+campo('nome','Nome do evento','text',' required')+campo('local','Local (ex.: Neo Química Arena)')+
