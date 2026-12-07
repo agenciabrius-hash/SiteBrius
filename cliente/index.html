@@ -679,13 +679,53 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .pc.pop{animation:gsPop .45s ease}
 @media (max-width:720px){.mk{grid-template-columns:auto 1fr}.mk-prog{grid-column:1/-1;grid-template-columns:auto 1fr;justify-items:start;text-align:left}.mk-prog p{max-width:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* seções no celular: um botão abre a grade com todas as abas */
+.sec-pick{display:none;position:sticky;top:8px;z-index:41;width:100%;align-items:center;gap:12px;margin:0 0 16px;padding:10px 12px 10px 10px;border-radius:18px;border:1px solid #3a352f;background:rgba(27,25,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.3);color:var(--bone);font:inherit;text-align:left;cursor:pointer}
+.sec-pick .sp-ic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--gold-soft);font-size:20px}
+.sec-pick .sp-t{flex:1;display:grid;min-width:0}.sec-pick .sp-t small{font:600 11px var(--body);color:var(--muted-d);text-transform:uppercase;letter-spacing:.08em}.sec-pick .sp-t b{font:700 17px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-pick .sp-m{flex:none;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:#2c2925;font:700 13px var(--body);color:var(--gold-soft)}
+.sp-bd,.sec-bd{font-style:normal;min-width:19px;height:19px;border-radius:10px;background:#f0a28f;color:#141210;font:800 11px/19px var(--body);text-align:center;padding:0 5px}
+@media (max-width:720px){.sec-pick{display:flex}.adm-seg,.gs-nav{display:none!important}}
+.sec-sh{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0);display:flex;align-items:flex-end;justify-content:center;transition:background .22s}
+.sec-sh.on{background:rgba(0,0,0,.6)}
+.sec-p{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--graphite);border:1px solid #3a352f;border-bottom:0;border-radius:24px 24px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.9,.3,1)}
+.sec-sh.on .sec-p{transform:none}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.sec-hd b{font:700 16px var(--body)}
+.sec-x{width:36px;height:36px;border-radius:50%;border:1px solid #3a352f;background:none;color:var(--bone);font-size:15px;cursor:pointer}
+.sec-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec-g button{position:relative;display:grid;justify-items:start;gap:4px;min-height:96px;padding:14px;border-radius:16px;border:1px solid #3a352f;background:#211f1b;color:var(--bone);text-align:left;font:inherit;cursor:pointer}
+.sec-g button[aria-current]{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
+.sec-g .sec-ic{font-size:24px;line-height:1}.sec-g b{font:700 15px var(--body)}.sec-g small{font:600 12px var(--body);opacity:.7}
+.sec-g .sec-bd{position:absolute;top:10px;right:10px}
+@media (prefers-reduced-motion:reduce){.sec-p{transition:none}}
+/* sininho */
+.top .dir{display:flex;align-items:center;gap:8px}
+#sino{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:16px;position:relative}
+#sino.on{border-color:var(--gold-soft);background:rgba(230,211,174,.12)}
+#sino:not(.on)::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#f0a28f}
+.sino-p{margin:4px 0 12px;padding-left:20px;line-height:1.6}.sino-on{background:rgba(127,196,154,.12);border:1px solid rgba(127,196,154,.35);border-radius:12px;padding:10px 12px}.sino-b{display:flex;flex-wrap:wrap;gap:8px}
+/* pedidos de orçamento */
+.ped-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px}.ped-fs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}.ped-fs::-webkit-scrollbar{display:none}
+.ped-f{flex:none;border:1px solid #3a352f;background:none;color:var(--muted-d);border-radius:999px;padding:8px 13px;font:700 13px var(--body);cursor:pointer}.ped-f span{opacity:.7;margin-left:3px}.ped-f.on{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
+.ped-tb{display:flex;gap:8px;flex-wrap:wrap}
+.ped-l{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ped{background:var(--graphite);border:1px solid #3a352f;border-radius:18px;padding:16px;display:grid;gap:6px;border-left:4px solid #3a352f}
+.ped.ped-novo{border-left-color:var(--gold-soft)}.ped.ped-ok{border-left-color:#7fc49a}.ped.ped-rec{opacity:.72}
+.ped header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ped header b{font:700 17px var(--body);display:block}.ped header small{color:var(--muted-d);font-size:12.5px}
+.ped-st{flex:none;font:700 11.5px var(--body);padding:4px 9px;border-radius:999px;background:#2c2925;color:var(--gold-soft)}.ped-novo .ped-st{background:var(--gold-soft);color:var(--ink)}
+.ped p{margin:0;font-size:14px}.ped-ev{font-weight:700}.ped-sv,.ped-lc{color:var(--muted-d)}.ped-vg{color:#f0a28f}.ped-ob{font-style:italic;color:var(--muted-d)}
+.ped-v{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 2px;padding-top:8px;border-top:1px solid #2f2b26}.ped-v span{color:var(--muted-d);font-size:13px}.ped-v em{color:#f0a28f;font-style:normal}.ped-v b{font:700 22px var(--serif)}
+.ped-ac{display:flex;flex-wrap:wrap;gap:6px}.ped-ac .btn{padding:9px 13px;font-size:13px;text-decoration:none}.ped-del{margin-left:auto}
+.ped-tot{margin:4px 0 10px;font-size:15px}.ped-tot b{font:700 20px var(--serif)}.ped-ck{display:flex!important;align-items:center;gap:8px;flex-direction:row!important}
+.ped-sts{display:grid;gap:6px}.ped-sts label{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:10px 12px;border:1px solid #3a352f;border-radius:12px;cursor:pointer}
+.adm-alerta .orc b{color:var(--gold-soft)}
 </style>
 </head>
 <body>
 <header class="top">
   <a href="../" aria-label="Voltar ao site da Brius"><img src="../img/logo-brius.png" alt="Brius Agência"></a>
   <a class="v" href="../" id="voltar">← Voltar ao site</a>
-  <button id="sair" hidden>Sair</button>
+  <div class="dir"><button id="sino" type="button" hidden aria-label="Ligar avisos no celular">🔔</button><button id="sair" hidden>Sair</button></div>
 </header>
 
 <main>
@@ -788,7 +828,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 const API_URL='https://script.google.com/macros/s/AKfycbxv6WLxKRDICMjAqAGWB8Uu5oZnL-zMWQWgFxdwFTwFRyiFFvH6YV5cxWbDOoV7hOQm/exec';
 const $=id=>document.getElementById(id);
 const telas=['telaCodigo','telaLogin','telaSenha','telaEsqueci','telaGal','telaCarregando'];
-function mostrar(t){telas.forEach(x=>$(x).hidden=x!==t);$('sair').hidden=t!=='telaGal';$('voltar').hidden=t==='telaGal';window.scrollTo(0,0);if(t==='telaGal')setTimeout(()=>{try{appInst.mostrar()}catch(e){}},1500)}
+function mostrar(t){telas.forEach(x=>$(x).hidden=x!==t);$('sair').hidden=t!=='telaGal';$('sino').hidden=t!=='telaGal'||!!VER;if(t==='telaGal')setTimeout(()=>pintarSino(),0);$('voltar').hidden=t==='telaGal';window.scrollTo(0,0);if(t==='telaGal')setTimeout(()=>{try{appInst.mostrar()}catch(e){}},1500)}
 // "Ver como o cliente": a aba aberta pelo painel usa uma sessão só dela (sessionStorage), sem mexer no login da agência
 const VER=(()=>{try{const q=new URLSearchParams(location.search).get('ver');if(q){sessionStorage.setItem('brius_ver',q);history.replaceState(null,'',location.pathname)}return sessionStorage.getItem('brius_ver')||''}catch(e){return ''}})();
 const guardar={get(){if(VER)return VER;try{return localStorage.getItem('brius_sessao')||''}catch(e){return memo}},set(v){if(VER){if(!v){try{sessionStorage.removeItem('brius_ver')}catch(e){}window.close();location.href='./'}return}memo=v;try{v?localStorage.setItem('brius_sessao',v):(localStorage.removeItem('brius_sessao'),localStorage.removeItem('brius_gal'),localStorage.removeItem('tf_cache'))}catch(e){}}};
@@ -848,7 +888,7 @@ $('fEsqueci').addEventListener('submit',async e=>{
   catch(err){msg($('mEsqueci'),err.message||'Não foi possível agora.',true)}
   ocupado(f,false);
 });
-$('sair').onclick=()=>{guardar.set('');mostrar('telaLogin')};
+$('sino').onclick=()=>abrirSino();$('sair').onclick=()=>{guardar.set('');mostrar('telaLogin')};
 
 // ---- galeria
 const thumb=id=>'https://drive.google.com/thumbnail?id='+id+'&sz=w600';
@@ -881,6 +921,8 @@ const NOVIDADES={v:'2026-12-01',passos:[
   {id:'marcar',quando:g=>!g.leitura&&!g.admin,prep:()=>gsIr('posts'),alvo:()=>{const b=[...document.querySelectorAll('.pc .rf')].find(x=>x.offsetParent);return b||document.querySelector('#gsNav [data-p="posts"]')},titulo:'📍 Pedir ajuste marcando na imagem',texto:()=>'Quando quiser mudar algo num post, toque em <b>Pedir ajuste</b> e depois em <b>📍 Marcar na imagem</b>. Toque no ponto da arte e escreva o que mudar ali. Acabou o “qual parte?” 😉'},
   {id:'enviar2',quando:g=>!!g.material&&!g.admin&&!g.leitura,alvo:()=>document.querySelector('#gsMatCta'),titulo:'📤 Mandar fotos e vídeos',texto:()=>'Para mandar fotos e vídeos para a Brius, é só tocar neste botão e escolher direto da galeria do celular. Pode mandar vários de uma vez, inclusive vídeos grandes.'},
   {id:'material',quando:g=>!!g.material&&!g.admin,alvo:()=>document.querySelector('#gsNav [data-p="mat"]'),titulo:'📤 Enviar material',texto:()=>'Mande fotos e vídeos direto para a Brius, com uma observação (ex.: “fotos do imóvel novo”, “unhas de hoje”). Vai direto para o nosso Drive, sem se perder no WhatsApp.'},
+  {id:'menu1',quando:()=>innerWidth<=720,alvo:()=>$('gsPick'),titulo:'☰ Tudo num toque',texto:()=>'Toque aqui para ver <b>todas as partes da sua área</b>: posts, mensalidade, gravação, relatório… Sem precisar arrastar para o lado.'},
+  {id:'sino1',quando:g=>!g.leitura,alvo:()=>$('sino'),titulo:'🔔 Avisos no celular',texto:()=>'Toque no <b>sininho</b> para receber um aviso no celular quando tiver post novo para aprovar, o lembrete da mensalidade e o relatório do mês.'},
   {id:'resumo',quando:()=>true,alvo:()=>document.querySelector('#gsNav [data-p="rel"]'),titulo:'📊 Relatório com resumo',texto:()=>'No topo do relatório agora aparece um <b>resumo do mês</b>: o melhor post, quantos seguidores você ganhou e o que funcionou, sem precisar ler gráfico.'}]};
 // cada passo tem um id; o aparelho guarda os que a pessoa já viu e só mostra os novos
 const NOV_V1=['imov1','imov2','marcar','material','resumo'];
@@ -899,7 +941,7 @@ function novidades(forcar){if(document.querySelector('.nov'))return;
     const cw=Math.min(340,innerWidth-24),ch=card.offsetHeight;let top=r.bottom+14;if(top+ch>innerHeight-10)top=Math.max(10,r.top-ch-14);
     card.style.top=top+'px';card.style.left=Math.max(12,Math.min(innerWidth-cw-12,r.left+r.width/2-cw/2))+'px';card.style.width=cw+'px'}
   async function passo(){const x=todos[i];if(x.prep)try{x.prep()}catch(e){}
-    alvo=x.alvo?x.alvo():null;if(alvo){alvo.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,120))}
+    alvo=x.alvo?x.alvo():null;if(alvo&&!alvo.offsetParent&&$('gsPick')&&$('gsPick').offsetParent)alvo=$('gsPick');if(alvo){alvo.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,120))}
     const ult=i===todos.length-1;
     card.innerHTML=(i&&!ult?'<span class="nov-n">'+i+' de '+ps.length+'</span>':'')+'<b>'+x.titulo+'</b><p>'+x.texto(g)+'</p><div class="nov-bt">'+(ult||!i?'':'<button type="button" class="nov-p">Pular</button>')+'<button type="button" class="btn nov-ok">'+(ult?(acaoFim.fim||'Entendi 💛'):i?'OK':'Ver novidades')+'</button></div>';
     card.querySelector('.nov-ok').onclick=()=>{if(ult){fim();if(acaoFim.acao)acaoFim.acao(g)}else{i++;passo()}};const pl=card.querySelector('.nov-p');if(pl)pl.onclick=fim;
@@ -1153,7 +1195,8 @@ function escolherCapt(g){const C=g.capt;const disp={};(C.disp||[]).forEach(x=>di
 }
 // ---- seções do calendário (botões no topo para não ficar tudo empilhado)
 let gsSec='posts';
-function gsNavHtml(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.imov)it.splice(1,0,['imov','🏠','Imóveis']);if(g.cotarSistema)it.splice(1,0,['sis','✨','Seu site']);if(g.material){if(g.admin)it.splice(it.findIndex(x=>x[0]==='mens'),0,['mat','📤','Material da cliente']);else it.splice(1,0,['mat','📤','Enviar fotos e vídeos'])}if(g.admin)it.push(['auto','🤖','Publicação']);
+function gsNavHtml(g){return pickHtml('gsPick','📅','Posts','')+gsNavHtml0(g)}
+function gsNavHtml0(g){const it=[['posts','📅','Posts'],['grav','🎥',g.parceiro?'Gravação e pedidos':'Gravação'],['mens','💳','Mensalidade'],['rel','📊','Relatório']];if(g.admin&&g.parPedidos)it.splice(2,0,['ron','📣','Recados do '+g.parPedidos.quem]);if(g.admin||(g.roteiros&&g.roteiros.length))it.splice(it.findIndex(x=>x[0]==='grav')+1||1,0,['rot','🎬','Roteiros']);if(g.imov)it.splice(1,0,['imov','🏠','Imóveis']);if(g.cotarSistema)it.splice(1,0,['sis','✨','Seu site']);if(g.material){if(g.admin)it.splice(it.findIndex(x=>x[0]==='mens'),0,['mat','📤','Material da cliente']);else it.splice(1,0,['mat','📤','Enviar fotos e vídeos'])}if(g.admin)it.push(['auto','🤖','Publicação']);
   return '<nav class="gs-nav" id="gsNav" aria-label="Seções">'+it.filter(([k])=>k!=='grav'||g.capt).filter(([k])=>k!=='mens'||(!g.propria&&(g.mensalidade||g.admin))).map(([k,i,t])=>'<button type="button" data-p="'+k+'" aria-pressed="false"><span class="ic">'+i+'</span>'+t+'<i class="bd" hidden></i></button>').join('')+'<span class="ind"></span></nav>'}
 function gsIr(p,rolar){const nav=$('gsNav');if(!nav)return;if(!nav.querySelector('[data-p="'+p+'"]'))p='posts';gsSec=p;
   document.querySelectorAll('.gs-pan').forEach(x=>{const on=x.dataset.p===p;if(on&&x.hidden){x.hidden=false;x.classList.remove('entra');void x.offsetWidth;x.classList.add('entra')}else x.hidden=!on});
@@ -1161,7 +1204,7 @@ function gsIr(p,rolar){const nav=$('gsNav');if(!nav)return;if(!nav.querySelector
   if(p==='imov'){const g=galerias[atual];if(g&&g.imov)abrirImoveis(g)}
   if(p==='mat'){const g=galerias[atual];if(g&&g.material)pintarMaterial(g)}
   if(p==='sis'){const g=galerias[atual];if(g&&g.cotarSistema)pintarSistema(g)}
-  if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
+  gsPickPintar();if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
 function gsInd(){const nav=$('gsNav');if(!nav)return;const b=nav.querySelector('[aria-pressed="true"]'),i=nav.querySelector('.ind');if(b&&i){i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';
   const r=b.offsetLeft-nav.scrollLeft;if(r<0||r+b.offsetWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}}
 function gsBadges(g){const nav=$('gsNav');if(!nav)return;const set=(p,t)=>{const b=nav.querySelector('[data-p="'+p+'"] .bd');if(b){b.hidden=!t;b.textContent=t||''}};
@@ -1169,7 +1212,7 @@ function gsBadges(g){const nav=$('gsNav');if(!nav)return;const set=(p,t)=>{const
   const c=g.capt;const hj=hojeISO();set('grav',c&&c.parceiro?'':c?((c.minhas||[]).some(x=>x.status==='Pedido'&&x.data>=hj)?(g.admin?'!':'⏳'):(!(c.minhas||[]).some(x=>(x.data>=hj&&(x.status==='Confirmado'||x.status==='Pedido'))||(x.status==='Sem gravação'&&x.data.slice(0,7)===hj.slice(0,7)))&&!g.admin?'!':'')):'');
   set('ron',g.admin&&g.parPedidos?(g.parPedidos.lista.filter(p=>!p.feito).length||''):'');
   set('rot',g.admin?((g.roteiros||[]).filter(r=>r.status==='Ajuste').length||''):((g.roteiros||[]).filter(r=>r.status==='Aguardando'&&r.data>=hojeISO()).length||''));
-  const m=g.mensalidade;set('mens',m&&(m.situacao==='atrasado'||(g.admin&&m.situacao==='confirmando'))?'!':'')}
+  const m=g.mensalidade;set('mens',m&&(m.situacao==='atrasado'||(g.admin&&m.situacao==='confirmando'))?'!':'');gsPickPintar()}
 function ligarGsNav(g){const nav=$('gsNav');if(!nav)return;if(g.leitura&&!ligarGsNav.foi){ligarGsNav.foi=1;gsSec='rel'}nav.querySelectorAll('button').forEach(b=>b.onclick=()=>gsIr(b.dataset.p));gsBadges(g);
   document.querySelectorAll('.gs-pan').forEach(x=>x.hidden=true);gsIr(gsSec);requestAnimationFrame(gsInd)}
 addEventListener('resize',()=>gsInd());
@@ -2025,6 +2068,91 @@ async function responder(g,ks,status,obs,marcas){
 
 // ---- Acesso da agência: vê todos os clientes, fotos e eventos
 let admSec='tarefas',admDados=null;
+// links das notificações: ?sec=orcamentos (agência) e ?p=posts (cliente)
+{const q=new URLSearchParams(location.search);const sc=q.get('sec'),pp=q.get('p');if(/^(tarefas|agenda|orcamentos|gestao|relatorios|financeiro|fotos|eventos)$/.test(sc||''))admSec=sc;if(/^[a-z]{2,6}$/.test(pp||''))gsSec=pp}
+// ---- Seções no celular: um botão abre todas as abas numa grade (sem arrastar para o lado)
+function abrirSecoes(titulo,itens,atualK,pick){let sh=$('secSh');if(sh)sh.remove();sh=document.createElement('div');sh.id='secSh';sh.className='sec-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',titulo);
+  sh.innerHTML='<div class="sec-p"><div class="sec-hd"><b>'+escH(titulo)+'</b><button type="button" class="sec-x" aria-label="Fechar">✕</button></div><div class="sec-g">'+itens.map(x=>'<button type="button" data-k="'+escH(x.k)+'"'+(x.k===atualK?' aria-current="true"':'')+'><span class="sec-ic">'+x.ic+'</span><b>'+escH(x.t)+'</b>'+(x.sub?'<small>'+escH(x.sub)+'</small>':'')+(x.bd?'<i class="sec-bd">'+escH(x.bd)+'</i>':'')+'</button>').join('')+'</div></div>';
+  document.body.appendChild(sh);document.body.style.overflow='hidden';requestAnimationFrame(()=>sh.classList.add('on'));
+  const fechar=()=>{sh.classList.remove('on');document.body.style.overflow='';setTimeout(()=>sh.remove(),220);removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')fechar()};addEventListener('keydown',esc);
+  sh.onclick=e=>{if(e.target===sh)fechar()};sh.querySelector('.sec-x').onclick=fechar;
+  sh.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{fechar();pick(b.dataset.k);window.scrollTo({top:0,behavior:'smooth'})});
+  const cur=sh.querySelector('[aria-current]');if(cur)setTimeout(()=>cur.focus(),60)}
+function pickHtml(id,ic,t,n){return '<button type="button" class="sec-pick" id="'+id+'" aria-haspopup="dialog"><span class="sp-ic">'+ic+'</span><span class="sp-t"><small>Você está em</small><b>'+escH(t)+'</b></span><span class="sp-m">'+(n?'<i class="sp-bd">'+n+'</i>':'')+'Seções <span aria-hidden="true">▾</span></span></button>'}
+// cliente (gestão): lê os botões da barra e mostra em grade
+function gsPickItens(){const nav=$('gsNav');if(!nav)return[];return[...nav.querySelectorAll('button[data-p]')].map(b=>{const ic=(b.querySelector('.ic')||{}).textContent||'•',bd=b.querySelector('.bd');const t=[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();return{k:b.dataset.p,ic:ic,t:t,bd:bd&&!bd.hidden?bd.textContent:''}})}
+function gsPickPintar(){const pk=$('gsPick');if(!pk)return;const its=gsPickItens();const c=its.find(x=>x.k===gsSec)||its[0];if(!c)return;const outros=its.filter(x=>x.bd&&x.k!==c.k).length;
+  pk.outerHTML=pickHtml('gsPick',c.ic,c.t,outros?'!':'');$('gsPick').onclick=()=>abrirSecoes('Sua área',gsPickItens(),gsSec,k=>gsIr(k))}
+
+// ---- 🔔 Avisos no celular (Web Push). Agência: orçamentos; clientes: posts para aprovar, mensalidade, relatório.
+const pushPode=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
+const iosSemApp=()=>/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const b64u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushSub(){if(!pushPode())return null;try{const reg=await navigator.serviceWorker.getRegistration('./');return reg?await reg.pushManager.getSubscription():null}catch(e){return null}}
+async function pintarSino(){const b=$('sino');if(!b)return;const s=await pushSub();const on=!!s&&Notification.permission==='granted';b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Avisos ligados neste aparelho':'Ligar avisos no celular');b.title=b.getAttribute('aria-label')}
+async function pushLigar(){const reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});await navigator.serviceWorker.ready;
+  const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'As notificações estão bloqueadas para este site. Libere nas configurações do navegador e tente de novo.':'Você não permitiu as notificações.');
+  const j=await chamar({acao:'push',op:'chave'});let s=await reg.pushManager.getSubscription();
+  if(s&&s.options&&s.options.applicationServerKey){const k=new Uint8Array(s.options.applicationServerKey),n=b64u8(j.chave);if(k.length!==n.length||k.some((x,i)=>x!==n[i])){await s.unsubscribe();s=null}}
+  if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(j.chave)});
+  const ap=(navigator.userAgent.match(/iPhone|iPad|Android|Windows|Macintosh|Linux/)||['aparelho'])[0];
+  await chamar({acao:'push',op:'ativar',endpoint:s.endpoint,aparelho:ap})}
+async function abrirSino(){const g=galerias[atual]||{};const adm=!!(admDados&&document.body.classList.contains('adm'));
+  const oque=adm?'Você recebe aqui: <b>pedido de orçamento novo</b>, <b>cliente que quer fechar</b> e <b>reunião marcada pelo site</b>. Os clientes nunca recebem esses avisos.':'Você recebe aqui quando tiver <b>post novo para aprovar</b>, o <b>lembrete da mensalidade</b> e o <b>relatório do mês</b>.';
+  let corpo,ok=null,rot='';
+  if(VER){toast('No modo "ver como o cliente" não dá para ligar avisos.');return}
+  if(iosSemApp())corpo='<p>'+oque+'</p><p class="am-dica">No iPhone, os avisos só funcionam com a Área do Cliente <b>salva na tela de início</b>:</p><ol class="sino-p"><li>Toque em <b>Compartilhar</b> <span aria-hidden="true">(o quadrado com a setinha ↑)</span></li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Abra pelo ícone <b>Brius</b> que apareceu e toque no 🔔 de novo</li></ol>';
+  else if(!pushPode())corpo='<p>'+oque+'</p><p class="am-dica">Este navegador não aceita avisos. No Android, abra pelo <b>Chrome</b>; no iPhone, pelo ícone salvo na tela de início.</p>';
+  else{const s=await pushSub();const on=!!s&&Notification.permission==='granted';
+    corpo='<p>'+oque+'</p>'+(on?'<p class="sino-on">✅ Os avisos estão <b>ligados</b> neste aparelho.</p><div class="sino-b"><button type="button" class="btn sec" id="sinoT">Mandar um teste</button><button type="button" class="btn sec" id="sinoD">Desligar neste aparelho</button></div>':'<p class="am-dica">Toque em <b>Ligar avisos</b> e depois em <b>Permitir</b>.</p>');
+    if(!on){rot='🔔 Ligar avisos';ok=async(f,st)=>{st('Ligando…');await pushLigar();pintarSino();toast('🔔 Avisos ligados! Já mandamos um de teste.')}}}
+  const m=modal('🔔 Avisos no celular',corpo,ok||(async()=>{}),rot||'OK');
+  const t=$('sinoT');if(t)t.onclick=async()=>{t.disabled=true;try{const j=await chamar({acao:'push',op:'teste'});toast(j.enviados?'✓ Teste enviado. Deve chegar em alguns segundos.':'Não chegou em nenhum aparelho. Desligue e ligue de novo.')}catch(e){toast(e.message)}t.disabled=false};
+  const d=$('sinoD');if(d)d.onclick=async()=>{d.disabled=true;try{const s=await pushSub();if(s){await chamar({acao:'push',op:'desativar',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}pintarSino();toast('Avisos desligados neste aparelho.');const mm=$('admModal');if(mm)mm.hidden=true;document.body.style.overflow=''}catch(e){toast(e.message);d.disabled=false}}}
+
+// ---- Agência: pedidos de orçamento do site (ver, ajustar valor, enviar, recusar, excluir)
+let PED=null,pedF='novos';
+const PED_ST={'Novo':'novo','Reunião agendada':'env','Proposta enviada':'env','Aceito':'ok','Pago':'ok','Recusado':'rec','Cancelado':'rec'};
+const diaSem=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).replace('.','')};
+async function pintarPedidos(recarregar){const c=$('gConteudo');$('gTitulo').textContent='Orçamentos';$('gAcoes').innerHTML='';$('gPrazo').textContent='Pedidos que chegam pelo site';
+  if(!PED||recarregar){c.innerHTML='<p class="vazio">Carregando os pedidos…</p>';try{PED=(await chamar({acao:'adm_ped',op:'lista'})).pedidos||[]}catch(e){c.innerHTML='<p class="vazio">⚠️ '+escH(e.message)+'</p>';return}}
+  const grupo=p=>PED_ST[p.status]||'env';const n={novos:PED.filter(p=>grupo(p)==='novo').length,env:PED.filter(p=>grupo(p)==='env').length,ok:PED.filter(p=>grupo(p)==='ok').length,rec:PED.filter(p=>grupo(p)==='rec').length,todos:PED.length};
+  const vis=PED.filter(p=>pedF==='todos'||(pedF==='novos'?grupo(p)==='novo':grupo(p)===pedF));
+  const ch=(k,t)=>'<button type="button" class="ped-f'+(pedF===k?' on':'')+'" data-pf="'+k+'">'+t+' <span>'+n[k]+'</span></button>';
+  c.innerHTML='<div class="ped-top"><div class="ped-fs">'+ch('novos','🆕 Novos')+ch('env','📨 Enviados')+ch('ok','✅ Fechados')+ch('rec','✕ Recusados')+ch('todos','Todos')+'</div><div class="ped-tb"><button type="button" class="btn sec" id="pedRec">↻ Atualizar</button><button type="button" class="btn sec" id="pedLink">💰 Orçamentos por link</button></div></div>'+
+    (vis.length?'<div class="ped-l">'+vis.map(pedCard).join('')+'</div>':'<p class="vazio">'+(pedF==='novos'?'Nenhum pedido novo esperando. 🎉':'Nada por aqui.')+'</p>');
+  c.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pedF=b.dataset.pf;pintarPedidos()});
+  $('pedRec').onclick=()=>pintarPedidos(true);$('pedLink').onclick=()=>admOrcamentos();
+  c.querySelectorAll('.ped').forEach(el=>{const p=PED.find(x=>x.id===el.dataset.id);if(!p)return;
+    el.querySelector('[data-a=aj]').onclick=()=>pedAjustar(p);
+    el.querySelector('[data-a=env]').onclick=()=>confirmar(p.status==='Novo'?'Enviar o orçamento para '+primNome(p.nome)+'?':'Enviar de novo para '+primNome(p.nome)+'?','<p class="cf-dica">'+escH(p.nome)+' recebe o PDF por e-mail ('+escH(p.email)+') com o valor de <b>'+reais(p.total)+'</b>. Depois abrimos o WhatsApp dela com a mensagem pronta.</p>','✅ Sim, enviar',async()=>{const j=await chamar({acao:'adm_ped',op:'enviar',id:p.id});pedTrocar(j.pedido);setTimeout(()=>pedWhats(j.wa,p),80)});
+    el.querySelector('[data-a=st]').onclick=()=>pedStatus(p);
+    el.querySelector('[data-a=del]').onclick=()=>confirmar('Excluir o pedido de '+primNome(p.nome)+'?','<p class="cf-dica">Some da lista e da planilha. O PDF vai para a lixeira do Drive (dá para recuperar por 30 dias). Nada é enviado para a pessoa.</p>','🗑 Sim, excluir',async()=>{await chamar({acao:'adm_ped',op:'excluir',id:p.id});PED=PED.filter(x=>x!==p);if(admDados&&admDados.pedNovos&&p.status==='Novo')admDados.pedNovos--;pintarPedidos();toast('🗑 Pedido excluído')})})}
+const primNome=n=>String(n||'').trim().split(/\s+/)[0]||'cliente';
+function pedCard(p){const g=PED_ST[p.status]||'env';const ev=p.tipo==='gestao'?'Gestão de redes':(escH(p.estilo)+(p.data?' · '+escH(diaSem(p.data)):'')+(p.inicio?' · '+escH(p.inicio):'')+(p.horas?' · '+escH(String(p.horas))+' h':''));
+  const aDef=(p.itens||[]).some(i=>i.valor===null)||(p.transporte&&p.transporte.valor===null);
+  return '<article class="ped ped-'+g+'" data-id="'+escH(p.id)+'"><header><div><b>'+escH(p.nome)+'</b><small>Pediu em '+escH(p.recebido)+'</small></div><span class="ped-st">'+escH(p.status)+'</span></header>'+
+    '<p class="ped-ev">'+ev+'</p><p class="ped-sv">'+escH(p.servicos)+(p.convidados?' · '+escH(p.convidados)+' convidados':'')+'</p>'+
+    (p.local&&p.tipo!=='gestao'?'<p class="ped-lc">📍 '+escH(p.local)+(p.km?' · '+escH(String(p.km).replace('.',','))+' km':'')+(p.viagem?' · <b class="ped-vg">fora de SP</b>':'')+'</p>':'')+
+    (p.obs?'<p class="ped-ob">“'+escH(p.obs)+'”</p>':'')+
+    '<div class="ped-v"><span>Valor'+(aDef?' <em>+ itens a definir</em>':'')+'</span><b>'+reais(p.total)+'</b></div>'+
+    '<div class="ped-ac"><button type="button" class="btn" data-a="env">'+(p.status==='Novo'?'✅ Enviar ao cliente':'↻ Enviar de novo')+'</button><button type="button" class="btn sec" data-a="aj">✏️ Ajustar valor</button>'+
+    '<a class="btn sec" href="https://wa.me/'+escH(String(p.whats).replace(/\D/g,'').replace(/^(?!55)/,'55'))+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+(p.pdf?'<a class="btn sec" href="'+escH(p.pdf)+'" target="_blank" rel="noopener">📄 PDF</a>':'')+
+    '<button type="button" class="btn sec" data-a="st">Situação</button><button type="button" class="btn sec ped-del" data-a="del" aria-label="Excluir pedido">🗑</button></div></article>'}
+function pedTrocar(np){if(!np)return;const i=PED.findIndex(x=>x.id===np.id);if(i>=0){if(PED[i].status==='Novo'&&np.status!=='Novo'&&admDados&&admDados.pedNovos)admDados.pedNovos--;PED[i]=np}pintarPedidos()}
+function pedWhats(wa,p){if(!wa){toast('✓ Enviado');return}modal('✓ Enviado para '+escH(primNome(p.nome)),'<p>O PDF foi para o e-mail de '+escH(p.nome)+'. Agora mande no WhatsApp: a mensagem com o valor e o Pix já vai escrita.</p><p><a class="btn" href="'+escH(wa)+'" target="_blank" rel="noopener">💬 Abrir o WhatsApp de '+escH(primNome(p.nome))+'</a></p>',async()=>{},'Fechar')}
+function pedAjustar(p){const val=v=>v===null||v===undefined?'':String(v).replace('.',',');
+  const campos=(p.itens||[]).map((i,k)=>'<label>'+escH(i.nome)+' (R$)<input name="i'+k+'" inputmode="decimal" value="'+escH(val(i.valor))+'" placeholder="A definir"></label>').join('')+
+    (p.transporte?'<label>Transporte / deslocamento (R$)<input name="tr" inputmode="decimal" value="'+escH(val(p.transporte.valor))+'" placeholder="A definir"></label><label>Texto do transporte<input name="trt" value="'+escH(p.transporte.texto||'')+'"></label>':'');
+  modal('Ajustar valor · '+escH(primNome(p.nome)),campos+'<div class="ped-tot">Novo total: <b id="pedTot">'+reais(p.total)+'</b></div><label class="ped-ck"><input type="checkbox" name="enviar"> Já enviar para '+escH(primNome(p.nome))+' (e-mail com o PDF + WhatsApp)</label><p class="am-dica">Deixe vazio para aparecer “A definir”. Um PDF novo é gerado com os valores.</p>',
+    async(f,st)=>{const num=k=>f[k]?f[k].value.trim():'';const it=(p.itens||[]).map((x,k)=>num('i'+k));st('Gerando o PDF novo…');
+      const j=await chamar({acao:'adm_ped',op:f.enviar.checked?'enviar':'salvar',id:p.id,itens:it,tr:num('tr'),trt:num('trt')});pedTrocar(j.pedido);
+      if(f.enviar.checked)setTimeout(()=>pedWhats(j.wa,p),80);else toast('✓ Valor salvo · '+reais(j.pedido.total))},'Salvar');
+  const f=document.querySelector('#admModal form');const soma=()=>{const n=v=>Number(String(v||'').replace(/\./g,'').replace(',','.'))||0;let t=0;f.querySelectorAll('input[name^=i],input[name=tr]').forEach(x=>t+=n(x.value));$('pedTot').textContent=reais(t)};f.addEventListener('input',soma)}
+function pedStatus(p){const ops=['Novo','Reunião agendada','Proposta enviada','Aceito','Pago','Recusado','Cancelado'];
+  modal('Situação · '+escH(primNome(p.nome)),'<div class="ped-sts">'+ops.map(o=>'<label><input type="radio" name="st" value="'+o+'"'+(o===p.status?' checked':'')+'><span>'+o+'</span></label>').join('')+'</div><p class="am-dica">Só muda a situação aqui e na planilha. Nada é enviado para a pessoa.</p>',
+    async f=>{const st=(f.querySelector('[name=st]:checked')||{}).value;if(!st||st===p.status)return;const j=await chamar({acao:'adm_ped',op:'status',id:p.id,status:st});pedTrocar(j.pedido);toast('✓ '+st)},'Salvar')}
+
 function montarAdmin(j){
   admDados=j;document.body.classList.add('adm');
   $('gOla').textContent='Acesso da agência';
@@ -2043,9 +2171,13 @@ function montarAdmin(j){
   const alertaHtml=alertas.length?'<div class="adm-alerta" role="alert"><span class="sino">🔔</span>'+alertas.map(g=>{const m=g.mensalidade;const i=galerias.indexOf(g);
     return '<span>'+(m.situacao==='atrasado'?'<b>'+escH(m.clientes)+'</b> está com a mensalidade atrasada há '+(m.atraso||1)+' dia'+((m.atraso||1)>1?'s':'')+' ('+reais(m.valor)+')':'<b>'+escH(m.clientes)+'</b> avisou que pagou: confirme')+' · <button type="button" data-ir="'+i+'">ver</button></span>'}).join('')+'</div>':'';
   try{document.title=(alertas.length?'('+alertas.length+') ':'')+'Área do Cliente · Brius Agência'}catch(e){}
-  abas.innerHTML=alertaHtml+'<div class="adm-seg" role="tablist">'+[['tarefas','✅ Tarefas','Matheus e Sabrina',''],['agenda','🗓️ Agenda','tudo num lugar',''],['gestao','📅 Gestão de redes',nG,pend?pend+' aguardando cliente':''],['relatorios','📊 Relatórios','por mês',''],['financeiro','💰 Financeiro','entradas e saídas',''],['fotos','📸 Fotos',nF,''],['eventos','🎟️ Eventos',nE,'']].map(([k,t,n,x])=>
+  const pn=j.pedNovos||0;const orcHtml=pn?'<span class="orc">💰 <b>'+pn+' pedido'+(pn>1?'s':'')+' de orçamento</b> esperando resposta · <button type="button" data-orcir>ver</button></span>':'';
+  const secs=[['tarefas','✅ Tarefas','Matheus e Sabrina',''],['agenda','🗓️ Agenda','tudo num lugar',''],['orcamentos','💰 Orçamentos',pn?pn+' novo'+(pn>1?'s':''):'do site',''],['gestao','📅 Gestão de redes',nG,pend?pend+' aguardando cliente':''],['relatorios','📊 Relatórios','por mês',''],['financeiro','💰 Financeiro','entradas e saídas',''],['fotos','📸 Fotos',nF,''],['eventos','🎟️ Eventos',nE,'']];const secAt=secs.find(x=>x[0]===admSec)||secs[0];
+  abas.innerHTML=(alertaHtml||orcHtml?'<div class="adm-alerta" role="alert"><span class="sino">🔔</span>'+orcHtml+alertaHtml.replace(/^<div class="adm-alerta" role="alert"><span class="sino">🔔<\/span>/,'').replace(/<\/div>$/,'')+'</div>':'')+pickHtml('admPick',secAt[1].split(' ')[0],secAt[1].replace(/^\S+\s/,''),pn&&admSec!=='orcamentos'?pn:'')+'<div class="adm-seg" role="tablist">'+secs.map(([k,t,n,x])=>
     '<button type="button" role="tab" data-sec="'+k+'" aria-selected="'+(admSec===k)+'"><b>'+t+'</b><small>'+n+(x?' · '+x:'')+'</small></button>').join('')+'</div><div class="adm-cards" id="admCards"></div>';
   abas.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{admSec=b.dataset.sec;montarAdmin(admDados)});
+  $('admPick').onclick=()=>abrirSecoes('Painel da agência',secs.map(([k,t,n,x])=>({k:k,ic:t.split(' ')[0],t:t.replace(/^\S+\s/,''),sub:String(n)+(x?' · '+x:''),bd:k==='orcamentos'&&pn?pn:''})),admSec,k=>{admSec=k;montarAdmin(admDados)});
+  {const oi=abas.querySelector('[data-orcir]');if(oi)oi.onclick=()=>{admSec='orcamentos';pedF='novos';montarAdmin(admDados)}}
   {const seg=abas.querySelector('.adm-seg'),sel=seg&&seg.querySelector('[aria-selected="true"]');if(sel)seg.scrollLeft=Math.max(0,sel.offsetLeft-seg.clientWidth/2+sel.offsetWidth/2)}
   abas.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{admSec='gestao';atual=+b.dataset.ir;montarAdmin(admDados);setTimeout(()=>gsIr('mens',true),200)});
   const cards=$('admCards');
@@ -2057,6 +2189,7 @@ function montarAdmin(j){
   if(admSec==='agenda'){cards.hidden=true;pintarAgenda(j);return}
   if(admSec==='relatorios'){cards.hidden=true;pintarRelatoriosAdmin();return}
   if(admSec==='financeiro'){cards.hidden=true;finVer=false;pintarFinanceiro(true);return}
+  if(admSec==='orcamentos'){cards.hidden=true;pintarPedidos(true);return}
   if(admSec==='eventos'){cards.hidden=true;$('gTitulo').textContent='Eventos';ac.innerHTML='';$('gPrazo').textContent='';pintarEventosAdmin(j);return}
   cards.hidden=false;
   const idx=galerias.map((g,i)=>[g,i]).filter(([g])=>admSec==='gestao'?g.tipo==='gestao':g.tipo!=='gestao');
