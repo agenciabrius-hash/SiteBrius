@@ -719,6 +719,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .ped-tot{margin:4px 0 10px;font-size:15px}.ped-tot b{font:700 20px var(--serif)}.ped-ck{display:flex!important;align-items:center;gap:8px;flex-direction:row!important}
 .ped-sts{display:grid;gap:6px}.ped-sts label{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:10px 12px;border:1px solid #3a352f;border-radius:12px;cursor:pointer}
 .adm-alerta .orc b{color:var(--gold-soft)}
+.pc-h{color:var(--gold-soft);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1699,7 +1700,7 @@ function cartao(g,p,n){
   c.innerHTML='<div class="pc-m"><div class="tr">'+p.arquivos.map((a,i)=>'<button data-i="'+i+'" aria-label="Ver '+(a.t==='video'?'vídeo':'imagem')+' '+(i+1)+'"><img src="'+thumb(a.id)+'" alt="" loading="lazy">'+(a.t==='video'?'<span class="play">▶</span>':'')+'</button>').join('')+'</div>'+
     (v>1?'<button class="seta p" aria-label="Anterior">‹</button><button class="seta n" aria-label="Próxima">›</button><div class="pts">'+p.arquivos.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+
     '<span class="tp">'+escH(p.tipo)+(v>1?' · '+v:'')+'</span><span class="st" style="background:'+st.cor+'">'+(g.leitura&&st.r==='Aguardando você'?'Aguardando cliente':st.r)+'</span></div>'+
-    '<div class="pc-b"><div class="pc-d">'+escH(dt)+'</div><h3>'+escH(p.titulo)+'</h3>'+
+    '<div class="pc-b"><div class="pc-d">'+escH(dt)+(p.data&&!p.pub&&(p.hora||g.horaPadrao)?' <span class="pc-h">· 🕒 sai às '+escH(p.hora||g.horaPadrao)+'</span>':'')+'</div><h3>'+escH(p.titulo)+'</h3>'+
     (p.legenda?'<p class="pc-leg">'+escH(p.legenda)+'</p><button class="pc-mais" hidden>Ver legenda completa</button>':'')+
     (p.status==='Refazer'&&p.obs?'<div class="pc-obs"><b>'+(g.admin||g.leitura?'Pedido de ajuste da cliente:':'Seu pedido de ajuste:')+'</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver">📍 '+(p.marcas.length>1?'Ver as '+p.marcas.length+' marcações':'Ver a marcação')+' na imagem</button>':'')+'</div>':'')+
     (p.status==='Nova versão'?'<div class="pc-obs nv"><b>Nova versão!</b> A Brius atualizou este post'+(p.antes==='Refazer'&&p.obs?' depois do seu pedido: “'+escH(p.obs)+'”':'')+'. Dá uma olhada e responda de novo.</div>':'')+
