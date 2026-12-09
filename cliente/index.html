@@ -26,7 +26,7 @@
 html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 a{color:var(--gold-soft)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(16px,4vw);border-bottom:1px solid #2c2925}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(16px,4vw);padding-top:max(18px,calc(env(safe-area-inset-top) + 10px));border-bottom:1px solid #2c2925}
 .top img{height:30px;display:block;filter:invert(1) brightness(.98)}
 .top a.v{font-size:13px;color:var(--muted-d);text-decoration:none}
 .top button{background:none;border:1px solid #3a352f;color:var(--muted-d);padding:8px 14px;border-radius:999px;font:600 13px var(--body);cursor:pointer}
@@ -2087,7 +2087,7 @@ function pickHtml(id,ic,t,n){return '<button type="button" class="sec-pick" id="
 // cliente (gestão): lê os botões da barra e mostra em grade
 function gsPickItens(){const nav=$('gsNav');if(!nav)return[];return[...nav.querySelectorAll('button[data-p]')].map(b=>{const ic=(b.querySelector('.ic')||{}).textContent||'•',bd=b.querySelector('.bd');const t=[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();return{k:b.dataset.p,ic:ic,t:t,bd:bd&&!bd.hidden?bd.textContent:''}})}
 function gsPickPintar(){const pk=$('gsPick');if(!pk)return;const its=gsPickItens();const c=its.find(x=>x.k===gsSec)||its[0];if(!c)return;const outros=its.filter(x=>x.bd&&x.k!==c.k).length;
-  pk.outerHTML=pickHtml('gsPick',c.ic,c.t,outros?'!':'');$('gsPick').onclick=()=>abrirSecoes('Sua área',gsPickItens(),gsSec,k=>gsIr(k))}
+  pk.outerHTML=pickHtml('gsPick',c.ic,c.t,outros?'!':'');$('gsPick').onclick=()=>abrirSecoes('Sua área',gsPickItens().concat(VER?[]:[{k:'sino',ic:'🔔',t:'Avisos no celular',sub:'ligar ou desligar'}]),gsSec,k=>k==='sino'?abrirSino():gsIr(k))}
 
 // ---- 🔔 Avisos no celular (Web Push). Agência: orçamentos; clientes: posts para aprovar, mensalidade, relatório.
 const pushPode=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
@@ -2190,7 +2190,7 @@ function montarAdmin(j){
   abas.innerHTML=(alertaHtml||orcHtml?'<div class="adm-alerta" role="alert"><span class="sino">🔔</span>'+orcHtml+alertaHtml.replace(/^<div class="adm-alerta" role="alert"><span class="sino">🔔<\/span>/,'').replace(/<\/div>$/,'')+'</div>':'')+pickHtml('admPick',secAt[1].split(' ')[0],secAt[1].replace(/^\S+\s/,''),pn&&admSec!=='orcamentos'?pn:'')+'<div class="adm-seg" role="tablist">'+secs.map(([k,t,n,x])=>
     '<button type="button" role="tab" data-sec="'+k+'" aria-selected="'+(admSec===k)+'"><b>'+t+'</b><small>'+n+(x?' · '+x:'')+'</small></button>').join('')+'</div><div class="adm-cards" id="admCards"></div>';
   abas.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{admSec=b.dataset.sec;montarAdmin(admDados)});
-  $('admPick').onclick=()=>abrirSecoes('Painel da agência',secs.map(([k,t,n,x])=>({k:k,ic:t.split(' ')[0],t:t.replace(/^\S+\s/,''),sub:String(n)+(x?' · '+x:''),bd:k==='orcamentos'&&pn?pn:''})),admSec,k=>{admSec=k;montarAdmin(admDados)});
+  $('admPick').onclick=()=>abrirSecoes('Painel da agência',secs.map(([k,t,n,x])=>({k:k,ic:t.split(' ')[0],t:t.replace(/^\S+\s/,''),sub:String(n)+(x?' · '+x:''),bd:k==='orcamentos'&&pn?pn:''})).concat([{k:'sino',ic:'🔔',t:'Avisos no celular',sub:'orçamentos novos'}]),admSec,k=>{if(k==='sino'){abrirSino();return}admSec=k;montarAdmin(admDados)});
   {const oi=abas.querySelector('[data-orcir]');if(oi)oi.onclick=()=>{admSec='orcamentos';pedF='novos';montarAdmin(admDados)}}
   {const seg=abas.querySelector('.adm-seg'),sel=seg&&seg.querySelector('[aria-selected="true"]');if(sel)seg.scrollLeft=Math.max(0,sel.offsetLeft-seg.clientWidth/2+sel.offsetWidth/2)}
   abas.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{admSec='gestao';atual=+b.dataset.ir;montarAdmin(admDados);setTimeout(()=>gsIr('mens',true),200)});
