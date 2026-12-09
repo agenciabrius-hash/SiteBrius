@@ -720,6 +720,8 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .ped-sts{display:grid;gap:6px}.ped-sts label{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:10px 12px;border:1px solid #3a352f;border-radius:12px;cursor:pointer}
 .adm-alerta .orc b{color:var(--gold-soft)}
 .pc-h{color:var(--gold-soft);font-weight:700;white-space:nowrap}
+.pc-igag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(230,211,174,.1);border:1px solid rgba(230,211,174,.35);font-size:14px}.pc-igag p{margin:0;line-height:1.45}.pc-igag span{display:flex;gap:6px}.pc-igag button{background:none;border:1px solid #4a443c;color:var(--bone);border-radius:999px;padding:6px 11px;font:700 12.5px var(--body);cursor:pointer}
+.pc-igb1{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:0;background:var(--gold-soft);color:#1b1814;font:700 14.5px var(--body);cursor:pointer}.pc-igd{margin:6px 2px 0;font-size:12.5px;color:var(--muted-d)}
 </style>
 </head>
 <body>
@@ -1700,13 +1702,13 @@ function cartao(g,p,n){
   c.innerHTML='<div class="pc-m"><div class="tr">'+p.arquivos.map((a,i)=>'<button data-i="'+i+'" aria-label="Ver '+(a.t==='video'?'vídeo':'imagem')+' '+(i+1)+'"><img src="'+thumb(a.id)+'" alt="" loading="lazy">'+(a.t==='video'?'<span class="play">▶</span>':'')+'</button>').join('')+'</div>'+
     (v>1?'<button class="seta p" aria-label="Anterior">‹</button><button class="seta n" aria-label="Próxima">›</button><div class="pts">'+p.arquivos.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+
     '<span class="tp">'+escH(p.tipo)+(v>1?' · '+v:'')+'</span><span class="st" style="background:'+st.cor+'">'+(g.leitura&&st.r==='Aguardando você'?'Aguardando cliente':st.r)+'</span></div>'+
-    '<div class="pc-b"><div class="pc-d">'+escH(dt)+(p.data&&!p.pub&&(p.hora||g.horaPadrao)?' <span class="pc-h">· 🕒 sai às '+escH(p.hora||g.horaPadrao)+'</span>':'')+'</div><h3>'+escH(p.titulo)+'</h3>'+
+    '<div class="pc-b"><div class="pc-d">'+escH(dt)+(p.data&&!p.pub&&!igagPub(g,p)&&(p.igag||p.hora||g.horaPadrao)?' <span class="pc-h">· 🕒 sai às '+escH(p.igag?p.igag.h:(p.hora||g.horaPadrao))+'</span>':'')+'</div><h3>'+escH(p.titulo)+'</h3>'+
     (p.legenda?'<p class="pc-leg">'+escH(p.legenda)+'</p><button class="pc-mais" hidden>Ver legenda completa</button>':'')+
     (p.status==='Refazer'&&p.obs?'<div class="pc-obs"><b>'+(g.admin||g.leitura?'Pedido de ajuste da cliente:':'Seu pedido de ajuste:')+'</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver">📍 '+(p.marcas.length>1?'Ver as '+p.marcas.length+' marcações':'Ver a marcação')+' na imagem</button>':'')+'</div>':'')+
     (p.status==='Nova versão'?'<div class="pc-obs nv"><b>Nova versão!</b> A Brius atualizou este post'+(p.antes==='Refazer'&&p.obs?' depois do seu pedido: “'+escH(p.obs)+'”':'')+'. Dá uma olhada e responda de novo.</div>':'')+
     (p.status==='Aprovado'?'<div class="pc-obs ok">✓ Você aprovou'+(p.quando?' em '+escH(p.quando):'')+'.</div>':'')+
     (p.status==='Aprovado'&&v?'<button type="button" class="pc-dl">⬇️ '+(p.arquivos.some(x=>x.t==='video')?(v>1?'Baixar os '+v+' arquivos':'Baixar o vídeo'):(v>1?'Baixar as '+v+' imagens':'Baixar a imagem'))+' no celular</button>':'')+
-    (p.pub?'<a class="pc-pubok" href="'+escH(p.pub.link)+'" target="_blank" rel="noopener">📤 Publicado no Instagram em '+escH(p.pub.quando)+' · ver post ↗</a>':(g.admin&&g.igPub&&!p.pub&&p.data&&p.data>=hojeISO()?'<label class="pc-ag">🕒 '+(g.autopub?(p.status==='Aprovado'?'Sai sozinho em ':'Se aprovado, sai em '):'Horário de publicação · ')+p.data.split('-').reverse().slice(0,2).join('/')+' às <input type="time" class="pc-hora" value="'+escH(p.hora||g.horaPadrao||'18:00')+'" aria-label="Horário de publicação"></label>':'')+
+    (g.igAgenda&&!p.pub?igagHtml(g,p):p.pub?'<a class="pc-pubok" href="'+escH(p.pub.link)+'" target="_blank" rel="noopener">📤 Publicado no Instagram em '+escH(p.pub.quando)+' · ver post ↗</a>':(g.admin&&g.igPub&&!p.pub&&p.data&&p.data>=hojeISO()?'<label class="pc-ag">🕒 '+(g.autopub?(p.status==='Aprovado'?'Sai sozinho em ':'Se aprovado, sai em '):'Horário de publicação · ')+p.data.split('-').reverse().slice(0,2).join('/')+' às <input type="time" class="pc-hora" value="'+escH(p.hora||g.horaPadrao||'18:00')+'" aria-label="Horário de publicação"></label>':'')+
     (g.admin&&g.igPub&&p.status==='Aprovado'?'<button type="button" class="pc-pub">📤 Publicar no Instagram agora</button>':''))+
     (g.admin&&!g.propria?'<div class="pc-adm">🏢 Acesso da agência · se a cliente demorar, você pode aprovar por ela</div>':g.leitura?'<div class="pc-adm">👁️ Só visualização · quem aprova é a cliente</div>':'')+'<button type="button" class="pc-sh" title="Gera um link que mostra só este post (sem aprovar nem ver os outros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar só este post</button>'+(g.admin&&!p.pub?'<div class="pc-adm2"><button type="button" class="pc-edit">✏️ Editar post</button><button type="button" class="pc-data">📅 Mudar data</button><button type="button" class="pc-del">🗑 Excluir post</button></div>':'')+'<div class="pc-ac"'+(g.leitura?' hidden':'')+'><button class="ap'+(p.status==='Aprovado'?' feito':'')+'">'+(p.status==='Aprovado'?(p.pub?'✓ Aprovado':'✓ Aprovado · desfazer'):(g.admin&&!g.propria?'✓ Aprovar pela cliente':'✓ Aprovar'))+'</button><button'+(g.admin&&!g.propria?' hidden':'')+' class="rf'+(p.status==='Refazer'?' feito':'')+'">'+(p.status==='Refazer'?'✎ Editar pedido':'✎ Pedir ajuste')+'</button></div>'+
     '<div class="pc-aj" hidden><button type="button" class="mk-bt">📍 Marcar na imagem <span class="mk-n"></span></button><textarea maxlength="1500" placeholder="O que precisa mudar? Ex.: trocar a foto da capa, corrigir o preço na arte, mudar a música do vídeo… (ou marque o ponto na imagem)"></textarea><div class="bts"><button class="cc">Cancelar</button><button class="env">Enviar pedido</button></div></div>'+
@@ -1733,6 +1735,8 @@ function cartao(g,p,n){
   c.querySelector('.rf').onclick=()=>{aj.hidden=!aj.hidden;if(!aj.hidden){ta.value=p.status==='Refazer'?obsSemMarcas(p.obs):'';ta.focus()}};
   aj.querySelector('.cc').onclick=()=>{aj.hidden=true};
   c.querySelector('.pc-sh').onclick=e=>compartilharPost(g,p,e.currentTarget);
+  const igb=c.querySelector('.pc-igb');if(igb)igb.onclick=()=>igagMarcar(g,p);
+  const igx=c.querySelector('.pc-igx');if(igx)igx.onclick=()=>confirmar('Desfazer o agendamento?','<p class="cf-dica">Só tira a marcação daqui do site. Se o post estiver agendado no Instagram, cancele lá também.</p>','Desfazer',async()=>{await chamar({acao:'adm_igag',ent:g.id,k:p.k,off:1});p.igag=null;pintarGestao(g);toast('Marcação desfeita')});
   const bd=c.querySelector('.pc-data');if(bd)bd.onclick=()=>modal('Mudar a data do post',itensConf([p])+campo('data','Nova data','date',' required value="'+escH(p.data||'')+'"')+'<p class="am-dica">Os arquivos no Drive são renomeados com a nova data. A aprovação continua valendo.</p>',
     async f=>{const nd=f.data.value;if(!nd)throw new Error('Escolha a data.');if(nd===p.data)return;checarContrato(f,excedeContrato(g,nd,p.tipo,p.k));
       // muda na tela na hora (data, dia da semana no título, calendário) e o Drive é atualizado por trás
@@ -2154,6 +2158,15 @@ function pedStatus(p){const ops=['Novo','Reunião agendada','Proposta enviada','
   modal('Situação · '+escH(primNome(p.nome)),'<div class="ped-sts">'+ops.map(o=>'<label><input type="radio" name="st" value="'+o+'"'+(o===p.status?' checked':'')+'><span>'+o+'</span></label>').join('')+'</div><p class="am-dica">Só muda a situação aqui e na planilha. Nada é enviado para a pessoa.</p>',
     async f=>{const st=(f.querySelector('[name=st]:checked')||{}).value;if(!st||st===p.status)return;const j=await chamar({acao:'adm_ped',op:'status',id:p.id,status:st});pedTrocar(j.pedido);toast('✓ '+st)},'Salvar')}
 
+// Greice: agenda pelo app do Instagram (com música e localização) e marca aqui
+function igagPub(g,p){if(!p.igag||!g.igPosts)return null;return g.igPosts.find(x=>x.d===p.igag.d)||null}
+function igagHtml(g,p){const pub=igagPub(g,p);
+  if(pub)return '<a class="pc-pubok" href="'+escH(pub.url)+'" target="_blank" rel="noopener">📤 Publicado no Instagram em '+escH(pub.d.split('-').reverse().slice(0,2).join('/'))+(pub.h?' às '+escH(pub.h):'')+' · ver post ↗</a>';
+  if(p.igag)return '<div class="pc-igag"><p>📅 <b>Agendado no Instagram</b><br>'+escH(diaSem(p.igag.d))+' às '+escH(p.igag.h)+'</p>'+(g.admin?'<span><button type="button" class="pc-igb">Mudar</button><button type="button" class="pc-igx">Desfazer</button></span>':'')+'</div>';
+  if(g.admin&&p.status==='Aprovado')return '<button type="button" class="pc-igb pc-igb1">📅 Agendei no Instagram</button><p class="pc-igd">Depois de programar no app do Instagram (com música e localização), toque aqui para a cliente ver.</p>';
+  return ''}
+function igagMarcar(g,p){const f=modal('📅 Agendei no Instagram',itensConf([p])+campo('data','Dia que vai sair','date',' required value="'+escH((p.igag&&p.igag.d)||p.data||'')+'"')+campo('hora','Horário','time',' required value="'+escH((p.igag&&p.igag.h)||p.hora||g.horaPadrao||'18:00')+'"')+'<p class="am-dica">A cliente passa a ver “Agendado no Instagram”. Quando o post sair, o site marca sozinho como publicado.</p>',
+  async fm=>{const j=await chamar({acao:'adm_igag',ent:g.id,k:p.k,data:fm.data.value,hora:fm.hora.value});p.igag=j.igag;pintarGestao(g);toast('📅 Marcado: agendado no Instagram')},'Salvar')}
 function montarAdmin(j){
   admDados=j;document.body.classList.add('adm');
   $('gOla').textContent='Acesso da agência';
