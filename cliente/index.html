@@ -2527,13 +2527,18 @@ function formPost(g,dataPre){
     const [a,m,dd]=d.data.split('-');let tit=d.titulo.trim().replace(/[\\/:*?"<>|#]/g,'-');
     if(d.tipo==='Stories'&&!/\bstor(y|ies)\b/i.test(tit))tit='Stories '+tit;if(d.tipo==='Reels'&&!/reel/i.test(tit))tit='Reels '+tit;
     const base=dd+'-'+m+'-'+a+' '+tit;const pasta=g.pastaId;
-    await subir(pasta,f.arqs.files,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
+    const arqsSel=[...f.arqs.files];const idsUp=await subir(pasta,f.arqs.files,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
     st('✓ Arquivo no Drive. Salvando legenda e horário…');
     // legenda e horário ao mesmo tempo (horário: mesma chave que o site usa para o post, data|título)
     const k=d.data+'|'+(tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post').toLowerCase();
     await Promise.all([d.legenda.trim()?chamar({acao:'adm_texto',pasta:pasta,nome:base,texto:d.legenda.trim()}):null,
       d.hora?chamar({acao:'adm_hora',ent:g.id,k:k,hora:d.hora}).catch(e=>toast('Post adicionado, mas o horário não foi salvo: '+e.message)):null]);
     // fecha na hora; o calendário se atualiza sozinho em segundo plano
+    // já aparece no calendário agora; a lista completa chega em segundo plano
+    try{const tt=tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post';if(!g.posts.some(x=>x.k===k)){const nv=arqsSel.filter(x=>/^video/.test(x.type)).length,nf=arqsSel.length-nv;
+      g.posts.push({k:k,data:d.data,titulo:tt,legenda:d.legenda.trim(),hora:d.hora||'',status:'Aguardando',obs:'',quando:'',antes:'',pub:null,marcas:null,v:'novo',
+        tipo:d.tipo||(nv&&!nf?'Reels':arqsSel.length>1?'Carrossel':'Post'),arquivos:idsUp.map((id,i)=>({id:id,n:base+(arqsSel.length>1?' '+(i+1):'')+ext(arqsSel[i]),t:/^video/.test(arqsSel[i].type)?'video':'foto',pp:pasta}))});
+      g.posts.sort((x,y)=>(x.data||'9999').localeCompare(y.data||'9999'));gsMes=a+'-'+m;pintarGestao(g)}}catch(e){console.warn(e)}
     gsMes=a+'-'+m;toast('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:'')+' · atualizando o calendário…');
     setTimeout(()=>admRecarregar().catch(e=>toast('O post foi adicionado. Atualize a página para ver.')),0)},'Adicionar post');
 }
