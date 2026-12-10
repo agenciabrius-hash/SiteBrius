@@ -722,6 +722,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .pc-h{color:var(--gold-soft);font-weight:700;white-space:nowrap}
 .pc-igag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(230,211,174,.1);border:1px solid rgba(230,211,174,.35);font-size:14px}.pc-igag p{margin:0;line-height:1.45}.pc-igag span{display:flex;gap:6px}.pc-igag button{background:none;border:1px solid #4a443c;color:var(--bone);border-radius:999px;padding:6px 11px;font:700 12.5px var(--body);cursor:pointer}
 .pc-igb1{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:0;background:var(--gold-soft);color:#1b1814;font:700 14.5px var(--body);cursor:pointer}.pc-igd{margin:6px 2px 0;font-size:12.5px;color:var(--muted-d)}
+.gs-gr.arrastando .gs-d[data-d]{border-style:dashed}.gs-d.alvo{border-color:var(--gold-soft)!important;background:rgba(230,211,174,.12)!important}.gs-d .mini span[draggable=true]{cursor:grab}
 </style>
 </head>
 <body>
@@ -1111,11 +1112,12 @@ function abrirGestao(g){
     '<div class="gs-pan" data-p="rel"><details class="rel" id="gsRel" open><summary><span>📊 Relatório do mês</span><b id="gsRelT"></b></summary><div id="gsRelC"></div></details></div></div>';
   if(m.logo){const im=cont.querySelector('.mk-logo img');im.onerror=()=>{im.parentNode.textContent=ini}}
   if(!g.posts.length){$('gsLista').innerHTML='<p class="vazio">Ainda não tem posts no seu calendário. Assim que a Brius colocar, eles aparecem aqui para você aprovar.</p>'}
-  const meses=[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)))].sort();
+  const meses=()=>[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(g.postsAntigos||[]))].sort();
   if(!gsMes||meses.indexOf(gsMes)<0){const pp=g.posts.find(p=>p.data&&pend(p));const hj=new Date();const atualM=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0');
     gsMes=pp?pp.data.slice(0,7):(meses.indexOf(atualM)>=0?atualM:(meses[meses.length-1]||atualM))}
-  const mudaMes=k=>{if(g.admin){const [y,m]=gsMes.split('-').map(Number);const d=new Date(y,m-1+k,1);gsMes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');pintarGestao(g);return}
-    const i=meses.indexOf(gsMes)+k;if(i>=0&&i<meses.length){gsMes=meses[i];pintarGestao(g)}};
+  const mudaMes=async k=>{let alvo=null;if(g.admin){const [y,m]=gsMes.split('-').map(Number);const d=new Date(y,m-1+k,1);alvo=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+    else{const ms=meses();const i=ms.indexOf(gsMes)+k;if(i>=0&&i<ms.length)alvo=ms[i]}
+    if(!alvo)return;if(g.postsCorte&&alvo<g.postsCorte&&!g._todos)await postsAntigos(g);gsMes=alvo;pintarGestao(g)};
   $('gsAnt').onclick=()=>mudaMes(-1);$('gsProx').onclick=()=>mudaMes(1);
   $('gsTodos').onclick=()=>{const ps=doMes(g).filter(pend);if(!ps.length)return;
     confirmar('Aprovar '+ps.length+' post'+(ps.length>1?'s':'')+'?',itensConf(ps)+'<p class="cf-dica">Confira se são esses mesmo. Se aprovar algum sem querer, dá para desfazer depois.</p>','✓ Sim, aprovar '+(ps.length>1?'todos':''),()=>responder(g,ps.map(p=>p.k),'Aprovado',''))};
@@ -1561,6 +1563,22 @@ const appInst=(()=>{let ev=null;const ls=k=>{try{return localStorage.getItem(k)}
     $('appSim').onclick=async()=>{if(ev){ev.prompt();const r=await ev.userChoice.catch(()=>null);ev=null;if(r&&r.outcome==='accepted'){try{localStorage.setItem('app_ok','1')}catch(x){}d.hidden=true}return}
       modal('Adicionar à tela inicial','<div class="ios-passo"><div><i>1</i><span>Toque em <b>Compartilhar</b> <span aria-hidden="true">( ⬆︎ )</span> na barra do Safari</span></div><div><i>2</i><span>Role e toque em <b>Adicionar à Tela de Início</b></span></div><div><i>3</i><span>Toque em <b>Adicionar</b>. Pronto, o ícone da Brius aparece no seu celular.</span></div></div><p class="am-dica">No iPhone isso só funciona pelo <b>Safari</b>.</p>',async()=>{try{localStorage.setItem('app_ok','1')}catch(x){}d.hidden=true},'Entendi')}}
   return {mostrar}})();
+// meses antigos: só carrega quando a pessoa volta neles
+async function postsAntigos(g){if(g._todos)return;sincronizando(true);toast('Carregando os meses anteriores…');
+  try{let gg=null;if(g.admin){gg=(await chamar({acao:'adm_gal1',ent:g.id,todos:1})).galeria}else{const j=await chamar({acao:'galeria',todos:1});gg=(j.galerias||[]).find(x=>x.id===g.id)}
+    if(gg&&gg.posts){g.posts=gg.posts;g._todos=true;delete g.postsCorte}}catch(e){toast('Não deu para carregar agora: '+e.message)}finally{sincronizando(false)}}
+function abrirMudarData(g,p,pre){return modal('Mudar a data do post',itensConf([p])+campo('data','Nova data','date',' required value="'+escH(pre||p.data||'')+'"')+'<p class="am-dica">Os arquivos no Drive são renomeados com a nova data. A aprovação continua valendo.</p>',
+    async f=>{const nd=f.data.value;if(!nd)throw new Error('Escolha a data.');if(nd===p.data)return;checarContrato(f,excedeContrato(g,nd,p.tipo,p.k));
+      // muda na tela na hora (data, dia da semana no título, calendário) e o Drive é atualizado por trás
+      const SIG=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const dw=SIG[new Date(nd+'T12:00:00').getDay()];
+      const antes={data:p.data,titulo:p.titulo,k:p.k};const mesAntes=gsMes;
+      p.data=nd;p.titulo=p.titulo.replace(/^(dom|seg|ter|qua|qui|sex|s[áa]b)(?=$|[\s._-])/i,m=>m===m.toUpperCase()?dw.toUpperCase():m[0]===m[0].toUpperCase()?dw:dw.toLowerCase());
+      gsMes=nd.slice(0,7);const y=scrollY;pintarGestao(g);
+      const foco=()=>{const el=document.querySelector('.pc[data-k="'+CSS.escape(p.k)+'"]');if(el&&gsMes===mesAntes){el.classList.add('pop');window.scrollTo(0,y)}else if(el){el.scrollIntoView({block:'center'});el.classList.add('pop')}else window.scrollTo(0,y)};
+      requestAnimationFrame(foco);toast('📅 Data alterada para '+nd.split('-').reverse().join('/')+' · salvando no Drive…');
+      salvandoFundo++;chamar({acao:'adm_postdata',ent:g.id,k:antes.k,data:nd}).finally(()=>salvandoFundo--).then(j=>{if(j.k){const velho=p.k;p.k=j.k;if(j.titulo)p.titulo=j.titulo;if(j.v)p.v=j.v;
+          const el=document.querySelector('.pc[data-k="'+CSS.escape(velho)+'"]');if(el){const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2)}}toast('✓ Data salva no Drive')})
+        .catch(x=>{Object.assign(p,antes);gsMes=mesAntes;const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2);toast('Não deu para mudar a data: '+x.message)})},'Salvar data')}
 function doMes(g){return g.posts.filter(p=>(p.data||'').slice(0,7)===gsMes||(!p.data&&gsMes===null))}
 function pintarGestao(g){
   const tot=g.posts.length,ap=g.posts.filter(p=>p.status==='Aprovado').length,rf=g.posts.filter(p=>p.status==='Refazer').length,pd=g.posts.filter(pend).length;
@@ -1571,7 +1589,7 @@ function pintarGestao(g){
   f.querySelectorAll('button').forEach(b=>b.onclick=()=>{gsF=b.dataset.f;pintarGestao(g)});
   $('gsTodos').hidden=!cont.pend||!!g.leitura;$('gsTodos').textContent=g.admin&&!g.propria?'✓ Aprovar pela cliente (todos os pendentes)':'✓ Aprovar todos os pendentes';
   // calendário
-  const [a,mm]=(gsMes||'').split('-').map(Number);const meses=[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)))].sort();
+  const [a,mm]=(gsMes||'').split('-').map(Number);const meses=[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(g.postsAntigos||[]))].sort();
   $('gsMesT').textContent=a?MESES[mm-1]+' '+a:'Posts';$('gsAnt').disabled=!g.admin&&meses.indexOf(gsMes)<=0;$('gsProx').disabled=!g.admin&&meses.indexOf(gsMes)>=meses.length-1;
   let h=['D','S','T','Q','Q','S','S'].map(x=>'<i>'+x+'</i>').join('');
   if(a){const ini=new Date(a,mm-1,1).getDay(),dias=new Date(a,mm,0).getDate(),hj=new Date();
@@ -1583,6 +1601,10 @@ function pintarGestao(g){
       h+='<div class="gs-d'+(tem||adm?' tem':'')+(adm?' adm':'')+(ehHj?' hj':'')+'" data-d="'+dk+'"'+(igs.length?' data-ig="'+escH(igs[0].id)+'"':'')+(tem||adm?' role="button" tabindex="0" data-k="'+escH(ps.length?ps[0].k:'')+'" aria-label="'+d+' de '+MESES[mm-1]+': '+escH(ps.map(p=>p.titulo+' ('+(ST[p.status]||ST.Aguardando).r+')').join(', '))+'"':'')+'>'+d+
         (tem?'<div class="mini">'+ps.slice(0,3).map(p=>'<span style="--st:'+(ST[p.status]||ST.Aguardando).cor+'"><img src="'+thumb(p.arquivos[0].id).replace('w600','w120')+'" alt="" loading="lazy"></span>').join('')+igs.slice(0,Math.max(0,3-ps.length)).map(x=>'<span class="igm" style="--st:'+(x.q==='cliente'?'#f58fbf':'#c48af0')+'"><img src="'+escH(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>').join('')+'</div>':'')+(adm?'<span class="gs-mais" aria-hidden="true">+</span>':'')+'</div>'}}
   const gr=$('gsGr');gr.innerHTML=h;
+  if(g.admin){gr.querySelectorAll('.gs-d[data-d]').forEach(c=>{const ps=g.posts.filter(p=>p.data===c.dataset.d);
+      c.querySelectorAll('.mini span:not(.igm)').forEach((sp,n)=>{const p=ps[n];if(!p||p.pub)return;sp.draggable=true;sp.title='Arraste para outro dia';sp.ondragstart=e=>{e.stopPropagation();e.dataTransfer.setData('text/plain',p.k);e.dataTransfer.effectAllowed='move';gr.classList.add('arrastando')};sp.ondragend=()=>gr.classList.remove('arrastando')});
+      c.ondragover=e=>{e.preventDefault();c.classList.add('alvo')};c.ondragleave=()=>c.classList.remove('alvo');
+      c.ondrop=e=>{e.preventDefault();c.classList.remove('alvo');gr.classList.remove('arrastando');const k=e.dataTransfer.getData('text/plain');const p=g.posts.find(x=>x.k===k);if(p&&p.data!==c.dataset.d)abrirMudarData(g,p,c.dataset.d)}})}
   gr.querySelectorAll('.gs-d.tem').forEach(c=>{const ir=g.admin?()=>diaAdmin(g,c.dataset.d):()=>{gsF='todos';pintarGestao(g);const card=c.dataset.k?document.querySelector('.pc[data-k="'+CSS.escape(c.dataset.k)+'"]'):document.querySelector('.igc[data-id="'+CSS.escape(c.dataset.ig||'')+'"]');if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('foco');setTimeout(()=>card.classList.remove('foco'),2200)}};
     c.onclick=ir;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir()}}});
   pintarRelatorio(g,mesP);
@@ -1743,18 +1765,7 @@ function cartao(g,p,n){
   c.querySelector('.pc-sh').onclick=e=>compartilharPost(g,p,e.currentTarget);
   const igb=c.querySelector('.pc-igb');if(igb)igb.onclick=()=>igagMarcar(g,p);
   const igx=c.querySelector('.pc-igx');if(igx)igx.onclick=()=>confirmar('Desfazer o agendamento?','<p class="cf-dica">Só tira a marcação daqui do site. Se o post estiver agendado no Instagram, cancele lá também.</p>','Desfazer',async()=>{await chamar({acao:'adm_igag',ent:g.id,k:p.k,off:1});p.igag=null;pintarGestao(g);toast('Marcação desfeita')});
-  const bd=c.querySelector('.pc-data');if(bd)bd.onclick=()=>modal('Mudar a data do post',itensConf([p])+campo('data','Nova data','date',' required value="'+escH(p.data||'')+'"')+'<p class="am-dica">Os arquivos no Drive são renomeados com a nova data. A aprovação continua valendo.</p>',
-    async f=>{const nd=f.data.value;if(!nd)throw new Error('Escolha a data.');if(nd===p.data)return;checarContrato(f,excedeContrato(g,nd,p.tipo,p.k));
-      // muda na tela na hora (data, dia da semana no título, calendário) e o Drive é atualizado por trás
-      const SIG=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const dw=SIG[new Date(nd+'T12:00:00').getDay()];
-      const antes={data:p.data,titulo:p.titulo,k:p.k};const mesAntes=gsMes;
-      p.data=nd;p.titulo=p.titulo.replace(/^(dom|seg|ter|qua|qui|sex|s[áa]b)(?=$|[\s._-])/i,m=>m===m.toUpperCase()?dw.toUpperCase():m[0]===m[0].toUpperCase()?dw:dw.toLowerCase());
-      gsMes=nd.slice(0,7);const y=scrollY;pintarGestao(g);
-      const foco=()=>{const el=document.querySelector('.pc[data-k="'+CSS.escape(p.k)+'"]');if(el&&gsMes===mesAntes){el.classList.add('pop');window.scrollTo(0,y)}else if(el){el.scrollIntoView({block:'center'});el.classList.add('pop')}else window.scrollTo(0,y)};
-      requestAnimationFrame(foco);toast('📅 Data alterada para '+nd.split('-').reverse().join('/')+' · salvando no Drive…');
-      salvandoFundo++;chamar({acao:'adm_postdata',ent:g.id,k:antes.k,data:nd}).finally(()=>salvandoFundo--).then(j=>{if(j.k){const velho=p.k;p.k=j.k;if(j.titulo)p.titulo=j.titulo;if(j.v)p.v=j.v;
-          const el=document.querySelector('.pc[data-k="'+CSS.escape(velho)+'"]');if(el){const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2)}}toast('✓ Data salva no Drive')})
-        .catch(x=>{Object.assign(p,antes);gsMes=mesAntes;const y2=scrollY;pintarGestao(g);window.scrollTo(0,y2);toast('Não deu para mudar a data: '+x.message)})},'Salvar data');
+  const bd=c.querySelector('.pc-data');if(bd)bd.onclick=()=>abrirMudarData(g,p);
   const be=c.querySelector('.pc-edit');if(be)be.onclick=()=>editarPost(g,p);
   const bx=c.querySelector('.pc-del');if(bx)bx.onclick=()=>confirmar('Excluir este post?',itensConf([p])+'<p class="cf-dica">Os arquivos vão para a <b>lixeira do Google Drive</b> (dá para recuperar por 30 dias) e o post sai do calendário'+(g.propria?'':' do cliente')+'.</p>','🗑 Sim, excluir',
     async()=>{// some na hora; o Drive termina por trás
