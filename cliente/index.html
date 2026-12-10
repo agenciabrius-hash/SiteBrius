@@ -723,6 +723,8 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .pc-igag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(230,211,174,.1);border:1px solid rgba(230,211,174,.35);font-size:14px}.pc-igag p{margin:0;line-height:1.45}.pc-igag span{display:flex;gap:6px}.pc-igag button{background:none;border:1px solid #4a443c;color:var(--bone);border-radius:999px;padding:6px 11px;font:700 12.5px var(--body);cursor:pointer}
 .pc-igb1{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:0;background:var(--gold-soft);color:#1b1814;font:700 14.5px var(--body);cursor:pointer}.pc-igd{margin:6px 2px 0;font-size:12.5px;color:var(--muted-d)}
 .gs-gr.arrastando .gs-d[data-d]{border-style:dashed}.gs-d.alvo{border-color:var(--gold-soft)!important;background:rgba(230,211,174,.12)!important}.gs-d .mini span[draggable=true]{cursor:grab}
+.oq-eq{display:grid;gap:6px}.oq-i{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center}.oq-i input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold-soft)}.oq-i input[data-n],.oq-i input[data-d]{padding:9px 10px;font-size:13.5px}.oq-i:has(input[type=checkbox]:not(:checked)) input[data-n],.oq-i:has(input[type=checkbox]:not(:checked)) input[data-d]{opacity:.45;text-decoration:line-through}
+@media(max-width:520px){.oq-i{grid-template-columns:auto 1fr}.oq-i input[data-d]{grid-column:2}}
 </style>
 </head>
 <body>
@@ -2133,19 +2135,28 @@ async function abrirSino(){const g=galerias[atual]||{};const adm=!!(admDados&&do
   const d=$('sinoD');if(d)d.onclick=async()=>{d.disabled=true;try{const s=await pushSub();if(s){await chamar({acao:'push',op:'desativar',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}pintarSino();toast('Avisos desligados neste aparelho.');const mm=$('admModal');if(mm)mm.hidden=true;document.body.style.overflow=''}catch(e){toast(e.message);d.disabled=false}}}
 
 // ---- Agência: pedidos de orçamento do site (ver, ajustar valor, enviar, recusar, excluir)
-let PED=null,pedF='novos';
+let PED=null,pedF='novos',ORC_R=null;
+function orcCard(o){const zap=o.whats?'https://wa.me/'+(o.whats.length<=11?'55':'')+o.whats+'?text='+encodeURIComponent('Oi, '+String(o.cliente).split(' ')[0]+'! Tudo bem? Seu orçamento '+(o.evento?'do '+o.evento+' ':'')+'está pronto! É só abrir o link: '+o.link):'https://wa.me/?text='+encodeURIComponent(o.link);
+  const st=o.status==='Aceito'?'🎉 Quer fechar':o.aberturas?'👀 Abriu '+o.aberturas+'×':'Ainda não abriu';const g=o.status==='Aceito'?'ok':'env';
+  return '<article class="ped ped-lk ped-'+g+'"><header><div><b>'+escH(o.cliente)+'</b><small>🔗 Orçamento por link'+(o.criadoTx?' · '+escH(o.criadoTx):'')+'</small></div><span class="ped-st">'+st+'</span></header>'+
+    '<p class="ped-ev">'+escH(o.evento||'Evento')+(o.data?' · '+escH(o.data):'')+(o.inicio?' · '+escH(o.inicio):'')+'</p>'+(o.local?'<p class="ped-lc">📍 '+escH(o.local)+'</p>':'')+
+    '<div class="ped-v"><span>Valor</span><b>'+reais((o.servico||0)+(o.desloc||0))+'</b></div>'+
+    '<div class="ped-ac"><a class="btn" href="'+escH(zap)+'" target="_blank" rel="noopener">💬 WhatsApp</a><button type="button" class="btn sec" data-oe2="'+escH(o.t)+'">✏️ Editar</button><a class="btn sec" href="'+escH(o.link)+'" target="_blank" rel="noopener">👀 Ver</a><button type="button" class="btn sec ped-del" data-oa2="'+escH(o.t)+'" aria-label="Apagar orçamento">🗑</button></div></article>'}
 const PED_ST={'Novo':'novo','Reunião agendada':'env','Proposta enviada':'env','Aceito':'ok','Pago':'ok','Recusado':'rec','Cancelado':'rec'};
 const diaSem=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).replace('.','')};
-async function pintarPedidos(recarregar){const c=$('gConteudo');$('gTitulo').textContent='Orçamentos';$('gAcoes').innerHTML='';$('gPrazo').textContent='Pedidos que chegam pelo site';
-  if(!PED||recarregar){c.innerHTML='<p class="vazio">Carregando os pedidos…</p>';try{PED=(await chamar({acao:'adm_ped',op:'lista'})).pedidos||[]}catch(e){c.innerHTML='<p class="vazio">⚠️ '+escH(e.message)+'</p>';return}}
+async function pintarPedidos(recarregar){const c=$('gConteudo');$('gTitulo').textContent='Orçamentos';$('gAcoes').innerHTML='';$('gPrazo').textContent='Pedidos do site e orçamentos que você manda por link';
+  if(!PED||recarregar){c.innerHTML='<p class="vazio">Carregando os orçamentos…</p>';try{const [a,b]=await Promise.all([chamar({acao:'adm_ped',op:'lista'}),chamar({acao:'adm_orc',op:'lista'}).catch(()=>({lista:[]}))]);
+      PED=(a.pedidos||[]).concat((b.lista||[]).map(o=>({link:o,id:'L'+o.t,nome:o.cliente,status:o.status==='Aceito'?'Aceito':'Proposta enviada',total:(o.servico||0)+(o.desloc||0),recebido:o.criadoTx||''})));ORC_R=b}catch(e){c.innerHTML='<p class="vazio">⚠️ '+escH(e.message)+'</p>';return}}
   const grupo=p=>PED_ST[p.status]||'env';const n={novos:PED.filter(p=>grupo(p)==='novo').length,env:PED.filter(p=>grupo(p)==='env').length,ok:PED.filter(p=>grupo(p)==='ok').length,rec:PED.filter(p=>grupo(p)==='rec').length,todos:PED.length};
   const vis=PED.filter(p=>pedF==='todos'||(pedF==='novos'?grupo(p)==='novo':grupo(p)===pedF));
   const ch=(k,t)=>'<button type="button" class="ped-f'+(pedF===k?' on':'')+'" data-pf="'+k+'">'+t+' <span>'+n[k]+'</span></button>';
-  c.innerHTML='<div class="ped-top"><div class="ped-fs">'+ch('novos','🆕 Novos')+ch('env','📨 Enviados')+ch('ok','✅ Fechados')+ch('rec','✕ Recusados')+ch('todos','Todos')+'</div><div class="ped-tb"><button type="button" class="btn sec" id="pedRec">↻ Atualizar</button><button type="button" class="btn sec" id="pedLink">💰 Orçamentos por link</button></div></div>'+
-    (vis.length?'<div class="ped-l">'+vis.map(pedCard).join('')+'</div>':'<p class="vazio">'+(pedF==='novos'?'Nenhum pedido novo esperando. 🎉':'Nada por aqui.')+'</p>');
+  c.innerHTML='<div class="ped-top"><div class="ped-fs">'+ch('novos','🆕 Novos')+ch('env','📨 Enviados')+ch('ok','✅ Fechados')+ch('rec','✕ Recusados')+ch('todos','Todos')+'</div><div class="ped-tb"><button type="button" class="btn sec" id="pedRec">↻ Atualizar</button><button type="button" class="btn sec" id="pedLink">+ Novo orçamento por link</button></div></div>'+
+    (vis.length?'<div class="ped-l">'+vis.map(p=>p.link?orcCard(p.link):pedCard(p)).join('')+'</div>':'<p class="vazio">'+(pedF==='novos'?'Nenhum pedido novo do site esperando. Os orçamentos que você mandou por link estão em <b>Enviados</b>.':'Nada por aqui.')+'</p>');
   c.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pedF=b.dataset.pf;pintarPedidos()});
-  $('pedRec').onclick=()=>pintarPedidos(true);$('pedLink').onclick=()=>admOrcamentos();
-  c.querySelectorAll('.ped').forEach(el=>{const p=PED.find(x=>x.id===el.dataset.id);if(!p)return;
+  $('pedRec').onclick=()=>pintarPedidos(true);$('pedLink').onclick=()=>admOrcamentos(ORC_R);
+  c.querySelectorAll('[data-oe2]').forEach(b=>b.onclick=()=>admOrcamentos(ORC_R,b.dataset.oe2));
+  c.querySelectorAll('[data-oa2]').forEach(b=>b.onclick=()=>confirmar('Apagar este orçamento?','<p class="cf-dica">O link para de abrir para o cliente.</p>','🗑 Apagar',async()=>{await chamar({acao:'adm_orc',op:'apagar',t:b.dataset.oa2});pintarPedidos(true);toast('🗑 Orçamento apagado')}));
+  c.querySelectorAll('.ped:not(.ped-lk)').forEach(el=>{const p=PED.find(x=>x.id===el.dataset.id);if(!p)return;
     el.querySelector('[data-a=aj]').onclick=()=>pedAjustar(p);
     el.querySelector('[data-a=env]').onclick=()=>confirmar(p.status==='Novo'?'Enviar o orçamento para '+primNome(p.nome)+'?':'Enviar de novo para '+primNome(p.nome)+'?','<p class="cf-dica">'+escH(p.nome)+' recebe o PDF por e-mail ('+escH(p.email)+') com o valor de <b>'+reais(p.total)+'</b>. Depois abrimos o WhatsApp dela com a mensagem pronta.</p>','✅ Sim, enviar',async()=>{const j=await chamar({acao:'adm_ped',op:'enviar',id:p.id});pedTrocar(j.pedido);setTimeout(()=>pedWhats(j.wa,p),80)});
     el.querySelector('[data-a=st]').onclick=()=>pedStatus(p);
@@ -2310,6 +2321,9 @@ async function formQr(ev){const qr=ev.qr;const ativo=qr&&qr.ativo;const br=t=>ne
 // ---- propostas: link pessoal com o vídeo da Brius + planos e mentoria (/proposta/?p=…)
 const PROP_DEST={'':'Nenhum',start:'Start',crescimento:'Crescimento',total:'Presença Total',gestao:'Vídeos + Gestão',online:'Mentoria online',presencial:'Mentoria presencial'};
 // ---- orçamentos feitos à mão (link /orcamento/?o=… com PDF, equipamentos, cláusulas e botão "Quero fechar")
+// equipamentos padrão do orçamento (os mesmos da página /orcamento)
+const ORC_EQ=[['Sony ZV-E10','câmera principal'],['Lente 16-50mm','ambiente e grupos'],['Lente 56mm f/1.7','retratos e fundo desfocado'],['iPhone 15 Pro Max','segunda câmera e vertical'],['Hollyland Lark M2','microfone de lapela sem fio'],['MacBook Air M5','edição das fotos e do vídeo']];
+function oqEqItem(e,on,novo){return '<div class="oq-i"><input type="checkbox"'+(on?' checked':'')+' aria-label="Usar este equipamento"><input data-n maxlength="60" value="'+escH(e[0])+'" placeholder="Equipamento (ex.: Drone DJI Mini 4)"'+(novo?'':'')+'><input data-d maxlength="80" value="'+escH(e[1])+'" placeholder="Para quê (ex.: imagens aéreas)"></div>'}
 async function admOrcamentos(r,editar){if(!r){toast('Abrindo…');try{r=await chamar({acao:'adm_orc',op:'lista'})}catch(e){toast(e.message);return}}
   const L=r.lista||[];const E=editar?L.find(x=>x.t===editar):null;const v=x=>escH(x==null?'':String(x));
   const iso=d=>{const m=String(d||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:''};const n2=x=>x?String(x).replace('.',','):'';
@@ -2327,16 +2341,21 @@ async function admOrcamentos(r,editar){if(!r){toast('Abrindo…');try{r=await ch
     '<p class="am-dica">Serviços (cada um já vem com o que está incluso):</p><div class="pp-tp imp-tp"><label><input type="checkbox" name="sv" value="fotografia"'+ck('fotografia')+'><span><b>📸 Fotografia</b></span></label><label><input type="checkbox" name="sv" value="video"'+ck('video')+'><span><b>🎥 Vídeo</b></span></label><label><input type="checkbox" name="sv" value="storymaker"'+ck('storymaker')+'><span><b>📱 Storymaker</b></span></label></div>'+
     '<div class="am-2">'+campo('servico','Valor do serviço (R$)','text',' inputmode="decimal" value="'+v(E?n2(E.servico):'')+'" placeholder="Ex.: 900"')+campo('desloc','Deslocamento (R$)','text',' inputmode="decimal" value="'+v(E?n2(E.desloc):'')+'" placeholder="Ex.: 50"')+'</div>'+
     '<div class="am-2">'+campo('normal','Valor normal riscado (opcional)','text',' maxlength="60" value="'+v(E&&E.normal)+'" placeholder="Ex.: R$ 1.200 a R$ 1.300"')+campo('validade','Válido por (dias)','number',' min="1" max="90" value="'+v(E?E.validade:15)+'"')+'</div>'+
+    '<p class="am-dica" style="margin-top:14px">🎬 Equipamentos que vão aparecer no orçamento (desmarque os que não vai usar):</p><div class="oq-eq" id="oqEq">'+(E&&E.equip?E.equip:ORC_EQ).map((e,i)=>oqEqItem(e,E&&E.equip?true:true)).join('')+(E&&E.equip?ORC_EQ.filter(d=>!E.equip.some(x=>x[0]===d[0])).map(e=>oqEqItem(e,false)).join(''):'')+'</div>'+
+    '<button type="button" class="btn sec" id="oqAdd" style="margin:6px 0 12px">+ Adicionar equipamento</button>'+
+    campo('prof','Quantos profissionais vão no evento','number',' min="0" max="20" value="'+v(E&&E.prof?E.prof:'')+'" placeholder="Ex.: 2"')+
     '<label>Observação (opcional, aparece no orçamento)<textarea name="obs" rows="2" maxlength="600" placeholder="Ex.: Como você já é nossa cliente, preparamos esse valor especial.">'+v(E&&E.obs)+'</textarea></label>'+
     '<p class="am-dica">O orçamento já sai com os equipamentos, as condições de pagamento (sinal e Pix das Configurações) e as cláusulas. A pessoa abre pelo link, baixa o PDF e toca em "Quero fechar".</p>'+
     (L.length&&!E?'<h3 class="qr-h">Enviados ('+L.length+')</h3><div class="pr-l">'+L.map(it).join('')+'</div>':''),
     async(fm,st2)=>{const svs=[...fm.querySelectorAll('[name=sv]:checked')].map(x=>x.value);st2&&st2('Salvando…');
-      const x=await chamar({acao:'adm_orc',op:'salvar',t:E?E.t:'',cliente:fm.cliente.value,whats:fm.whats.value,evento:fm.evento.value,local:fm.local.value,data:fm.data.value,inicio:fm.inicio.value,duracao:fm.duracao.value,convidados:fm.convidados.value,servicos:svs,servico:fm.servico.value,desloc:fm.desloc.value,normal:fm.normal.value,validade:fm.validade.value,obs:fm.obs.value});
+      const x=await chamar({acao:'adm_orc',op:'salvar',t:E?E.t:'',cliente:fm.cliente.value,whats:fm.whats.value,evento:fm.evento.value,local:fm.local.value,data:fm.data.value,inicio:fm.inicio.value,duracao:fm.duracao.value,convidados:fm.convidados.value,servicos:svs,servico:fm.servico.value,desloc:fm.desloc.value,normal:fm.normal.value,validade:fm.validade.value,obs:fm.obs.value,prof:fm.prof.value,
+        equip:[...fm.querySelectorAll('.oq-i')].filter(x=>x.querySelector('[type=checkbox]').checked).map(x=>[x.querySelector('[data-n]').value.trim(),x.querySelector('[data-d]').value.trim()]).filter(x=>x[0])});
       const o=x.lista.find(y=>y.t===x.novo)||x.lista[0];
       setTimeout(()=>{modal('✓ Orçamento pronto','<p style="margin:0 0 10px">Link de <b>'+escH(o.cliente)+'</b>:</p><p class="am-dica" style="word-break:break-all;margin:0 0 14px">'+escH(o.link)+'</p>'+
         '<p class="am-dica">Mensagem pronta:</p><p style="background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:14px">'+escH(msgZap(o))+'</p>'+
         '<a class="btn" style="display:block;text-align:center;margin-bottom:8px" target="_blank" rel="noopener" href="'+zapCli(o)+'">📲 Enviar no WhatsApp</a><a class="btn sec" style="display:block;text-align:center" target="_blank" rel="noopener" href="'+escH(o.link)+'">👀 Ver como o cliente vê</a>',async()=>{setTimeout(()=>admOrcamentos(x),60)},'Voltar aos orçamentos');
         try{navigator.clipboard.writeText(o.link).catch(()=>{})}catch(e){}},60)},E?'Salvar alterações':'Gerar orçamento');
+  const oa=f.querySelector('#oqAdd');if(oa)oa.onclick=()=>{const d=document.createElement('div');d.innerHTML=oqEqItem(['',''],true,true);const el=d.firstChild;f.querySelector('#oqEq').appendChild(el);el.querySelector('[data-n]').focus()};
   f.querySelectorAll('[data-oc]').forEach(b=>b.onclick=async()=>{const o=L.find(x=>x.t===b.dataset.oc);try{await navigator.clipboard.writeText(o.link);b.textContent='copiado ✓'}catch(e){toast(o.link)}});
   f.querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>setTimeout(()=>admOrcamentos(r,b.dataset.oe),30));
   f.querySelectorAll('[data-oa]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='toque de novo (o link para de abrir)';return}try{admOrcamentos(await chamar({acao:'adm_orc',op:'apagar',t:b.dataset.oa}))}catch(e){toast(e.message)}})}

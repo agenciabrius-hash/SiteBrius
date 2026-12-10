@@ -52,6 +52,7 @@ ul{margin:0;padding-left:18px}li{margin:0 0 4px}
 @media print{@page{size:A4;margin:9mm 11mm}.rod{margin-top:8px;padding-top:6px}body{background:#fff}.top,.acoes,.ok{display:none!important}.doc{box-shadow:none;margin:0;padding:0;border-radius:0;max-width:none}
   body{font-size:12.2px;line-height:1.45}hr{margin:12px 0}h1{font-size:24px}.logo{width:120px}.k{margin-top:12px}.it{padding:8px 10px}li{margin:0 0 2px}.eq div{padding:6px 10px}.val{padding:12px 18px}.tot strong{font-size:30px}.dois,.val,.eq,.cl,.grid{break-inside:avoid}
   .grid{grid-template-columns:repeat(4,1fr)}.dois{grid-template-columns:1fr 1fr}.eq{grid-template-columns:repeat(3,1fr)}.val{flex-direction:row;align-items:center}.tot{text-align:right}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.grid.g5{grid-template-columns:repeat(5,1fr)}@media (max-width:720px){.grid.g5{grid-template-columns:1fr 1fr}}@media print{.grid.g5{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
@@ -78,12 +79,12 @@ const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
   const zap='55'+(D.whats||'11940809443').replace(/^55/,'');const total=(D.servico||0)+(D.desloc||0),sinal=Math.round(total*(D.sinal||30))/100,rest=Math.round((total-sinal)*100)/100;
   const dm=String(D.data||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);const dia=dm?DIAS[new Date(+dm[3],+dm[2]-1,+dm[1]).getDay()]:'';
   const nomeP=String(D.cliente||'').split(/\s+/)[0];document.title='Orçamento '+(D.evento||'')+' · '+nomeP+' · Brius';
-  const sv=(D.servicos||[]).filter(k=>SV[k]);
+  const sv=(D.servicos||[]).filter(k=>SV[k]);const EQU=Array.isArray(D.equip)?D.equip:EQ;
   const it=(r,a,b)=>'<div class="it"><b>'+r+'</b><span>'+esc(a||'a combinar')+'</span>'+(b?'<br>'+esc(b):'')+'</div>';
   $('doc').innerHTML='<img class="logo" src="../img/logo-brius.png" alt="Brius Agência"><div class="k">ORÇAMENTO</div><h1>'+esc(D.evento)+(nomeP?' · '+esc(nomeP):'')+'</h1><p class="sub">'+esc(sv.map(k=>SV[k].n.replace(/^\S+\s/,'')).join(' e '))+' · preparado em '+esc(D.criado)+'</p><hr>'+
-    '<div class="grid">'+it('Data',D.data,dia)+it('Local',D.local)+it('Duração',D.duracao,D.inicio?'início às '+D.inicio:'')+it('Convidados',D.convidados)+'</div><hr>'+
+    '<div class="grid'+(D.prof?' g5':'')+'">'+it('Data',D.data,dia)+it('Local',D.local)+it('Duração',D.duracao,D.inicio?'início às '+D.inicio:'')+it('Convidados',D.convidados)+(D.prof?it('Equipe',D.prof+(D.prof>1?' profissionais':' profissional'),'no dia do evento'):'')+'</div><hr>'+
     '<div class="dois">'+sv.map(k=>'<div><h2>'+SV[k].n+'</h2><ul>'+SV[k].it.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div><hr>'+
-    '<h2>🎬 Equipamentos que vamos usar</h2><div class="eq">'+EQ.map(e=>'<div><b>'+esc(e[0])+'</b><span>'+esc(e[1])+'</span></div>').join('')+'</div><p class="eqp">Investimos em equipamentos novos para entregar ainda mais qualidade em cada detalhe do seu evento.</p><hr>'+
+    (EQU.length?'<h2>🎬 Equipamentos que vamos usar</h2><div class="eq">'+EQU.map(e=>'<div><b>'+esc(e[0])+'</b><span>'+esc(e[1])+'</span></div>').join('')+'</div><p class="eqp">Investimos em equipamentos novos para entregar ainda mais qualidade em cada detalhe do seu evento.</p><hr>':'')+
     '<div class="val"><div>'+(D.normal?'<span class="tag">CONDIÇÃO ESPECIAL</span><div class="de">Valor normal desse serviço: <s>'+esc(D.normal)+'</s></div>':'')+'<div class="lin">'+esc(sv.map(k=>SV[k].n.replace(/^\S+\s/,'')).join(' + '))+': <b>'+brl(D.servico)+'</b>'+(D.desloc?'<br>Deslocamento (combustível): <b>'+brl(D.desloc)+'</b>':'')+'</div></div><div class="tot"><small>TOTAL</small><strong>'+brl(total)+'</strong></div></div>'+
     (D.obs?'<div class="obs">'+esc(D.obs)+'</div>':'')+'<hr>'+
     '<div class="dois"><div><h2>Condições de pagamento</h2><ul><li>'+(D.sinal||30)+'% de sinal (reserva da data): <b>'+brl(sinal)+'</b></li><li>'+(100-(D.sinal||30))+'% restante (até a semana do evento): <b>'+brl(rest)+'</b></li><li>Pagamento via Pix ou transferência bancária'+(D.pix&&D.pix.chave?'<br>Pix: '+esc(D.pix.chave)+(D.pix.banco?' ('+esc(D.pix.banco)+(D.pix.titular?' · '+esc(D.pix.titular):'')+')':''):'')+'</li></ul></div>'+
