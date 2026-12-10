@@ -2313,7 +2313,7 @@ const PROP_DEST={'':'Nenhum',start:'Start',crescimento:'Crescimento',total:'Pres
 async function admOrcamentos(r,editar){if(!r){toast('Abrindo…');try{r=await chamar({acao:'adm_orc',op:'lista'})}catch(e){toast(e.message);return}}
   const L=r.lista||[];const E=editar?L.find(x=>x.t===editar):null;const v=x=>escH(x==null?'':String(x));
   const iso=d=>{const m=String(d||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:''};const n2=x=>x?String(x).replace('.',','):'';
-  const msgZap=o=>'Oi, '+String(o.cliente).split(' ')[0]+'! Tudo bem? 😊 Seu orçamento '+(o.evento?'do '+o.evento+' ':'')+'está pronto! É só abrir o link 👉 '+o.link;
+  const msgZap=o=>'Oi, '+String(o.cliente).split(' ')[0]+'! Tudo bem? Seu orçamento '+(o.evento?'do '+o.evento+' ':'')+'está pronto! É só abrir o link: '+o.link;
   const zapCli=o=>o.whats?'https://wa.me/'+(o.whats.length<=11?'55':'')+o.whats+'?text='+encodeURIComponent(msgZap(o)):'https://wa.me/?text='+encodeURIComponent(msgZap(o));
   const st=o=>o.status==='Aceito'?'🎉 <b>Quer fechar</b> ('+escH(o.aceito)+')':o.aberturas?'👀 Abriu '+o.aberturas+'×, a última em '+escH(o.ultima):'Ainda não abriu';
   const it=o=>'<div class="pr-i"><div><b>'+escH(o.cliente)+' · '+escH(o.evento)+'</b><small>'+(o.data?escH(o.data)+' · ':'')+'R$ '+(o.servico+o.desloc).toLocaleString('pt-BR')+' · '+st(o)+'</small></div><span><a class="lk" target="_blank" rel="noopener" href="'+zapCli(o)+'">WhatsApp</a> · <button type="button" class="lk" data-oc="'+escH(o.t)+'">copiar</button> · <a class="lk" target="_blank" rel="noopener" href="'+escH(o.link)+'">ver</a> · <button type="button" class="lk" data-oe="'+escH(o.t)+'">editar</button> · <button type="button" class="lk" data-oa="'+escH(o.t)+'">apagar</button></span></div>';
