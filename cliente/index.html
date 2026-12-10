@@ -899,12 +899,17 @@ const grande=id=>'https://lh3.googleusercontent.com/d/'+id+'=w2200';
 let galerias=[],atual=0,lista=[];
 // Abre na hora com os últimos dados guardados neste aparelho e atualiza em segundo plano (o servidor do Google demora alguns segundos)
 const CACHE_K='brius_gal';
-function cacheLer(){if(VER)return null;try{const o=JSON.parse(localStorage.getItem(CACHE_K)||'null');if(o&&o.s===guardar.get()&&Date.now()-o.t<7*864e5)return o.j}catch(e){}return null}
-function cacheGravar(j){if(VER)return;try{localStorage.setItem(CACHE_K,JSON.stringify({s:guardar.get(),t:Date.now(),j:j}))}catch(e){try{localStorage.removeItem(CACHE_K)}catch(x){}}}
+const idbAbrir=()=>new Promise((ok,er)=>{try{const r=indexedDB.open('brius',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}catch(e){er(e)}});
+async function idbLer(k){try{const db=await idbAbrir();return await new Promise(ok=>{const r=db.transaction('c').objectStore('c').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbGravar(k,v){try{const db=await idbAbrir();db.transaction('c','readwrite').objectStore('c').put(v,k)}catch(e){}}
+async function cacheLer(){if(VER)return null;const ok=o=>o&&o.s===guardar.get()&&Date.now()-o.t<7*864e5;
+  try{const o=JSON.parse(localStorage.getItem(CACHE_K)||'null');if(ok(o))return o.j}catch(e){}
+  const o=await idbLer(CACHE_K);return ok(o)?o.j:null}
+function cacheGravar(j){if(VER)return;const o={s:guardar.get(),t:Date.now(),j:j};try{localStorage.setItem(CACHE_K,JSON.stringify(o))}catch(e){try{localStorage.removeItem(CACHE_K)}catch(x){}idbGravar(CACHE_K,o)}}
 function sincronizando(on){let b=$('syncBar');if(!b){b=document.createElement('div');b.id='syncBar';document.body.appendChild(b)}b.classList.toggle('on',!!on)}
 async function carregarGaleria(forcar){
   const jaTela=galerias.length&&!$('telaGal').hidden;let rapido=false;
-  if(!jaTela){const c=cacheLer();if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
+  if(!jaTela){const c=await cacheLer();if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
   if(!jaTela&&!rapido)mostrar('telaCarregando');
   sincronizando(true);
   try{const j=await api({acao:'galeria',sessao:guardar.get()});
@@ -979,6 +984,7 @@ function ocupadoAgora(){if(salvandoFundo>0)return true;const vis=id=>{const e=$(
   return false}
 async function atualizarSozinho(){
   if(document.hidden||!guardar.get()||$('telaGal').hidden||ocupadoAgora())return;
+  if(admDados&&Date.now()-(window._ultAdm||0)<300000)return;window._ultAdm=Date.now();
   let j;try{j=await api({acao:'galeria',sessao:guardar.get()})}catch(e){return}
   if(!j||!j.ok)return;cacheGravar(j);const h=hashDados(j);if(h===ultimoHash||ocupadoAgora())return;aplicarDados(j)}
 function aplicarDados(j){ultimoHash=hashDados(j);
@@ -2453,7 +2459,13 @@ async function subirGrande(pasta,f,nome,pct,publico){
     await api({acao:'adm_upload_fim',sessao:guardar.get(),pasta:pasta,id:id,publico:!!publico});return id}
   finally{window.onbeforeunload=ant||null}}
 const ext=f=>{const m=f.name.match(/\.[^.]+$/);return m?m[0].toLowerCase():''};
-async function admRecarregar(msgTxt){if(msgTxt)toast(msgTxt);const sec=admSec;const at=galerias[atual]&&(galerias[atual].id||galerias[atual].pastaId);await carregarGaleria(true);admSec=sec;
+async function admRecarregar(msgTxt,tudo){if(msgTxt)toast(msgTxt);const sec=admSec;
+  const g0=galerias[atual];
+  if(!tudo&&admDados&&g0&&g0.tipo==='gestao'&&g0.id&&sec==='gestao'){sincronizando(true);
+    try{const j=await chamar({acao:'adm_gal1',ent:g0.id});const i=galerias.findIndex(g=>g.id===g0.id);
+      if(i>=0){galerias[i]=j.galeria;if(admDados.galerias!==galerias)admDados.galerias=galerias;if(typeof j.pedNovos==='number')admDados.pedNovos=j.pedNovos;atual=i;cacheGravar(admDados);window._ultAdm=Date.now();
+        const y=scrollY;admSec=sec;montarAdmin(admDados);window.scrollTo(0,y)}return}
+    catch(e){console.warn('recarga parcial falhou, recarregando tudo',e)}finally{sincronizando(false)}}const at=galerias[atual]&&(galerias[atual].id||galerias[atual].pastaId);await carregarGaleria(true);admSec=sec;
   const i=galerias.findIndex(g=>(g.id||g.pastaId)===at);if(i>=0){atual=i}if(admDados)montarAdmin(admDados)}
 async function chamar(d){const j=await api(Object.assign({sessao:guardar.get()},d));if(!j.ok)throw new Error(j.erro||'Não foi possível agora.');return j}
 
