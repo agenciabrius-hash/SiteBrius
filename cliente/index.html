@@ -725,6 +725,9 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .gs-gr.arrastando .gs-d[data-d]{border-style:dashed}.gs-d.alvo{border-color:var(--gold-soft)!important;background:rgba(230,211,174,.12)!important}.gs-d .mini span[draggable=true]{cursor:grab}
 .oq-eq{display:grid;gap:6px}.oq-i{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center}.oq-i input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold-soft)}.oq-i input[data-n],.oq-i input[data-d]{padding:9px 10px;font-size:13.5px}.oq-i:has(input[type=checkbox]:not(:checked)) input[data-n],.oq-i:has(input[type=checkbox]:not(:checked)) input[data-d]{opacity:.45;text-decoration:line-through}
 @media(max-width:520px){.oq-i{grid-template-columns:auto 1fr}.oq-i input[data-d]{grid-column:2}}
+.fin-ano{margin:22px 0 6px;padding:18px;border:1px solid #3a352f;border-radius:18px;background:rgba(230,211,174,.04)}.fin-ano .ra-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fin-12{grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px;height:auto;grid-auto-rows:130px}.fin-12 .f6v b{font-size:10.5px}@media(max-width:620px){.fin-12{grid-template-columns:repeat(6,1fr);row-gap:16px;grid-auto-rows:110px}}
+.fin-anoc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.fin-anoc span{font-size:12.5px;padding:6px 10px;border-radius:999px;background:#2c2925;color:var(--muted-d)}.fin-anoc b{color:var(--bone)}
 </style>
 </head>
 <body>
@@ -2914,6 +2917,19 @@ let finVer=false;
 const rv=v=>'<bdi class="vl">'+(finVer?reais(v):'R$ ••••••')+'</bdi>';
 const OLHO_A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const OLHO_F='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.6 19 2 12 2 12a18.6 18.6 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18.7 18.7 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>';
+// total do ano: faturado, saídas, resultado e os 12 meses
+let finAno=null;
+function blocoAno(it){const anos=[...new Set(it.filter(i=>i.tipo!=='Saldo inicial').map(i=>i.data.slice(0,4)).concat([String(new Date().getFullYear())]))].sort().reverse();
+  if(!finAno||anos.indexOf(finAno)<0)finAno=String(new Date().getFullYear());
+  const l=it.filter(i=>i.data.slice(0,4)===finAno);const ent=l.filter(i=>i.tipo==='Entrada').reduce((a,i)=>a+i.valor,0),sai=l.filter(i=>i.tipo==='Saída').reduce((a,i)=>a+i.valor,0);
+  const ms=[];for(let m=1;m<=12;m++){const ym=finAno+'-'+String(m).padStart(2,'0');const x=l.filter(i=>i.data.slice(0,7)===ym);ms.push([ym,x.filter(i=>i.tipo==='Entrada').reduce((a,i)=>a+i.valor,0),x.filter(i=>i.tipo==='Saída').reduce((a,i)=>a+i.valor,0)])}
+  const comDado=ms.filter(x=>x[1]||x[2]).length;const mx=Math.max(1,...ms.flatMap(x=>[x[1],x[2]]));
+  const cats={};l.filter(i=>i.tipo==='Entrada').forEach(i=>cats[i.cat||'Outros']=(cats[i.cat||'Outros']||0)+i.valor);const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const k=v=>finVer?(v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v).toLocaleString('pt-BR')):'•••';
+  return '<div class="fin-ano"><div class="ra-top"><h4 class="fin-h" style="margin:0">📅 Faturamento do ano</h4><label>Ano <select id="finAnoSel">'+anos.map(a=>'<option'+(a===finAno?' selected':'')+'>'+a+'</option>').join('')+'</select></label></div>'+
+    '<div class="rel-n fin-n"><div><b class="pos">'+rv(ent)+'</b><small>faturado em '+finAno+'</small></div><div><b class="neg">'+rv(sai)+'</b><small>saídas</small></div><div><b class="'+(ent-sai<0?'neg':'pos')+'">'+rv(ent-sai)+'</b><small>resultado do ano</small></div><div><b>'+rv(comDado?ent/comDado:0)+'</b><small>média por mês ('+comDado+' '+(comDado===1?'mês':'meses')+' com lançamento)</small></div></div>'+
+    '<div class="fin-6 fin-12">'+ms.map(([ym,e,s])=>'<div><span><i class="e" style="--h:'+(e/mx*100)+'%" title="Entradas '+(finVer?reais(e):'oculto')+'"></i><i class="s" style="--h:'+(s/mx*100)+'%" title="Saídas '+(finVer?reais(s):'oculto')+'"></i></span><small>'+MESES[+ym.slice(5)-1].slice(0,3)+'</small><em class="f6v">'+(e?'<b class="e">+'+k(e)+'</b>':'')+'</em></div>').join('')+'</div>'+
+    (cl.length?'<div class="fin-anoc">'+cl.map(([c,v])=>'<span>'+escH(c)+' <b>'+rv(v)+'</b></span>').join('')+'</div>':'')+'</div>'}
 async function pintarFinanceiro(recarregar){
   const c=$('gConteudo');$('gTitulo').textContent='Financeiro';$('gAcoes').innerHTML='';$('gPrazo').textContent='';
   if(!finDados||recarregar){c.innerHTML='<p class="vazio">Carregando o financeiro…</p>';try{finDados=await chamar({acao:'adm_fin'})}catch(e){c.innerHTML='<p class="vazio">'+escH(e.message)+'</p>';return}}
@@ -2935,12 +2951,14 @@ async function pintarFinanceiro(recarregar){
     '<div class="rel-n fin-n"><div><b class="pos">'+rv(ent)+'</b><small>entradas</small></div><div><b class="neg">'+rv(sai)+'</b><small>saídas</small></div><div><b class="'+(res<0?'neg':'pos')+'">'+rv(res)+'</b><small>resultado do mês</small></div><div><b>'+rv(totRec)+'</b><small>a receber ('+rec.length+')</small></div></div>'+
     blocoFixas()+
     '<div class="rel-g fin-g"><div><h4>Saídas por categoria</h4>'+barras(porCat('Saída'),'#f0a28f')+'</div><div><h4>Entradas por categoria</h4>'+barras(porCat('Entrada'),'#7fc49a')+'</div></div>'+
+    blocoAno(it)+
     '<h4 class="fin-h">Últimos 6 meses</h4><div class="fin-6">'+ult6.map(([ym,e,s])=>{const k=v=>finVer?(v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v).toLocaleString('pt-BR')):'•••';return '<div><span><i class="e" style="--h:'+(e/mx6*100)+'%" title="Entradas '+(finVer?reais(e):'oculto')+'"></i><i class="s" style="--h:'+(s/mx6*100)+'%" title="Saídas '+(finVer?reais(s):'oculto')+'"></i></span><small>'+MESES[+ym.slice(5)-1].slice(0,3)+'</small><em class="f6v">'+(e||s?(e?'<b class="e">+'+k(e)+'</b>':'')+(s?'<b class="s">−'+k(s)+'</b>':''):'—')+'</em></div>'}).join('')+'</div><p class="fin-leg"><i class="e"></i>Entradas <i class="s"></i>Saídas</p>'+
     '<h4 class="fin-h">Lançamentos de '+nomeM(finMes)+'</h4>'+(doMes.length?'<div class="fin-lista">'+doMes.map(i=>'<div class="fin-l '+(i.tipo==='Entrada'?'e':'s')+'"><span class="d">'+i.data.split('-').reverse().slice(0,2).join('/')+'</span><span class="t"><b>'+escH(i.desc||i.cat)+'</b><small>'+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+(i.forma?' · '+escH(i.forma):'')+(i.origem&&i.origem!=='Manual'?' · <em>automático</em>':'')+'</small></span><span class="v">'+(i.tipo==='Entrada'?'+ ':'− ')+rv(i.valor)+'</span><button type="button" class="del2" data-del="'+escH(i.id)+'" aria-label="Apagar lançamento">🗑</button></div>').join('')+'</div>':'<p class="ra-t">Nenhum lançamento neste mês.</p>')+
     '<h4 class="fin-h">A receber</h4>'+(rec.length?'<div class="fin-lista">'+rec.map(r=>'<'+(r.manual&&r.id?'button type="button" data-rec="'+escH(r.id)+'"':'div')+' class="fin-l r'+(r.sit==='atrasado'?' at':'')+(r.manual&&r.id?' rec-b':'')+'"><span class="d">'+(r.data?r.data.split('-').reverse().slice(0,2).join('/'):'—')+'</span><span class="t"><b>'+escH(r.desc)+'</b><small>'+(r.sit==='atrasado'?'⚠ atrasado':r.sit==='confirmando'?'cliente avisou que pagou':r.sit==='semdata'?'sem data (evento adiado)':r.sit==='evento'?'falta receber':'a vencer')+(r.pago>0?' · já recebido '+rv(r.pago):'')+(r.manual&&r.id?' · <u>toque para registrar pagamento</u>':'')+'</small></span><span class="v">'+rv(r.valor)+'</span></'+(r.manual&&r.id?'button':'div')+'>').join('')+'</div>':'<p class="ra-t">Nada a receber agora.</p>')+
     '<p class="fin-obs">Mensalidades, sinais e restantes entram sozinhos como entrada quando você marca como pago. Tudo fica na aba "Financeiro" da planilha.</p></div>';
   $('finOlho').onclick=()=>{finVer=!finVer;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)};
   $('finSel').onchange=e=>{finMes=e.target.value;pintarFinanceiro()};
+  {const fa=$('finAnoSel');if(fa)fa.onchange=e=>{finAno=e.target.value;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)}}
   ligarFixas();
   c.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>formReceber((finDados.receber||[]).find(x=>x.id===b.dataset.rec)));
   $('finEnt').onclick=()=>formFin('Entrada');$('finSai').onclick=()=>formFin('Saída');$('finAj').onclick=()=>formFin('Saldo inicial');
