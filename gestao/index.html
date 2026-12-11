@@ -154,11 +154,11 @@ main,header,footer{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .ag{max-width:560px;margin:8px auto 0;text-align:left;background:var(--graphite);border:1px solid #3a352f;border-radius:24px;padding:24px}
 .ag-p{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 18px;font:700 12.5px var(--body);color:var(--muted-d)}.ag-p li{flex:1;padding:8px 10px;border-radius:999px;background:#24211d;text-align:center}.ag-p li.on{background:var(--gold-soft);color:var(--ink)}
-.ag label{display:grid;gap:6px;margin:0 0 14px;font:700 13.5px var(--body)}.ag input:not([type=radio]){width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a352f;background:#141210;color:var(--bone);font:500 16px var(--body)}
+.ag label{display:grid;gap:6px;margin:0 0 14px;font:700 13.5px var(--body)}.ag input:not([type=radio]):not([type=checkbox]){width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a352f;background:#141210;color:var(--bone);font:500 16px var(--body)}
 .ag input:focus{outline:2px solid var(--gold-soft);outline-offset:1px}.ag small{font-weight:500;color:var(--muted-d);font-size:12.5px}
 .ag fieldset{border:0;padding:0;margin:4px 0 18px}.ag legend{font:700 13.5px var(--body);margin-bottom:8px}
 .ag-v,.ag-h{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.ag-h{grid-template-columns:repeat(3,1fr)}
-.ag-v label,.ag-h label{margin:0;cursor:pointer}.ag-v input,.ag-h input{position:absolute;opacity:0;pointer-events:none}
+.ag-v label,.ag-h label{margin:0;cursor:pointer}.ag-v label,.ag-h label,.ag-c label{position:relative}.ag-v input,.ag-h input,.ag-c input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .ag-v span,.ag-h span{display:block;padding:12px;border:1px solid #3a352f;border-radius:12px;text-align:center;font-weight:600;transition:.15s}
 .ag-h span b{display:block;font:600 20px var(--serif)}.ag-h span small{font-size:11.5px}
 .ag-v input:checked+span,.ag-h input:checked+span{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}.ag-h input:checked+span small{color:var(--ink)}
@@ -169,6 +169,7 @@ main,header,footer{position:relative;z-index:1}
 .ag-e{color:#f0a28f;font-size:14px;margin:10px 0 0;min-height:1em}
 .ag-ok{text-align:center;padding:10px 0}.ag-ic{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:grid;place-items:center;font:800 30px var(--body)}.ag-ok h3{font:500 28px var(--serif);margin:0 0 8px}.ag-ok p{color:var(--muted-d);margin:0}
 #agendar{scroll-margin-top:90px}
+.xs-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--graphite);border:1px solid #2f2b26;border-radius:24px;padding:clamp(24px,4vw,44px)}.xs .lead{margin:0}.xs h2{font-size:clamp(28px,4vw,42px)}section.xs{padding:clamp(40px,6vw,70px) 0}
 </style>
 <!-- Microsoft Clarity: mapa de cliques e gravações de navegação, sem cookies (veja a política de privacidade) -->
 <script>
@@ -238,6 +239,13 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
         <div class="plano rv"><h3>Destaque</h3><span class="freq">5 posts por semana</span><ul><li>Tudo do Crescimento</li><li>Mais reels e vídeos</li><li>Captação de fotos e vídeos*</li><li>Prioridade nos ajustes</li><li>Relatório mensal</li></ul><a class="btn sec" href="#agendar">Quero este</a></div>
       </div>
       <p class="obs rv">O valor é definido na reunião, de acordo com o plano e o tamanho da sua marca. Mais de um perfil? Fazemos um valor especial. *Captação presencial combinada à parte.</p>
+    </div>
+  </section>
+
+  <section class="xs">
+    <div class="wrap xs-in rv">
+      <div><div class="kick">Também fazemos</div><h2>Sua marca ainda não tem <em>site</em>?</h2><p class="lead">A gente faz a landing page, o agendamento online ou o CRM para organizar os clientes que chegam pelo Instagram. Dá para fechar junto com a gestão.</p></div>
+      <a class="btn sec" href="../sites/">Ver sites e sistemas →</a>
     </div>
   </section>
 
