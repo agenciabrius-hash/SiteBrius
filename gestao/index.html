@@ -350,7 +350,7 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
     if(!$('agData').value)return err.textContent='Escolha o dia da reunião.';const h=f.querySelector('[name=reuniao_hora]:checked');if(!h)return err.textContent='Escolha um horário.';
     const b=$('agEnv');b.disabled=true;b.textContent='Marcando…';const v=k=>f[k].value.trim();let ig=v('instagram');if(ig[0]!=='@')ig='@'+ig;const inv=f.querySelector('[name=inv]:checked').value;
     const data={tipo:'gestao',nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:ig,empresa:ig,segmento:'—',redes:'Instagram',posts:'—',
-      investimento:inv,obs:'Investimento pretendido: '+inv+' por mês (pedido pela página de gestão)',reuniao_data:$('agData').value,reuniao_hora:h.value,t:Date.now()-(window._agT0||Date.now())};
+      investimento:inv,obs:'Marcou pela página de gestão (investimento por mês)',reuniao_data:$('agData').value,reuniao_hora:h.value,t:Date.now()-(window._agT0||Date.now())};
     try{const ii=JSON.parse(localStorage.getItem('brius_ind')||'null');if(ii&&ii.c&&Date.now()-ii.t<60*864e5)data.ind=ii.c}catch(x){}
     try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})).json();if(!j.ok)throw new Error(j.erro||'Erro');
       f.querySelectorAll('.ag-s').forEach(x=>x.hidden=true);f.querySelector('.ag-p').hidden=true;$('agOk').hidden=false;
