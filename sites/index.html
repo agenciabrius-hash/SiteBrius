@@ -204,6 +204,36 @@ main,header,footer{position:relative;z-index:1}
 .ag-c span{display:block;padding:10px 14px;border:1px solid #3a352f;border-radius:999px;font-weight:600;font-size:14px;transition:.15s}
 .ag-c input:checked+span{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}.ag-c input:focus-visible+span{outline:2px solid var(--gold-soft);outline-offset:2px}
 @media (max-width:900px){.navg-c{grid-template-columns:1fr}.crm{display:none}.neg .planos,.prova{grid-template-columns:1fr}.prova .cel-w{order:2}}
+.ag-pg{height:5px;border-radius:9px;background:#2a2622;overflow:hidden;margin-bottom:10px}.ag-pg i{display:block;height:100%;width:20%;background:var(--gold-soft);border-radius:9px;transition:width .4s}
+.ag-pt{font:700 12.5px var(--body);letter-spacing:.06em;color:var(--gold-soft);margin:0 0 16px}
+.ag-v span{font-size:14px}
+.pv-load{text-align:center;padding:20px 0}.pv-load p{font:500 22px var(--serif);margin:0 0 14px}
+.pv-load ul{list-style:none;padding:0;margin:0 auto;display:grid;gap:8px;max-width:280px;text-align:left}
+.pv-load li{font-size:14.5px;color:var(--muted-d);opacity:0;transform:translateY(6px);transition:.35s}.pv-load li.on{opacity:1;transform:none}.pv-load li.ok::before{content:"✓ ";color:#7fc49a;font-weight:800}
+.pv-t{font:500 24px/1.2 var(--serif);text-align:center;margin:0 0 14px}.pv-t em{color:var(--gold-soft)}
+.pv-cel{width:min(310px,100%);margin:0 auto;border-radius:38px;padding:10px;background:linear-gradient(145deg,#2b2721,#0c0b0a);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(230,211,174,.18)}
+.pv{height:540px;overflow-y:auto;border-radius:29px;background:var(--pb);color:var(--pt);font-family:var(--body);scrollbar-width:none}.pv::-webkit-scrollbar{display:none}
+.pv *{box-sizing:border-box}
+.pv-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:22px 14px 10px;background:var(--pb)}
+.pv-lg{width:30px;height:30px;border-radius:50%;background:var(--pa) center/cover;display:grid;place-items:center;color:#fff;font:800 13px var(--body);flex:none}
+.pv-top b{font:600 14px/1.1 var(--pf);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv-top i{font-style:normal;font-size:16px;opacity:.6}
+.pv-hero{margin:0 10px;border-radius:20px;padding:26px 16px 18px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:#fff;background:var(--ph);background-size:cover;background-position:center}
+.pv-hero small{font:800 9px var(--body);letter-spacing:.18em;text-transform:uppercase;opacity:.85}.pv-hero h4{font:600 25px/1.08 var(--pf);margin:0}.pv-hero p{margin:0;font-size:11.5px;line-height:1.5;opacity:.9}
+.pv-bt{display:block;text-align:center;border-radius:999px;padding:11px;font:800 12px var(--body);background:var(--pa);color:var(--pbt);margin-top:6px}
+.pv-sec{padding:18px 14px 4px}.pv-sec h5{font:600 17px var(--pf);margin:0 0 10px}
+.pv-sv{display:grid;gap:8px}.pv-sv div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 12px;border-radius:14px;background:var(--pc);font-size:12px}.pv-sv b{font-weight:700}.pv-sv span{color:var(--pa);font-weight:800;white-space:nowrap}
+.pv-dias,.pv-hrs{display:flex;gap:6px;overflow:hidden;margin-bottom:8px}.pv-dias span{flex:1;text-align:center;border-radius:12px;background:var(--pc);padding:7px 0;font-size:10px;line-height:1.3}.pv-dias span b{display:block;font-size:14px}
+.pv-hrs span{flex:1;text-align:center;border-radius:10px;border:1px solid var(--pl);padding:7px 0;font-size:11px;font-weight:700}
+.pv-dias .on,.pv-hrs .on{background:var(--pa);color:var(--pbt);border-color:var(--pa)}
+.pv-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pv-gal i{aspect-ratio:1;border-radius:8px;background:var(--pc) center/cover}
+.pv-dep{padding:14px;border-radius:14px;background:var(--pc);font-size:12px;line-height:1.5}.pv-dep b{color:var(--pa);letter-spacing:2px}
+.pv-orc{display:grid;gap:7px}.pv-orc span{padding:10px 12px;border-radius:12px;border:1px solid var(--pl);font-size:11.5px;opacity:.75}
+.pv-ft{margin:18px 10px 12px;border-radius:18px;padding:16px;background:var(--pa);color:var(--pbt);text-align:center;font-size:12px}.pv-ft b{display:block;font:600 16px var(--pf);margin-bottom:4px}
+.pv-crm{margin:16px auto 0;max-width:360px;border-radius:18px;background:#1b1916;border:1px solid #2f2b26;padding:14px}
+.pv-crm>small{display:block;font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);margin-bottom:8px}
+.pv-crm .k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pv-crm .k div{border-radius:10px;background:#24211d;padding:7px;display:grid;gap:5px;align-content:start}.pv-crm em{font:800 8.5px var(--body);font-style:normal;color:var(--gold)}
+.pv-crm .k span{border-radius:7px;background:#2c2925;padding:6px;font-size:10.5px}.pv-crm .k span.nv{border:1px solid rgba(127,196,154,.6);animation:entra 3.4s ease-in-out infinite}
+.pv-ob{font-size:12.5px;color:var(--muted-d);text-align:center;margin:14px 0 6px}.pv-q{text-align:center;font-weight:700;color:var(--gold-soft);margin:0 0 12px}
 </style>
 <!-- Microsoft Clarity: mapa de cliques e gravações de navegação, sem cookies (veja a política de privacidade) -->
 <script>
@@ -256,12 +286,12 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
       <div class="kick rv">Para o seu negócio</div>
       <h2 class="rv">Feito para o <em>seu tipo</em> de empresa</h2>
       <div class="planos">
-        <div class="plano dest rv"><span class=tag>Mais pedido</span><span class="ic">🦷</span><h3>Clínicas e estética</h3><p>Dentista, fisioterapia, estética, psicologia.</p><ul><li>Landing page do serviço</li><li>Agendamento online</li><li>CRM com retorno do paciente</li><li>Domínio e Google</li></ul><a class="btn" href="#agendar">Quero para o meu</a></div>
-        <div class="plano rv"><span class="ic">✂️</span><h3>Salões, barbearias e pet</h3><p>Quem vive de horário marcado.</p><ul><li>Página com serviços e preços</li><li>Agendamento por profissional</li><li>Lembrete do horário</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar">Quero para o meu</a></div>
-        <div class="plano rv"><span class="ic">🍽️</span><h3>Restaurantes e delivery</h3><p>Pizzaria, hamburgueria, marmita, doceria.</p><ul><li>Cardápio online com fotos</li><li>Pedido direto no WhatsApp</li><li>Horário de funcionamento</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar">Quero para o meu</a></div>
-        <div class="plano rv"><span class="ic">🎉</span><h3>Buffets e eventos</h3><p>Buffet, salão de festas, decoração.</p><ul><li>Site com fotos e pacotes</li><li>Orçamento online</li><li>Datas livres no calendário</li><li>CRM dos pedidos</li></ul><a class="btn sec" href="#agendar">Quero para o meu</a></div>
-        <div class="plano rv"><span class="ic">🏋️</span><h3>Academias e escolas</h3><p>Academia, pilates, idiomas, cursos.</p><ul><li>Landing page das turmas</li><li>Cadastro de interessados</li><li>CRM com aula experimental</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar">Quero para o meu</a></div>
-        <div class="plano rv"><span class="ic">💼</span><h3>Profissionais e serviços</h3><p>Advogado, corretor, consultor, prestador.</p><ul><li>Landing page pessoal</li><li>Formulário que vira contato</li><li>CRM dos clientes</li><li>Domínio e e-mail</li></ul><a class="btn sec" href="#agendar">Quero para o meu</a></div>
+        <div class="plano dest rv"><span class=tag>Mais pedido</span><span class="ic">🦷</span><h3>Clínicas e estética</h3><p>Dentista, fisioterapia, estética, psicologia.</p><ul><li>Landing page do serviço</li><li>Agendamento online</li><li>CRM com retorno do paciente</li><li>Domínio e Google</li></ul><a class="btn" href="#agendar" data-neg="clinica">Quero para o meu</a></div>
+        <div class="plano rv"><span class="ic">✂️</span><h3>Salões, barbearias e pet</h3><p>Quem vive de horário marcado.</p><ul><li>Página com serviços e preços</li><li>Agendamento por profissional</li><li>Lembrete do horário</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar" data-neg="salao">Quero para o meu</a></div>
+        <div class="plano rv"><span class="ic">🍽️</span><h3>Restaurantes e delivery</h3><p>Pizzaria, hamburgueria, marmita, doceria.</p><ul><li>Cardápio online com fotos</li><li>Pedido direto no WhatsApp</li><li>Horário de funcionamento</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar" data-neg="restaurante">Quero para o meu</a></div>
+        <div class="plano rv"><span class="ic">🎉</span><h3>Buffets e eventos</h3><p>Buffet, salão de festas, decoração.</p><ul><li>Site com fotos e pacotes</li><li>Orçamento online</li><li>Datas livres no calendário</li><li>CRM dos pedidos</li></ul><a class="btn sec" href="#agendar" data-neg="buffet">Quero para o meu</a></div>
+        <div class="plano rv"><span class="ic">🏋️</span><h3>Academias e escolas</h3><p>Academia, pilates, idiomas, cursos.</p><ul><li>Landing page das turmas</li><li>Cadastro de interessados</li><li>CRM com aula experimental</li><li>Domínio e Google</li></ul><a class="btn sec" href="#agendar" data-neg="academia">Quero para o meu</a></div>
+        <div class="plano rv"><span class="ic">💼</span><h3>Profissionais e serviços</h3><p>Advogado, corretor, consultor, prestador.</p><ul><li>Landing page pessoal</li><li>Formulário que vira contato</li><li>CRM dos clientes</li><li>Domínio e e-mail</li></ul><a class="btn sec" href="#agendar" data-neg="outro">Quero para o meu</a></div>
       </div>
     </div>
   </section>
@@ -327,35 +357,50 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
       <h2 class="rv">Vamos tirar o seu <em>projeto</em> do papel?</h2>
       <p class="lead rv">Marque uma conversa online de 30 minutos. A gente entende o seu negócio e monta a proposta.</p>
       <form class="ag rv" id="agendar" novalidate>
-        <ol class="ag-p" aria-hidden="true"><li class="on">1 · Seus dados</li><li>2 · Dia e horário</li></ol>
+        <div class="ag-pg" aria-hidden="true"><i id="agBar"></i></div><p class="ag-pt" id="agPt">Passo 1 de 5 · Seus dados</p>
         <div class="ag-s" data-s="1">
           <label>Seu nome<input name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+          <label>Nome da empresa<input name="empresa" autocomplete="organization" required placeholder="Ex.: Clínica Bella"></label>
           <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 90000-0000"></label>
           <label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="voce@email.com"><small>O link da reunião chega aqui.</small></label>
-          <label>Instagram ou site da empresa<input name="instagram" required placeholder="@suaempresa" autocapitalize="off"></label>
-          <fieldset><legend>O que você precisa? <small>(pode marcar mais de um)</small></legend><div class="ag-c"><label><input type="checkbox" name="precisa" value="Landing page"><span>Landing page</span></label><label><input type="checkbox" name="precisa" value="Site completo"><span>Site completo</span></label><label><input type="checkbox" name="precisa" value="Agendamento online"><span>Agendamento online</span></label><label><input type="checkbox" name="precisa" value="CRM de clientes"><span>CRM de clientes</span></label><label><input type="checkbox" name="precisa" value="Cardápio e pedidos"><span>Cardápio e pedidos</span></label><label><input type="checkbox" name="precisa" value="Orçamento online"><span>Orçamento online</span></label><label><input type="checkbox" name="precisa" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
-          <fieldset><legend>Quanto você pretende investir no projeto?</legend><div class="ag-v">
-            <label><input type="radio" name="inv" value="Até R$ 1.500"><span>Até R$ 1.500</span></label>
-            <label><input type="radio" name="inv" value="R$ 1.500 a 3.000"><span>R$ 1.500 a 3.000</span></label>
-            <label><input type="radio" name="inv" value="R$ 3.000 a 5.000"><span>R$ 3.000 a 5.000</span></label>
-            <label><input type="radio" name="inv" value="Acima de R$ 5.000"><span>Acima de R$ 5.000</span></label>
-            <label><input type="radio" name="inv" value="Ainda não sei"><span>Ainda não sei</span></label>
-          </div><small>Assim a gente já chega com uma proposta que cabe no seu orçamento.</small></fieldset>
-          <button type="button" class="btn" id="agSeg">Escolher o horário →</button>
+          <label>Instagram da empresa<input name="instagram" required placeholder="@suaempresa ou o link do perfil" autocapitalize="off"><small>Usamos as suas fotos para montar a prévia do seu site.</small></label>
+          <button type="button" class="btn" data-ir="2">Continuar →</button>
         </div>
         <div class="ag-s" data-s="2" hidden>
-          <label>Dia da reunião<input name="reuniao_data" type="date" id="agData" required></label>
+          <fieldset><legend>Qual é o seu tipo de negócio?</legend><div class="ag-v"><label><input type="radio" name="neg" value="clinica"><span>Clínica e estética</span></label><label><input type="radio" name="neg" value="salao"><span>Salão, barbearia ou pet</span></label><label><input type="radio" name="neg" value="restaurante"><span>Restaurante ou delivery</span></label><label><input type="radio" name="neg" value="buffet"><span>Buffet e eventos</span></label><label><input type="radio" name="neg" value="academia"><span>Academia ou escola</span></label><label><input type="radio" name="neg" value="outro"><span>Outro</span></label></div></fieldset>
+          <fieldset><legend>O que você precisa? <small>(pode marcar mais de um)</small></legend><div class="ag-c"><label><input type="checkbox" name="precisa" value="Landing page"><span>Landing page</span></label><label><input type="checkbox" name="precisa" value="Site completo"><span>Site completo</span></label><label><input type="checkbox" name="precisa" value="Agendamento online"><span>Agendamento online</span></label><label><input type="checkbox" name="precisa" value="CRM de clientes"><span>CRM de clientes</span></label><label><input type="checkbox" name="precisa" value="Cardápio e pedidos"><span>Cardápio e pedidos</span></label><label><input type="checkbox" name="precisa" value="Orçamento online"><span>Orçamento online</span></label></div></fieldset>
+          <div class="ag-b"><button type="button" class="btn sec" data-ir="1">← Voltar</button><button type="button" class="btn" data-ir="3">Continuar →</button></div>
+        </div>
+        <div class="ag-s" data-s="3" hidden>
+          <fieldset><legend>Quanto você pretende investir no projeto?</legend><div class="ag-v"><label><input type="radio" name="inv" value="Até R$ 1.500"><span>Até R$ 1.500</span></label><label><input type="radio" name="inv" value="R$ 1.500 a 3.000"><span>R$ 1.500 a 3.000</span></label><label><input type="radio" name="inv" value="R$ 3.000 a 5.000"><span>R$ 3.000 a 5.000</span></label><label><input type="radio" name="inv" value="Acima de R$ 5.000"><span>Acima de R$ 5.000</span></label><label><input type="radio" name="inv" value="Ainda não sei"><span>Ainda não sei</span></label></div><small>Assim a gente já chega com uma proposta que cabe no seu orçamento.</small></fieldset>
+          <div class="ag-b"><button type="button" class="btn sec" data-ir="2">← Voltar</button><button type="button" class="btn" data-ir="4">Continuar →</button></div>
+        </div>
+        <div class="ag-s" data-s="4" hidden>
+          <label>Dia da conversa<input name="reuniao_data" type="date" id="agData" required></label>
           <p class="ag-m" id="agMsg">Escolha um dia para ver os horários livres.</p>
           <div class="ag-h" id="agHoras">
             <label><input type="radio" name="reuniao_hora" value="10:00"><span><b>10h</b><small>Manhã</small></span></label>
             <label><input type="radio" name="reuniao_hora" value="19:00"><span><b>19h</b><small>Noite</small></span></label>
             <label><input type="radio" name="reuniao_hora" value="20:00"><span><b>20h</b><small>Noite</small></span></label>
           </div>
-          <div class="ag-b"><button type="button" class="btn sec" id="agVolta">← Voltar</button><button type="submit" class="btn" id="agEnv">Marcar reunião</button></div>
+          <div class="ag-b"><button type="button" class="btn sec" data-ir="3">← Voltar</button><button type="button" class="btn" data-ir="5">Ver como vai ficar ✨</button></div>
         </div>
-        <div class="ag-ok" id="agOk" hidden><div class="ag-ic">✓</div><h3>Reunião marcada!</h3><p id="agOkTx"></p></div>
+        <div class="ag-s" data-s="5" hidden>
+          <div class="pv-load" id="pvLoad"><p>Montando o seu site…</p><ul id="pvPassos"></ul></div>
+          <div id="pvOut" hidden>
+            <h3 class="pv-t">O site da <em id="pvNome"></em> ficaria assim</h3>
+            <div class="pv-cel"><div class="pv" id="pv"></div></div>
+            <div id="pvCrm"></div>
+            <p class="pv-ob">Esta é uma prévia de exemplo. O seu site final é feito sob medida, com os seus textos, fotos e cores.</p>
+            <p class="pv-q" id="pvQuando"></p>
+            <button type="submit" class="btn" id="agEnv">Enviar e marcar a conversa</button>
+            <button type="button" class="btn sec" data-ir="4" style="margin-top:8px">← Voltar</button>
+          </div>
+        </div>
+        <div class="ag-ok" id="agOk" hidden><div class="ag-ic">✓</div><h3>Recebemos! Conversa marcada.</h3><p id="agOkTx"></p></div>
         <p class="ag-e" id="agErr" role="alert"></p>
       </form>
+
     </div>
   </section>
 </main>
@@ -388,18 +433,31 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   els.forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)})})();
 
-// agendar reunião aqui mesmo (sem voltar para o início do site)
+// formulário em 5 passos + prévia do site (a reunião só é marcada no "Enviar")
 (function(){const f=document.getElementById('agendar');if(!f)return;const API='https://script.google.com/macros/s/AKfycbxv6WLxKRDICMjAqAGWB8Uu5oZnL-zMWQWgFxdwFTwFRyiFFvH6YV5cxWbDOoV7hOQm/exec';
-  const $=id=>document.getElementById(id),err=$('agErr'),passos=f.querySelectorAll('.ag-p li');
-  const ir=n=>{f.querySelectorAll('.ag-s').forEach(x=>x.hidden=x.dataset.s!==String(n));passos.forEach((l,i)=>l.classList.toggle('on',i===n-1));err.textContent='';f.scrollIntoView({behavior:'smooth',block:'start'})};
-  document.querySelectorAll('a[href="#agendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();f.classList.add('on');f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>f.nome.focus({preventScroll:true}),600)}));
+  const $=id=>document.getElementById(id),err=$('agErr'),v=k=>f[k].value.trim(),marc=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
+  const NOMES=['Seus dados','Seu negócio','Investimento','Dia e horário','Prévia do seu site'];let ig=null,igU='';
+  const igUser=t=>String(t||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@/,'').toLowerCase();
+  const buscarIg=()=>{const u=igUser(v('instagram'));if(!u||u===igU)return;igU=u;ig=null;fetch(API+'?acao=ig_prev&u='+encodeURIComponent(u)).then(r=>r.json()).then(j=>{if(igU===u)ig=j&&j.ok?j:false}).catch(()=>{ig=false})};
+  const confere=n=>{
+    if(n===1){if(!v('nome'))return 'Coloque o seu nome.';if(!v('empresa'))return 'Coloque o nome da empresa.';if(v('whatsapp').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').length<10)return 'Coloque um WhatsApp com DDD.';
+      if(!/^\S+@\S+\.\S+$/.test(v('email')))return 'Confira o seu e-mail.';if(igUser(v('instagram')).length<2)return 'Coloque o Instagram da empresa.'}
+    if(n===2){if(!marc('neg').length)return 'Escolha o seu tipo de negócio.';if(!marc('precisa').length)return 'Marque pelo menos uma coisa que você precisa.'}
+    if(n===3&&!marc('inv').length)return 'Escolha quanto pretende investir.';
+    if(n===4){if(!$('agData').value)return 'Escolha o dia da conversa.';if(!marc('reuniao_hora').length)return 'Escolha um horário.'}
+    return ''};
+  let atual=1;
+  const ir=n=>{if(n>atual)for(let k=atual;k<n;k++){const e=confere(k);if(e){err.textContent=e;return}}
+    if(atual===1&&n>1)buscarIg();atual=n;err.textContent='';
+    f.querySelectorAll('.ag-s').forEach(x=>x.hidden=x.dataset.s!==String(n));$('agBar').style.width=n*20+'%';$('agPt').textContent='Passo '+n+' de 5 · '+NOMES[n-1];
+    f.scrollIntoView({behavior:'smooth',block:'start'});if(n===5)montar()};
+  f.querySelectorAll('[data-ir]').forEach(b=>b.addEventListener('click',()=>ir(+b.dataset.ir)));
+  document.querySelectorAll('a[href="#agendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+    if(a.dataset.neg){const r=f.querySelector('[name=neg][value="'+a.dataset.neg+'"]');if(r)r.checked=true}
+    f.classList.add('on');f.scrollIntoView({behavior:'smooth',block:'start'});if(atual===1)setTimeout(()=>f.nome.focus({preventScroll:true}),600)}));
   f.addEventListener('focusin',()=>{if(!window._agT0)window._agT0=Date.now()});
-  const zapOk=v=>v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').length>=10;
-  $('agSeg').onclick=()=>{const v=k=>f[k].value.trim();
-    if(!v('nome'))return err.textContent='Coloque o seu nome.';if(!zapOk(v('whatsapp')))return err.textContent='Coloque um WhatsApp com DDD.';
-    if(!/^\S+@\S+\.\S+$/.test(v('email')))return err.textContent='Confira o seu e-mail.';if(v('instagram').replace('@','').length<2)return err.textContent='Coloque o Instagram ou o site da empresa.';
-    if(!f.querySelector('[name=inv]:checked'))return err.textContent='Escolha quanto pretende investir no projeto.';ir(2)};
-  $('agVolta').onclick=()=>ir(1);
+  f.instagram.addEventListener('change',buscarIg);
+  // horários livres
   const hj=new Date();$('agData').min=new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const msg=$('agMsg'),rs=[...f.querySelectorAll('[name=reuniao_hora]')];
   $('agData').addEventListener('change',()=>{const d=$('agData').value;rs.forEach(x=>{x.disabled=false;x.checked=false});if(!d)return;
@@ -407,16 +465,50 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
     msg.className='ag-m';msg.textContent='Verificando a agenda…';
     fetch(API+'?acao=horarios&data='+d).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;const l=new Set(j.horarios);rs.forEach(x=>{if(!l.has(x.value))x.disabled=true});
       const tem=rs.some(x=>!x.disabled);msg.className='ag-m '+(tem?'ok':'no');msg.textContent=tem?'Escolha um dos horários livres:':'Sem horários livres neste dia. Escolha outro dia.'}).catch(()=>{msg.className='ag-m';msg.textContent='Escolha um horário:'})});
-  f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
-    if(!$('agData').value)return err.textContent='Escolha o dia da reunião.';const h=f.querySelector('[name=reuniao_hora]:checked');if(!h)return err.textContent='Escolha um horário.';
-    const b=$('agEnv');b.disabled=true;b.textContent='Marcando…';const v=k=>f[k].value.trim();let ig=v('instagram');if(ig[0]!=='@'&&!/\./.test(ig))ig='@'+ig;const pr=[...f.querySelectorAll('[name=precisa]:checked')].map(x=>x.value).join(', ');const inv=f.querySelector('[name=inv]:checked').value;
-    const data={tipo:'gestao',assunto:'sites',precisa:pr,nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:ig,empresa:ig,segmento:'—',redes:'Instagram',posts:'—',
-      investimento:inv,obs:'Marcou pela página de sites'+(pr?'':' (não marcou o que precisa)'),reuniao_data:$('agData').value,reuniao_hora:h.value,t:Date.now()-(window._agT0||Date.now())};
+  // ===== prévia =====
+  const T={
+    clinica:{k:'Clínica e estética',h:'Sua melhor versão começa aqui',p:'Tratamentos com cuidado, tecnologia e atendimento de verdade.',sv:[['Limpeza de pele','R$ 180'],['Harmonização facial','Avaliação'],['Massagem modeladora','R$ 150']],c:{pb:'#fbf5f2',pt:'#3a2a26',pa:'#b9786b',pc:'#f1e4df',pl:'#e2cfc8',pf:'Georgia,serif',g:'linear-gradient(160deg,#d9a89b,#8f5246)'}},
+    salao:{k:'Beleza e cuidado',h:'Seu horário, do seu jeito',p:'Escolha o serviço, o profissional e o horário em poucos toques.',sv:[['Corte e escova','R$ 90'],['Coloração','R$ 220'],['Barba','R$ 45']],c:{pb:'#f6f3ee',pt:'#1f2a2a',pa:'#1f5c57',pc:'#e9e4db',pl:'#d6cfc3',pf:'Georgia,serif',g:'linear-gradient(160deg,#3d7f78,#16322f)'}},
+    restaurante:{k:'Delivery e salão',h:'Feito na hora, do jeito que você gosta',p:'Monte o seu pedido e ele chega pronto no nosso WhatsApp.',sv:[['Pizza da casa','R$ 59'],['Hambúrguer artesanal','R$ 38'],['Sobremesa do dia','R$ 18']],c:{pb:'#fff8ef',pt:'#2e1a12',pa:'#c2401f',pc:'#f6e8d6',pl:'#ead3b8',pf:'Georgia,serif',g:'linear-gradient(160deg,#e0733f,#7a1f0f)'}},
+    buffet:{k:'Festas e eventos',h:'A festa dos seus sonhos, sem preocupação',p:'Veja as datas livres e receba o orçamento na hora.',sv:[['Festa infantil','a partir de R$ 3.900'],['15 anos','a partir de R$ 7.500'],['Casamento','sob consulta']],c:{pb:'#f8f5fb',pt:'#2c2238',pa:'#7a5aa6',pc:'#ece6f3',pl:'#dad0e8',pf:'Georgia,serif',g:'linear-gradient(160deg,#a98bd0,#4a3170)'}},
+    academia:{k:'Treino e bem-estar',h:'Comece hoje a sua mudança',p:'Agende a sua aula experimental grátis e venha conhecer.',sv:[['Musculação','R$ 99/mês'],['Pilates','R$ 220/mês'],['Aula experimental','Grátis']],c:{pb:'#111312',pt:'#f2f5ef',pa:'#b9e34a',pbt:'#111312',pc:'#1d211f',pl:'#2c322e',pf:'Arial,sans-serif',g:'linear-gradient(160deg,#3c4a2a,#0d100c)'}},
+    outro:{k:'Atendimento profissional',h:'A solução certa para você',p:'Conheça o nosso trabalho e fale com a gente em um toque.',sv:[['Consulta inicial','Grátis'],['Atendimento completo','Sob medida'],['Acompanhamento','Mensal']],c:{pb:'#fbf8f3',pt:'#141210',pa:'#a8834a',pc:'#efe8dc',pl:'#ddd3c2',pf:'Georgia,serif',g:'linear-gradient(160deg,#c9a76c,#3b2f1d)'}}};
+  const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const esperarIg=()=>new Promise(res=>{let n=0;const t=setInterval(()=>{if(ig!==null||++n>25){clearInterval(t);res()}},200)});
+  async function montar(){const neg=marc('neg')[0]||'outro',pr=marc('precisa'),M=T[neg]||T.outro,emp=v('empresa');
+    $('pvOut').hidden=true;$('pvLoad').hidden=false;$('pvNome').textContent=emp;
+    const passos=['Página inicial com a cara da '+emp].concat(pr.filter(x=>x!=='Landing page'&&x!=='Site completo').map(x=>({'Agendamento online':'Agendamento com horários livres','CRM de clientes':'Painel com os seus clientes','Cardápio e pedidos':'Cardápio com pedido no WhatsApp','Orçamento online':'Orçamento online'}[x]))).concat(['Fotos do @'+igUser(v('instagram')),'Botão do WhatsApp']);
+    const ul=$('pvPassos');ul.innerHTML=passos.map(t=>'<li>'+esc(t)+'</li>').join('');const li=[...ul.children];
+    for(let i=0;i<li.length;i++){li[i].classList.add('on');await new Promise(r=>setTimeout(r,i===li.length-2?250:420));if(i===li.length-2)await esperarIg();li[i].classList.add('ok')}
+    await new Promise(r=>setTimeout(r,350));
+    const c=M.c,fotos=ig&&ig.fotos||[],u=igUser(v('instagram')),tem=x=>pr.includes(x);
+    const pv=$('pv');Object.entries({pb:c.pb,pt:c.pt,pa:c.pa,pc:c.pc,pl:c.pl,pf:c.pf,pbt:c.pbt||'#fff'}).forEach(([k,x])=>pv.style.setProperty('--'+k,x));
+    pv.style.setProperty('--ph',fotos[0]?'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url("'+fotos[0]+'")':c.g);
+    const cta=tem('Agendamento online')?'Agendar meu horário':tem('Cardápio e pedidos')?'Fazer meu pedido':tem('Orçamento online')?'Pedir orçamento':'Falar no WhatsApp';
+    const dd=new Date(),dias=[...Array(5)].map((_,i)=>{const x=new Date(dd.getTime()+(i+1)*864e5);return '<span'+(i===1?' class="on"':'')+'>'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()]+'<b>'+x.getDate()+'</b></span>'}).join('');
+    let h='<div class="pv-top"><span class="pv-lg"'+(ig&&ig.foto?' style="background-image:url(&quot;'+esc(ig.foto)+'&quot;)">':'>'+esc(emp[0]||'B').toUpperCase())+'</span><b>'+esc(emp)+'</b><i>☰</i></div>'+
+      '<div class="pv-hero"><small>'+esc(M.k)+'</small><h4>'+esc(M.h)+'</h4><p>'+esc(ig&&ig.bio?ig.bio.split('\n')[0]:M.p)+'</p><span class="pv-bt">'+cta+'</span></div>';
+    if(tem('Agendamento online'))h+='<div class="pv-sec"><h5>Agende o seu horário</h5><div class="pv-dias">'+dias+'</div><div class="pv-hrs"><span>09:00</span><span class="on">10:30</span><span>14:00</span><span>16:30</span></div><span class="pv-bt">Confirmar horário</span></div>';
+    h+='<div class="pv-sec"><h5>'+(tem('Cardápio e pedidos')?'Cardápio':neg==='buffet'?'Pacotes':'Serviços')+'</h5><div class="pv-sv">'+M.sv.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div>'+(tem('Cardápio e pedidos')?'<span class="pv-bt">Pedir pelo WhatsApp</span>':'')+'</div>';
+    if(tem('Orçamento online'))h+='<div class="pv-sec"><h5>Orçamento na hora</h5><div class="pv-orc"><span>📅 Data do evento</span><span>👥 Número de convidados</span></div><span class="pv-bt">Ver o valor</span></div>';
+    if(fotos.length>1)h+='<div class="pv-sec"><h5>No Instagram</h5><div class="pv-gal">'+fotos.slice(0,6).map(x=>'<i style="background-image:url(&quot;'+esc(x)+'&quot;)"></i>').join('')+'</div></div>';
+    if(tem('Site completo'))h+='<div class="pv-sec"><h5>Quem somos</h5><p style="font-size:12px;line-height:1.6;margin:0 0 10px;opacity:.8">A '+esc(emp)+' nasceu para cuidar de cada cliente como único. Conheça a nossa história e a nossa equipe.</p><div class="pv-dep"><b>★★★★★</b><br>“Atendimento impecável, recomendo de olhos fechados!”</div></div>';
+    h+='<div class="pv-ft"><b>Fale com a gente</b>@'+esc(u)+' · WhatsApp</div>';
+    pv.innerHTML=h;pv.scrollTop=0;
+    $('pvCrm').innerHTML=tem('CRM de clientes')?'<div class="pv-crm"><small>E você acompanha os clientes assim</small><div class="k"><div><em>NOVOS</em><span class="nv">Cliente novo · pelo site</span><span>Fernanda</span></div><div><em>CONVERSANDO</em><span>Patrícia</span></div><div><em>FECHADOS</em><span>Renata ✓</span></div></div></div>':'';
+    const h0=marc('reuniao_hora')[0],d0=$('agData').value.split('-');$('pvQuando').textContent='📅 Nossa conversa: '+d0[2]+'/'+d0[1]+' às '+h0;
+    $('pvLoad').hidden=true;$('pvOut').hidden=false;
+    let sobe=0;const anim=setInterval(()=>{if(++sobe>60||!pv.isConnected){clearInterval(anim);return}pv.scrollTop+=1.6;if(pv.scrollTop+pv.clientHeight>=pv.scrollHeight-2)clearInterval(anim)},30);pv.addEventListener('pointerdown',()=>clearInterval(anim),{once:true})}
+  f.addEventListener('submit',async e=>{e.preventDefault();if(atual!==5)return;err.textContent='';
+    const b=$('agEnv');b.disabled=true;b.textContent='Enviando…';let igt=v('instagram');igt='@'+igUser(igt);const pr=marc('precisa').join(', '),negL=(f.querySelector('[name=neg]:checked').parentElement.textContent||'').trim();
+    const data={tipo:'gestao',assunto:'sites',precisa:pr,nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:igt,empresa:v('empresa'),segmento:negL,redes:'Instagram',posts:'—',
+      investimento:marc('inv')[0],obs:'Marcou pela página de sites, depois de ver a prévia · Negócio: '+negL,reuniao_data:$('agData').value,reuniao_hora:marc('reuniao_hora')[0],t:Date.now()-(window._agT0||Date.now())};
     try{const ii=JSON.parse(localStorage.getItem('brius_ind')||'null');if(ii&&ii.c&&Date.now()-ii.t<60*864e5)data.ind=ii.c}catch(x){}
     try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})).json();if(!j.ok)throw new Error(j.erro||'Erro');
-      f.querySelectorAll('.ag-s').forEach(x=>x.hidden=true);f.querySelector('.ag-p').hidden=true;$('agOk').hidden=false;
-      $('agOkTx').textContent=j.reuniao?'Nossa conversa está marcada para '+j.reuniao+'. Enviamos o convite com o link do Google Meet para o seu e-mail.':'Enviamos a confirmação para o seu e-mail.'}
-    catch(x){err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:'Não foi possível marcar agora. Tente de novo em instantes.';b.disabled=false;b.textContent='Marcar reunião'}})})();
+      f.querySelectorAll('.ag-s').forEach(x=>x.hidden=true);$('agPt').hidden=true;f.querySelector('.ag-pg').hidden=true;$('agOk').hidden=false;
+      $('agOkTx').textContent=(j.reuniao?'Nossa conversa está marcada para '+j.reuniao+'. Enviamos o convite com o link do Google Meet para o seu e-mail.':'Enviamos a confirmação para o seu e-mail.')+' Na conversa a gente mostra o seu site de verdade.'}
+    catch(x){err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:'Não foi possível enviar agora. Tente de novo em instantes.';b.disabled=false;b.textContent='Enviar e marcar a conversa'}})})();
+
 </script>
 </body>
 </html>
