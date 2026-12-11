@@ -992,7 +992,7 @@ function ocupadoAgora(){if(salvandoFundo>0)return true;const vis=id=>{const e=$(
   return false}
 async function atualizarSozinho(){
   if(document.hidden||!guardar.get()||$('telaGal').hidden||ocupadoAgora())return;
-  if(admDados&&Date.now()-(window._ultAdm||0)<300000)return;window._ultAdm=Date.now();
+  if(admDados&&Date.now()-(window._ultAdm||0)<90000)return;window._ultAdm=Date.now();
   let j;try{j=await api({acao:'galeria',sessao:guardar.get()})}catch(e){return}
   if(!j||!j.ok)return;cacheGravar(j);const h=hashDados(j);if(h===ultimoHash||ocupadoAgora())return;aplicarDados(j)}
 function aplicarDados(j){ultimoHash=hashDados(j);
@@ -1003,7 +1003,9 @@ function aplicarDados(j){ultimoHash=hashDados(j);
   else{abrir(atual,true);$('gAbas').querySelectorAll('.marca[data-i]').forEach(b=>{const g=galerias[+b.dataset.i];if(!g)return;const pd=(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length;const sm=b.querySelector('small');if(sm)sm.textContent=pd?pd+' para aprovar':'Tudo em dia ✓'})}
   window.scrollTo(0,y)}
 setInterval(atualizarSozinho,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarSozinho()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-(window._ultAdm||0)>20000)window._ultAdm=0;atualizarSozinho()}});
+// chegou um aviso no celular com o app aberto: busca as novidades na hora
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='novidade'){window._ultAdm=0;setTimeout(atualizarSozinho,1500)}});
 let filtro='todas',evSel=null,subSel=null;
 const topo=a=>a.gp?(a.gp[0]||''):String(a.g||'').split(' · ')[0];const sub=a=>a.gp?a.gp.slice(1).join(' · '):String(a.g||'').split(' · ').slice(1).join(' · ');
 function abrir(i,manterFiltro){
@@ -1800,6 +1802,7 @@ function itensAgenda(j){const it=[];const vistos=new Set();
     const st=p.pub?'Publicado '+p.pub.quando:p.status==='Aprovado'?(g.autopub?'Aprovado · sai sozinho':'Aprovado'):p.status==='Refazer'?'Ajuste pedido':p.status==='Nova versão'?'Nova versão · aguardando cliente':'Aguardando cliente';
     it.push({d:p.data,h:(g.autopub||p.pub)?(p.hora||g.horaPadrao||''):'',t:p.pub?'pu':'po',tt:nm+' · '+p.titulo,s:(p.tipo||'Post')+' · '+st,at:p.status==='Refazer'})});
     (g.igPosts||[]).forEach(x=>it.push({d:x.d,h:x.h||'',t:'pu',tt:nm+' · '+((x.leg||x.t||'Post').split('\n')[0].slice(0,60)),s:x.t+' · '+(x.q==='cliente'?'publicado pela cliente':'publicado pela Brius')}))});
+  ((j.agenda||{}).reunioes||[]).forEach(x=>it.push({d:x.data,h:x.hora,t:'ev',tt:'📅 Reunião · '+x.nome,s:(x.tipo||'Reunião')+' · Google Meet'}));
   ((j.agenda||{}).capt||[]).forEach(x=>it.push({d:x.data,h:x.ini,t:'ca',tt:'Gravação · '+x.cliente,s:(x.status==='Confirmado'?'Confirmada':'⏳ Pedido da cliente, falta confirmar')+' · até '+x.fim,at:x.status!=='Confirmado'}));
   ((j.agenda||{}).receber||[]).filter(x=>x.data).forEach(x=>it.push({d:x.data,h:'',t:'di',tt:x.desc,s:x.sit==='atrasado'?'⚠ atrasado':x.sit==='confirmando'?'cliente avisou que pagou':x.sit==='evento'?'restante do evento':'vencimento',at:x.sit==='atrasado'}));
   return it.filter(x=>x.d).sort((a,b)=>(a.d+(a.h||'99')).localeCompare(b.d+(b.h||'99')))}
