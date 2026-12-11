@@ -2170,7 +2170,7 @@ const primNome=n=>String(n||'').trim().split(/\s+/)[0]||'cliente';
 const pedReu=p=>/^Reunião/.test(p.estilo||'');
 function reuCard(p){const lin=String(p.obs||'').split('\n'),pega=k=>{const l=lin.find(x=>x.indexOf(k)===0);return l?l.slice(k.length).trim():''};
   const ass=String(p.estilo).replace(/^Reunião\s*·\s*/,'')||'Reunião',site=/site/i.test(ass),inv=pega('Investimento pretendido:'),quer=pega('Precisa de:');
-  const ig=(lin[0].match(/(@[\w.]+)/)||[])[1]||'',hj=new Date().toISOString().slice(0,10),passou=p.data&&p.data<hj,hoje=p.data===hj;
+  const ig=(lin[0].match(/(@[\w.]+)/)||[])[1]||'',hj=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),passou=p.data&&p.data<hj,hoje=p.data===hj;
   const meet=/^https?:/.test(p.local)?p.local:'';const zap='https://wa.me/'+String(p.whats).replace(/\D/g,'').replace(/^(?!55)/,'55');
   return '<article class="ped ped-reu'+(passou?' ped-pas':'')+'" data-id="'+escH(p.id)+'"><header><div><b>'+escH(p.nome)+'</b><small>Marcou em '+escH(p.recebido)+'</small></div><span class="ped-st">'+escH(p.status)+'</span></header>'+
     '<p class="ped-ev">'+(site?'💻 Sites e sistemas':'📱 '+escH(ass))+'</p>'+
