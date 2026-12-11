@@ -436,6 +436,7 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
 // formulário em 5 passos + prévia do site (a reunião só é marcada no "Enviar")
 (function(){const f=document.getElementById('agendar');if(!f)return;const API='https://script.google.com/macros/s/AKfycbxv6WLxKRDICMjAqAGWB8Uu5oZnL-zMWQWgFxdwFTwFRyiFFvH6YV5cxWbDOoV7hOQm/exec';
   const $=id=>document.getElementById(id),err=$('agErr'),v=k=>f[k].value.trim(),marc=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
+const RID='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);const rasc=(tipo,etapa,det)=>{try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'rascunho',rid:RID,nome:f.nome.value.trim(),email:f.email.value.trim(),whatsapp:f.whatsapp.value.trim(),tipo,etapa,detalhes:det})}).catch(()=>{})}catch(x){}};
   const NOMES=['Seus dados','Seu negócio','Investimento','Dia e horário','Prévia do seu site'];let ig=null,igU='';
   const igUser=t=>String(t||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@/,'').toLowerCase();
   const buscarIg=()=>{const u=igUser(v('instagram'));if(!u||u===igU)return;igU=u;ig=null;fetch(API+'?acao=ig_prev&u='+encodeURIComponent(u)).then(r=>r.json()).then(j=>{if(igU===u)ig=j&&j.ok?j:false}).catch(()=>{ig=false})};
@@ -448,7 +449,7 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
     return ''};
   let atual=1;
   const ir=n=>{if(n>atual)for(let k=atual;k<n;k++){const e=confere(k);if(e){err.textContent=e;return}}
-    if(atual===1&&n>1)buscarIg();atual=n;err.textContent='';
+    if(atual===1&&n>1)buscarIg();if(n>atual)rasc('sites',NOMES[n-1],['Empresa: '+v('empresa'),'@'+igUser(v('instagram')),marc('neg').length?'Negócio: '+f.querySelector('[name=neg]:checked').parentElement.textContent.trim():'',marc('precisa').join(', '),marc('inv')[0]?'Investimento: '+marc('inv')[0]:''].filter(Boolean).join(' · '));atual=n;err.textContent='';
     f.querySelectorAll('.ag-s').forEach(x=>x.hidden=x.dataset.s!==String(n));$('agBar').style.width=n*20+'%';$('agPt').textContent='Passo '+n+' de 5 · '+NOMES[n-1];
     f.scrollIntoView({behavior:'smooth',block:'start'});if(n===5)montar()};
   f.querySelectorAll('[data-ir]').forEach(b=>b.addEventListener('click',()=>ir(+b.dataset.ir)));
@@ -501,7 +502,7 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
     let sobe=0;const anim=setInterval(()=>{if(++sobe>60||!pv.isConnected){clearInterval(anim);return}pv.scrollTop+=1.6;if(pv.scrollTop+pv.clientHeight>=pv.scrollHeight-2)clearInterval(anim)},30);pv.addEventListener('pointerdown',()=>clearInterval(anim),{once:true})}
   f.addEventListener('submit',async e=>{e.preventDefault();if(atual!==5)return;err.textContent='';
     const b=$('agEnv');b.disabled=true;b.textContent='Enviando…';let igt=v('instagram');igt='@'+igUser(igt);const pr=marc('precisa').join(', '),negL=(f.querySelector('[name=neg]:checked').parentElement.textContent||'').trim();
-    const data={tipo:'gestao',assunto:'sites',precisa:pr,nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:igt,empresa:v('empresa'),segmento:negL,redes:'Instagram',posts:'—',
+    const data={rascunho:RID,tipo:'gestao',assunto:'sites',precisa:pr,nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:igt,empresa:v('empresa'),segmento:negL,redes:'Instagram',posts:'—',
       investimento:marc('inv')[0],obs:'Marcou pela página de sites, depois de ver a prévia · Negócio: '+negL,reuniao_data:$('agData').value,reuniao_hora:marc('reuniao_hora')[0],t:Date.now()-(window._agT0||Date.now())};
     try{const ii=JSON.parse(localStorage.getItem('brius_ind')||'null');if(ii&&ii.c&&Date.now()-ii.t<60*864e5)data.ind=ii.c}catch(x){}
     try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})).json();if(!j.ok)throw new Error(j.erro||'Erro');

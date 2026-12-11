@@ -332,12 +332,13 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
   const $=id=>document.getElementById(id),err=$('agErr'),passos=f.querySelectorAll('.ag-p li');
   const ir=n=>{f.querySelectorAll('.ag-s').forEach(x=>x.hidden=x.dataset.s!==String(n));passos.forEach((l,i)=>l.classList.toggle('on',i===n-1));err.textContent='';f.scrollIntoView({behavior:'smooth',block:'start'})};
   document.querySelectorAll('a[href="#agendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();f.classList.add('on');f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>f.nome.focus({preventScroll:true}),600)}));
+const RID='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);const rasc=(tipo,etapa,det)=>{try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'rascunho',rid:RID,nome:f.nome.value.trim(),email:f.email.value.trim(),whatsapp:f.whatsapp.value.trim(),tipo,etapa,detalhes:det})}).catch(()=>{})}catch(x){}};
   f.addEventListener('focusin',()=>{if(!window._agT0)window._agT0=Date.now()});
   const zapOk=v=>v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').length>=10;
   $('agSeg').onclick=()=>{const v=k=>f[k].value.trim();
     if(!v('nome'))return err.textContent='Coloque o seu nome.';if(!zapOk(v('whatsapp')))return err.textContent='Coloque um WhatsApp com DDD.';
     if(!/^\S+@\S+\.\S+$/.test(v('email')))return err.textContent='Confira o seu e-mail.';if(v('instagram').replace('@','').length<2)return err.textContent='Coloque o Instagram da sua marca.';
-    if(!f.querySelector('[name=inv]:checked'))return err.textContent='Escolha quanto pretende investir por mês.';ir(2)};
+    if(!f.querySelector('[name=inv]:checked'))return err.textContent='Escolha quanto pretende investir por mês.';rasc('gestao','Escolhendo o horário','@'+v('instagram').replace(/^@/,'')+' · Investimento: '+f.querySelector('[name=inv]:checked').value+'/mês');ir(2)};
   $('agVolta').onclick=()=>ir(1);
   const hj=new Date();$('agData').min=new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const msg=$('agMsg'),rs=[...f.querySelectorAll('[name=reuniao_hora]')];
@@ -349,7 +350,7 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
   f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
     if(!$('agData').value)return err.textContent='Escolha o dia da reunião.';const h=f.querySelector('[name=reuniao_hora]:checked');if(!h)return err.textContent='Escolha um horário.';
     const b=$('agEnv');b.disabled=true;b.textContent='Marcando…';const v=k=>f[k].value.trim();let ig=v('instagram');if(ig[0]!=='@')ig='@'+ig;const inv=f.querySelector('[name=inv]:checked').value;
-    const data={tipo:'gestao',nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:ig,empresa:ig,segmento:'—',redes:'Instagram',posts:'—',
+    const data={rascunho:RID,tipo:'gestao',nome:v('nome'),whatsapp:v('whatsapp'),email:v('email'),instagram:ig,empresa:ig,segmento:'—',redes:'Instagram',posts:'—',
       investimento:inv,obs:'Marcou pela página de gestão (investimento por mês)',reuniao_data:$('agData').value,reuniao_hora:h.value,t:Date.now()-(window._agT0||Date.now())};
     try{const ii=JSON.parse(localStorage.getItem('brius_ind')||'null');if(ii&&ii.c&&Date.now()-ii.t<60*864e5)data.ind=ii.c}catch(x){}
     try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})).json();if(!j.ok)throw new Error(j.erro||'Erro');
