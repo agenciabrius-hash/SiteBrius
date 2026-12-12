@@ -234,6 +234,11 @@ main,header,footer{position:relative;z-index:1}
 .pv-crm .k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pv-crm .k div{border-radius:10px;background:#24211d;padding:7px;display:grid;gap:5px;align-content:start}.pv-crm em{font:800 8.5px var(--body);font-style:normal;color:var(--gold)}
 .pv-crm .k span{border-radius:7px;background:#2c2925;padding:6px;font-size:10.5px}.pv-crm .k span.nv{border:1px solid rgba(127,196,154,.6);animation:entra 3.4s ease-in-out infinite}
 .pv-ob{font-size:12.5px;color:var(--muted-d);text-align:center;margin:14px 0 6px}.pv-q{text-align:center;font-weight:700;color:var(--gold-soft);margin:0 0 12px}
+.ag-dl{font:700 13.5px var(--body);margin:0 0 8px}
+.ag-dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.ag-dias button{flex:none;width:64px;padding:9px 0;border-radius:14px;border:1px solid #3a352f;background:none;color:var(--bone);font:600 12px var(--body);cursor:pointer;line-height:1.25}
+.ag-dias button b{display:block;font:600 21px var(--serif)}.ag-dias button small{display:block;font-size:10.5px;color:var(--muted-d)}
+.ag-dias button.on{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}.ag-dias button.on small{color:var(--ink)}
 </style>
 <!-- Microsoft Clarity: mapa de cliques e gravações de navegação, sem cookies (veja a política de privacidade) -->
 <script>
@@ -376,8 +381,8 @@ window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});
           <div class="ag-b"><button type="button" class="btn sec" data-ir="2">← Voltar</button><button type="button" class="btn" data-ir="4">Continuar →</button></div>
         </div>
         <div class="ag-s" data-s="4" hidden>
-          <label>Dia da conversa<input name="reuniao_data" type="date" id="agData" required></label>
-          <p class="ag-m" id="agMsg">Escolha um dia para ver os horários livres.</p>
+          <p class="ag-dl">Dia da conversa</p><div class="ag-dias" id="agDias"></div><input type="hidden" name="reuniao_data" id="agData">
+          <p class="ag-m" id="agMsg">Toque num dia para ver os horários livres.</p>
           <div class="ag-h" id="agHoras">
             <label><input type="radio" name="reuniao_hora" value="10:00"><span><b>10h</b><small>Manhã</small></span></label>
             <label><input type="radio" name="reuniao_hora" value="19:00"><span><b>19h</b><small>Noite</small></span></label>
@@ -465,11 +470,16 @@ const RID='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);cons
   // horários livres
   const hj=new Date();$('agData').min=new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const msg=$('agMsg'),rs=[...f.querySelectorAll('[name=reuniao_hora]')];
+  // dias em botões (o seletor de data do iPhone dispara uma busca a cada giro da roda)
+  (function(){const box=$('agDias');if(!box)return;const S=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],h=new Date(),ini=h.getHours()>=18?1:0;let html='';
+    for(let i=ini;i<ini+21;i++){const x=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i),iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+      html+='<button type="button" data-d="'+iso+'">'+(i===0?'Hoje':i===1?'Amanhã':S[x.getDay()])+'<b>'+x.getDate()+'</b><small>'+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][x.getMonth()]+'</small></button>'}
+    box.innerHTML=html;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));$('agData').value=b.dataset.d;$('agData').dispatchEvent(new Event('change'))})})();
   $('agData').addEventListener('change',()=>{const d=$('agData').value;rs.forEach(x=>{x.disabled=false;x.checked=false});if(!d)return;
-    const agora=new Date();rs.forEach(x=>{if(new Date(d+'T'+x.value+':00')-agora<2*36e5)x.disabled=true});
+    const agora=new Date();const [yy,mm,dd]=d.split('-').map(Number);rs.forEach(x=>{const [hh,mi]=x.value.split(':').map(Number);if(new Date(yy,mm-1,dd,hh,mi)-agora<2*36e5)x.disabled=true});
     msg.className='ag-m';msg.textContent='Verificando a agenda…';
-    fetch(API+'?acao=horarios&data='+d).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;const l=new Set(j.horarios);rs.forEach(x=>{if(!l.has(x.value))x.disabled=true});
-      const tem=rs.some(x=>!x.disabled);msg.className='ag-m '+(tem?'ok':'no');msg.textContent=tem?'Escolha um dos horários livres:':'Sem horários livres neste dia. Escolha outro dia.'}).catch(()=>{msg.className='ag-m';msg.textContent='Escolha um horário:'})});
+    const sq=window._agSq=(window._agSq||0)+1;fetch(API+'?acao=horarios&data='+d).then(r=>r.json()).then(j=>{if(sq!==window._agSq)return;if(!j.ok)throw 0;const l=new Set(j.horarios);rs.forEach(x=>{if(!l.has(x.value))x.disabled=true});
+      const tem=rs.some(x=>!x.disabled);msg.className='ag-m '+(tem?'ok':'no');msg.textContent=tem?'Escolha um dos horários livres:':'Sem horários livres neste dia. Escolha outro dia.'}).catch(()=>{if(sq!==window._agSq)return;msg.className='ag-m';msg.textContent='Escolha um horário:'})});
   // ===== prévia =====
   const T={
     clinica:{k:'Clínica e estética',h:'Sua melhor versão começa aqui',p:'Tratamentos com cuidado, tecnologia e atendimento de verdade.',sv:[['Limpeza de pele','R$ 180'],['Harmonização facial','Avaliação'],['Massagem modeladora','R$ 150']],c:{pb:'#fbf5f2',pt:'#3a2a26',pa:'#b9786b',pc:'#f1e4df',pl:'#e2cfc8',pf:'Georgia,serif',g:'linear-gradient(160deg,#d9a89b,#8f5246)'}},
