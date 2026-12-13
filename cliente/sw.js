@@ -1,6 +1,6 @@
 /* Área do Cliente como app: guarda só a "casca" da página para abrir rápido.
    Nada dos dados (posts, valores, contratos) fica guardado: tudo vem sempre da internet. */
-const V='brius-cli-v4';
+const V='brius-cli-v5';
 const CASCA=['/cliente/','/cliente/tarefas.js','/img/icone-192.png','/img/logo-brius.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CASCA)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

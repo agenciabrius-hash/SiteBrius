@@ -845,8 +845,11 @@ const VER=(()=>{try{const q=new URLSearchParams(location.search).get('ver');if(q
 const guardar={get(){if(VER)return VER;try{return localStorage.getItem('brius_sessao')||''}catch(e){return memo}},set(v){if(VER){if(!v){try{sessionStorage.removeItem('brius_ver')}catch(e){}window.close();location.href='./'}return}memo=v;try{v?localStorage.setItem('brius_sessao',v):(localStorage.removeItem('brius_sessao'),localStorage.removeItem('brius_gal'),localStorage.removeItem('tf_cache'))}catch(e){}}};
 let memo='';
 async function api(dados){
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(dados)});
-  return r.json();
+  // limite de 90 s: se o Google não responder, a pessoa vê "tente de novo" em vez de ficar presa
+  const c=window.AbortController?new AbortController():null,t=c?setTimeout(()=>c.abort(),90000):0;
+  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(dados),signal:c?c.signal:undefined});return await r.json()}
+  catch(e){if(e&&e.name==='AbortError')throw new Error('O servidor demorou para responder. Tente de novo.');throw e}
+  finally{if(t)clearTimeout(t)}
 }
 function ocupado(form,sim){const b=form.querySelector('.btn');b.disabled=sim;if(sim){b.dataset.t=b.textContent;b.innerHTML='<span class="sp"></span>'}else if(b.dataset.t)b.textContent=b.dataset.t}
 function msg(el,t,erro){el.textContent=t||'';el.classList.toggle('erro',!!erro)}
@@ -907,8 +910,11 @@ const grande=id=>'https://lh3.googleusercontent.com/d/'+id+'=w2200';
 let galerias=[],atual=0,lista=[];
 // Abre na hora com os últimos dados guardados neste aparelho e atualiza em segundo plano (o servidor do Google demora alguns segundos)
 const CACHE_K='brius_gal';
-const idbAbrir=()=>new Promise((ok,er)=>{try{const r=indexedDB.open('brius',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}catch(e){er(e)}});
-async function idbLer(k){try{const db=await idbAbrir();return await new Promise(ok=>{const r=db.transaction('c').objectStore('c').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
+// o IndexedDB do iPhone (app na tela de início) às vezes nunca responde: tudo aqui tem limite de tempo
+const comPrazo=(p,ms,v)=>Promise.race([p,new Promise(ok=>setTimeout(()=>ok(v),ms))]);
+let idbQuebrado=false;
+const idbAbrir=()=>new Promise((ok,er)=>{if(idbQuebrado||!window.indexedDB)return er(new Error('sem idb'));const t=setTimeout(()=>{idbQuebrado=true;er(new Error('idb travou'))},1500);try{const r=indexedDB.open('brius',1);r.onblocked=()=>{clearTimeout(t);er(new Error('idb bloqueado'))};r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>{clearTimeout(t);ok(r.result)};r.onerror=()=>{clearTimeout(t);er(r.error)}}catch(e){clearTimeout(t);er(e)}});
+async function idbLer(k){try{const db=await idbAbrir();return await comPrazo(new Promise(ok=>{const r=db.transaction('c').objectStore('c').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)}),1500,null)}catch(e){return null}}
 async function idbGravar(k,v){try{const db=await idbAbrir();db.transaction('c','readwrite').objectStore('c').put(v,k)}catch(e){}}
 async function cacheLer(){if(VER)return null;const ok=o=>o&&o.s===guardar.get()&&Date.now()-o.t<7*864e5;
   try{const o=JSON.parse(localStorage.getItem(CACHE_K)||'null');if(ok(o))return o.j}catch(e){}
@@ -917,7 +923,7 @@ function cacheGravar(j){if(VER)return;const o={s:guardar.get(),t:Date.now(),j:j}
 function sincronizando(on){let b=$('syncBar');if(!b){b=document.createElement('div');b.id='syncBar';document.body.appendChild(b)}b.classList.toggle('on',!!on)}
 async function carregarGaleria(forcar){
   const jaTela=galerias.length&&!$('telaGal').hidden;let rapido=false;
-  if(!jaTela){const c=await cacheLer();if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
+  if(!jaTela){const c=await comPrazo(cacheLer().catch(()=>null),2500,null);if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
   if(!jaTela&&!rapido)mostrar('telaCarregando');
   sincronizando(true);
   try{const j=await api({acao:'galeria',sessao:guardar.get()});
