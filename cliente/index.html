@@ -921,6 +921,9 @@ async function cacheLer(){if(VER)return null;const ok=o=>o&&o.s===guardar.get()&
   const o=await idbLer(CACHE_K);return ok(o)?o.j:null}
 function cacheGravar(j){if(VER)return;const o={s:guardar.get(),t:Date.now(),j:j};try{localStorage.setItem(CACHE_K,JSON.stringify(o))}catch(e){try{localStorage.removeItem(CACHE_K)}catch(x){}idbGravar(CACHE_K,o)}}
 function sincronizando(on){let b=$('syncBar');if(!b){b=document.createElement('div');b.id='syncBar';document.body.appendChild(b)}b.classList.toggle('on',!!on)}
+// manda para a agência o erro que aconteceu no aparelho (sem dados pessoais), para achar o que quebrou
+function relatarErro(onde,err){try{fetch(API_URL,{method:'POST',body:JSON.stringify({acao:'erro_app',onde:onde,msg:String(err&&err.message||err).slice(0,300),stack:String(err&&err.stack||'').slice(0,1500),ua:navigator.userAgent.slice(0,200),app:!!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)})}).catch(()=>{})}catch(e){}}
+window.addEventListener('error',e=>relatarErro('janela',e.error||e.message));
 async function carregarGaleria(forcar){
   const jaTela=galerias.length&&!$('telaGal').hidden;let rapido=false;
   if(!jaTela){const c=await comPrazo(cacheLer().catch(()=>null),2500,null);if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
@@ -932,7 +935,7 @@ async function carregarGaleria(forcar){
     if(jaTela||rapido){if(hashDados(j)!==ultimoHash&&(forcar||!ocupadoAgora()))aplicarDados(j)}
     else{pintarTudo(j)}
     setTimeout(()=>novidades(),1500);
-  }catch(err){if(!jaTela&&!rapido){mostrar('telaLogin');msg($('mLogin'),'Não foi possível carregar agora. Tente de novo.',true)}else if(rapido)toast('Sem conexão agora: mostrando os últimos dados.')}
+  }catch(err){relatarErro('galeria',err);if(!jaTela&&!rapido){mostrar('telaLogin');msg($('mLogin'),'Não foi possível carregar agora. Tente de novo. (detalhe: '+String(err&&err.message||err).slice(0,80)+')',true)}else if(rapido)toast('Sem conexão agora: mostrando os últimos dados.')}
   finally{sincronizando(false)}
 }
 // ---- Novidades: quando o site ganha algo novo, mostra um passo a passo na próxima vez que o cliente entra (OK a cada passo)
