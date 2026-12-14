@@ -53,6 +53,22 @@ ul{margin:0;padding-left:18px}li{margin:0 0 4px}
   body{font-size:12.2px;line-height:1.45}hr{margin:12px 0}h1{font-size:24px}.logo{width:120px}.k{margin-top:12px}.it{padding:8px 10px}li{margin:0 0 2px}.eq div{padding:6px 10px}.val{padding:12px 18px}.tot strong{font-size:30px}.dois,.val,.eq,.cl,.grid{break-inside:avoid}
   .grid{grid-template-columns:repeat(4,1fr)}.dois{grid-template-columns:1fr 1fr}.eq{grid-template-columns:repeat(3,1fr)}.val{flex-direction:row;align-items:center}.tot{text-align:right}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .grid.g5{grid-template-columns:repeat(5,1fr)}@media (max-width:720px){.grid.g5{grid-template-columns:1fr 1fr}}@media print{.grid.g5{grid-template-columns:repeat(5,1fr)}}
+/* guia para quem nunca usou + barra fixa com "Quero fechar" */
+.guia{max-width:860px;margin:0 auto 16px;padding:0 18px}.guia>div{background:#1f1c19;border:1px solid #3a352f;border-radius:20px;padding:18px 20px;color:var(--bone)}
+.guia h3{font:500 21px var(--serif);margin:0 0 12px}.guia ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.guia li{display:flex;gap:10px;align-items:flex-start;background:#141210;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.45;color:#d9d0c3;margin:0}
+.guia li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:grid;place-items:center;font:800 13px var(--body);font-style:normal}
+.guia li b{color:var(--bone);display:block}.guia button{margin-top:12px;background:none;border:0;color:#b4ab9d;font:700 13px var(--body);text-decoration:underline;cursor:pointer;padding:0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(20,18,16,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #3a352f;padding:12px 18px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s}
+.barra.on{transform:none}.barra>div{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.barra .bv{flex:1;min-width:0;color:var(--bone);line-height:1.25}.barra .bv small{display:block;font-size:11px;letter-spacing:.14em;color:#b4ab9d;font-weight:800}.barra .bv b{font:800 20px var(--body)}.barra .bv span{display:block;font-size:12px;color:#b4ab9d}
+.barra .btn{flex:none;min-width:0;padding:15px 26px;font-size:16px;box-shadow:0 0 0 0 rgba(230,211,174,.6);animation:pulsa 2.4s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(230,211,174,.55)}70%{box-shadow:0 0 0 14px rgba(230,211,174,0)}100%{box-shadow:0 0 0 0 rgba(230,211,174,0)}}
+.dica{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:21;max-width:250px;background:var(--bone);color:var(--ink);border-radius:14px;padding:11px 14px;font-size:13.5px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.dica::after{content:"";position:absolute;right:40px;bottom:-7px;width:14px;height:14px;background:var(--bone);transform:rotate(45deg)}.dica.on{opacity:1;transform:none}
+body.com-barra{padding-bottom:100px}
+@media (max-width:720px){.guia ol{grid-template-columns:1fr}.barra .bv b{font-size:18px}.barra .btn{padding:14px 20px;font-size:15px}}
+@media print{.guia,.barra,.dica{display:none!important}body.com-barra{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -61,9 +77,16 @@ ul{margin:0;padding-left:18px}li{margin:0 0 4px}
 <div class="msg" id="erro" hidden><b>Orçamento não encontrado</b><p id="erroTx">Confira se copiou o link inteiro ou fale com a Brius no WhatsApp.</p></div>
 <div class="ok" id="okBox" hidden><div>✓ Recebemos! Abrimos o WhatsApp pra você mandar o comprovante do sinal. Depois disso, a data fica reservada e o contrato chega na sua Área do Cliente.</div></div>
 <main id="pag" hidden>
+  <div class="guia" id="guia"><div><h3>Como funciona o seu orçamento</h3><ol>
+    <li><i>1</i><div><b>Veja com calma</b>Role a tela para ver tudo o que está incluso, a data e os valores.</div></li>
+    <li><i>2</i><div><b>Gostou? Toque em “Quero fechar”</b>O botão fica sempre embaixo da tela. Ele abre o WhatsApp com a mensagem pronta.</div></li>
+    <li><i>3</i><div><b>Mande o comprovante do sinal</b>Assim a data fica reservada e o contrato chega na sua Área do Cliente.</div></li>
+  </ol><button type="button" id="guiaOk">Entendi, fechar este aviso</button></div></div>
   <article class="doc" id="doc"></article>
-  <div class="acoes"><a class="btn" id="fechar" href="#" target="_blank" rel="noopener">✓ Quero fechar</a><button class="btn sec" id="pdf" type="button">⬇️ Baixar PDF</button></div>
+  <div class="acoes"><a class="btn sec" id="duvida" href="#" target="_blank" rel="noopener">💬 Tirar uma dúvida</a><button class="btn sec" id="pdf" type="button">⬇️ Baixar PDF</button></div>
 </main>
+<div class="barra" id="barra"><div><div class="bv"><small>TOTAL</small><b id="bTot"></b><span id="bSin"></span></div><a class="btn" id="fechar" href="#" target="_blank" rel="noopener">✓ Quero fechar</a></div></div>
+<div class="dica" id="dica">Quando decidir, é só tocar aqui 👇</div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxv6WLxKRDICMjAqAGWB8Uu5oZnL-zMWQWgFxdwFTwFRyiFFvH6YV5cxWbDOoV7hOQm/exec';
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -93,7 +116,14 @@ const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
     '<div class="rod">Brius Agência · Matheus e Sabrina · '+esc((D.whats||'').replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3'))+' · '+esc(D.email||'agenciabrius@gmail.com')+' · @agenciabrius</div>';
   const txt='Oi! Vi o orçamento '+(D.evento?'do '+D.evento+' ':'')+(D.data?'para '+D.data.slice(0,5)+' ':'')+'e quero fechar 💛 Vou mandar o comprovante do sinal ('+brl(sinal)+').';
   const f=$('fechar');f.href='https://wa.me/'+zap+'?text='+encodeURIComponent(txt);$('topZap').href='https://wa.me/'+zap+'?text='+encodeURIComponent('Oi! Vi o orçamento e queria tirar uma dúvida.');
-  f.onclick=()=>{try{fetch(API+'?acao=orcamento&ev=aceito&o='+T,{keepalive:true})}catch(e){}$('okBox').hidden=false};if(D.status==='Aceito')f.textContent='✓ Quero fechar (já avisamos a Brius)';
+  $('duvida').href=$('topZap').href;$('bTot').textContent=brl(total);$('bSin').textContent='Sinal para reservar a data: '+brl(sinal);
+  const avisado=()=>{f.textContent='✓ Já avisamos a Brius';f.style.animation='none';$('bSin').textContent='Agora é só mandar o comprovante do sinal ('+brl(sinal)+') no WhatsApp.'};
+  f.onclick=()=>{try{fetch(API+'?acao=orcamento&ev=aceito&o='+T,{keepalive:true})}catch(e){}$('okBox').hidden=false;$('dica').classList.remove('on');setTimeout(avisado,600)};if(D.status==='Aceito')avisado();
+  document.body.classList.add('com-barra');setTimeout(()=>$('barra').classList.add('on'),400);
+  let viuGuia=false;try{viuGuia=localStorage.getItem('orc_guia')==='1'}catch(e){}if(viuGuia)$('guia').hidden=true;
+  $('guiaOk').onclick=()=>{$('guia').hidden=true;try{localStorage.setItem('orc_guia','1')}catch(e){}};
+  if(D.status!=='Aceito'){const mostra=()=>{$('dica').classList.add('on');setTimeout(()=>$('dica').classList.remove('on'),6000)};setTimeout(mostra,3500);
+    let fim=false;addEventListener('scroll',()=>{if(!fim&&innerHeight+scrollY>document.body.scrollHeight-260){fim=true;mostra()}},{passive:true})}
   $('pdf').onclick=()=>window.print();
   $('carr').hidden=true;$('pag').hidden=false})();
 function erro(t){$('carr').hidden=true;$('erro').hidden=false;if(t)$('erroTx').textContent=t}
