@@ -916,10 +916,12 @@ let idbQuebrado=false;
 const idbAbrir=()=>new Promise((ok,er)=>{if(idbQuebrado||!window.indexedDB)return er(new Error('sem idb'));const t=setTimeout(()=>{idbQuebrado=true;er(new Error('idb travou'))},1500);try{const r=indexedDB.open('brius',1);r.onblocked=()=>{clearTimeout(t);er(new Error('idb bloqueado'))};r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>{clearTimeout(t);ok(r.result)};r.onerror=()=>{clearTimeout(t);er(r.error)}}catch(e){clearTimeout(t);er(e)}});
 async function idbLer(k){try{const db=await idbAbrir();return await comPrazo(new Promise(ok=>{const r=db.transaction('c').objectStore('c').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)}),1500,null)}catch(e){return null}}
 async function idbGravar(k,v){try{const db=await idbAbrir();db.transaction('c','readwrite').objectStore('c').put(v,k)}catch(e){}}
-async function cacheLer(){if(VER)return null;const ok=o=>o&&o.s===guardar.get()&&Date.now()-o.t<7*864e5;
+// desfeito em 14/12: o painel volta a abrir sempre com os dados da internet (o cache no aparelho deixava clientes sem abrir)
+try{localStorage.removeItem(CACHE_K);if(window.indexedDB)indexedDB.deleteDatabase('brius')}catch(e){}
+async function cacheLer(){return null;const ok=o=>o&&o.s===guardar.get()&&Date.now()-o.t<7*864e5;
   try{const o=JSON.parse(localStorage.getItem(CACHE_K)||'null');if(ok(o))return o.j}catch(e){}
   const o=await idbLer(CACHE_K);return ok(o)?o.j:null}
-function cacheGravar(j){if(VER)return;const o={s:guardar.get(),t:Date.now(),j:j};try{localStorage.setItem(CACHE_K,JSON.stringify(o))}catch(e){try{localStorage.removeItem(CACHE_K)}catch(x){}idbGravar(CACHE_K,o)}}
+function cacheGravar(j){return;const o={s:guardar.get(),t:Date.now(),j:j};try{localStorage.setItem(CACHE_K,JSON.stringify(o))}catch(e){try{localStorage.removeItem(CACHE_K)}catch(x){}idbGravar(CACHE_K,o)}}
 function sincronizando(on){let b=$('syncBar');if(!b){b=document.createElement('div');b.id='syncBar';document.body.appendChild(b)}b.classList.toggle('on',!!on)}
 // manda para a agência o erro que aconteceu no aparelho (sem dados pessoais), para achar o que quebrou
 function relatarErro(onde,err){try{fetch(API_URL,{method:'POST',body:JSON.stringify({acao:'erro_app',onde:onde,msg:String(err&&err.message||err).slice(0,300),stack:String(err&&err.stack||'').slice(0,1500),ua:navigator.userAgent.slice(0,200),app:!!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)})}).catch(()=>{})}catch(e){}}
@@ -929,7 +931,7 @@ async function carregarGaleria(forcar){
   if(!jaTela){const c=await comPrazo(cacheLer().catch(()=>null),2500,null);if(c){try{pintarTudo(c);ultimoHash=hashDados(c);rapido=true}catch(e){rapido=false}}}
   if(!jaTela&&!rapido)mostrar('telaCarregando');
   sincronizando(true);
-  try{const j=await api({acao:'galeria',sessao:guardar.get()});
+  try{const j=await api({acao:'galeria',sessao:guardar.get(),todos:1});
     if(!j.ok){guardar.set('');mostrar('telaLogin');msg($('mLogin'),j.erro,true);return}
     cacheGravar(j);
     if(jaTela||rapido){if(hashDados(j)!==ultimoHash&&(forcar||!ocupadoAgora()))aplicarDados(j)}
@@ -1001,8 +1003,8 @@ function ocupadoAgora(){if(salvandoFundo>0)return true;const vis=id=>{const e=$(
   return false}
 async function atualizarSozinho(){
   if(document.hidden||!guardar.get()||$('telaGal').hidden||ocupadoAgora())return;
-  if(admDados&&Date.now()-(window._ultAdm||0)<90000)return;window._ultAdm=Date.now();
-  let j;try{j=await api({acao:'galeria',sessao:guardar.get()})}catch(e){return}
+  if(admDados&&Date.now()-(window._ultAdm||0)<300000)return;window._ultAdm=Date.now();
+  let j;try{j=await api({acao:'galeria',sessao:guardar.get(),todos:1})}catch(e){return}
   if(!j||!j.ok)return;cacheGravar(j);const h=hashDados(j);if(h===ultimoHash||ocupadoAgora())return;aplicarDados(j)}
 function aplicarDados(j){ultimoHash=hashDados(j);
   const y=scrollY;const g0=galerias[atual]||{};const chave=g0.id||g0.pastaId||g0.evento;
@@ -1012,7 +1014,7 @@ function aplicarDados(j){ultimoHash=hashDados(j);
   else{abrir(atual,true);$('gAbas').querySelectorAll('.marca[data-i]').forEach(b=>{const g=galerias[+b.dataset.i];if(!g)return;const pd=(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length;const sm=b.querySelector('small');if(sm)sm.textContent=pd?pd+' para aprovar':'Tudo em dia ✓'})}
   window.scrollTo(0,y)}
 setInterval(atualizarSozinho,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-(window._ultAdm||0)>20000)window._ultAdm=0;atualizarSozinho()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){atualizarSozinho()}});
 // chegou um aviso no celular com o app aberto: busca as novidades na hora
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='novidade'){window._ultAdm=0;setTimeout(atualizarSozinho,1500)}});
 let filtro='todas',evSel=null,subSel=null;
@@ -2547,7 +2549,7 @@ async function subirGrande(pasta,f,nome,pct,publico){
 const ext=f=>{const m=f.name.match(/\.[^.]+$/);return m?m[0].toLowerCase():''};
 async function admRecarregar(msgTxt,tudo){if(msgTxt)toast(msgTxt);const sec=admSec;
   const g0=galerias[atual];
-  if(!tudo&&admDados&&g0&&g0.tipo==='gestao'&&g0.id&&sec==='gestao'){sincronizando(true);
+  if(false){sincronizando(true);
     try{const j=await chamar({acao:'adm_gal1',ent:g0.id});const i=galerias.findIndex(g=>g.id===g0.id);
       if(i>=0){galerias[i]=j.galeria;if(admDados.galerias!==galerias)admDados.galerias=galerias;if(typeof j.pedNovos==='number')admDados.pedNovos=j.pedNovos;atual=i;cacheGravar(admDados);window._ultAdm=Date.now();
         const y=scrollY;admSec=sec;montarAdmin(admDados);window.scrollTo(0,y)}return}
