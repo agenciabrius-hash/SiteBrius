@@ -1808,7 +1808,7 @@ const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMon
 let agMes=null,agTipos={ev:true,ca:true,po:true,pu:true,di:true},agSel=null;
 function itensAgenda(j){const it=[];const vistos=new Set();
   ((j.agenda||{}).reservas||[]).forEach(x=>it.push({d:x.data,h:'',t:'ev',tt:x.motivo,s:'Data reservada'}));
-  (j.proximos||[]).forEach(x=>it.push({d:x.data,h:x.hora||'',t:'ev',tt:x.nome,s:[x.local,x.endereco].filter(Boolean).join(' · ')||'Evento'}));
+  (j.proximos||[]).filter(x=>!x.oculto).forEach(x=>it.push({d:x.data,h:x.hora||'',t:'ev',tt:x.nome,s:[x.local,x.endereco].filter(Boolean).join(' · ')||'Evento'}));
   galerias.filter(g=>g.tipo==='gestao').forEach(g=>{const nm=(g.marca&&g.marca.nome)||g.evento;(g.posts||[]).forEach(p=>{if(!p.data)return;
     const st=p.pub?'Publicado '+p.pub.quando:p.status==='Aprovado'?(g.autopub?'Aprovado · sai sozinho':'Aprovado'):p.status==='Refazer'?'Ajuste pedido':p.status==='Nova versão'?'Nova versão · aguardando cliente':'Aguardando cliente';
     it.push({d:p.data,h:(g.autopub||p.pub)?(p.hora||g.horaPadrao||''):'',t:p.pub?'pu':'po',tt:nm+' · '+p.titulo,s:(p.tipo||'Post')+' · '+st,at:p.status==='Refazer'})});
@@ -2447,7 +2447,9 @@ async function admDepoimentos(lista){if(!lista){toast('Abrindo…');try{lista=(a
 function ligarEventosAdmin(){
   document.querySelectorAll('[data-upev]').forEach(x=>x.onclick=()=>{const [d,...n]=x.dataset.upev.split('|');formFotosProx(d,n.join('|'))});
   document.querySelectorAll('[data-qr]').forEach(x=>x.onclick=()=>{const ev=(window.EVS_ADM||[]).find(v=>v.e===x.dataset.qr);if(ev)formQr(ev)});
-  const a=$('admNovoProx');if(a)a.onclick=formProximo;const b=$('admNovoEvF');if(b)b.onclick=formEventoFotos;
+  const a=$('admNovoProx');if(a)a.onclick=()=>formProximo();const PXS=window.PXS_ADM||[];
+  document.querySelectorAll('[data-edp]').forEach(x=>x.onclick=()=>formProximo(PXS[+x.dataset.edp]));
+  document.querySelectorAll('[data-mostrar]').forEach(x=>x.onclick=async()=>{const p=PXS[+x.dataset.mostrar];try{await chamar({acao:'adm_editproximo',ln:p.ln,nomeAntes:p.nome,data:p.data,hora:p.hora,nome:p.nome,local:p.local,endereco:p.endereco,link:p.linkOrig||p.link,mostrar:1});admSec='eventos';await admRecarregar('✓ Evento de volta no site')}catch(e){toast('⚠️ '+e.message)}});const b=$('admNovoEvF');if(b)b.onclick=formEventoFotos;
   document.querySelectorAll('[data-evf]').forEach(x=>x.onclick=async()=>{try{const j=await chamar({acao:'adm_pastaevento',e:x.dataset.evf});formArquivos('Adicionar fotos ao evento',j.pasta)}catch(e){toast(e.message)}});
   document.querySelectorAll('[data-tirar]').forEach(x=>x.onclick=async()=>{if(!x.dataset.c){x.dataset.c=1;x.textContent='toque de novo para tirar';return}
     const [d,...n]=x.dataset.tirar.split('|');try{await chamar({acao:'adm_tirarproximo',data:d,nome:n.join('|')});await admRecarregar('Evento tirado do site')}catch(e){toast(e.message)}});
@@ -2455,8 +2457,8 @@ function ligarEventosAdmin(){
 function pintarEventosAdmin(j){
   setTimeout(ligarEventosAdmin,0);
   const c=$('gConteudo');const br=d=>d?d.split('-').reverse().join('/'):'';
-  const px=(j.proximos||[]);const ev=(j.eventos||[]);window.EVS_ADM=ev;const L=j.links||{};
-  c.innerHTML='<div class="gs"><div class="adm-links" style="margin:0 0 6px"><button class="btn" id="admNovoProx">+ Próximo evento</button><button class="btn sec" id="admNovoEvF">+ Evento com fotos (selfie)</button></div><h2 class="grupo">Próximos eventos</h2>'+(px.length?'<div class="adm-ev">'+px.map(p=>'<div class="adm-e">'+(p.img?'<img src="'+escH(/^img\//.test(p.img)?'../'+p.img:p.img)+'" alt="">':'<span class="ph">🎟️</span>')+'<div><b>'+escH(p.nome)+'</b><small>'+(p.passado?'<em style="color:var(--gold-soft);font-style:normal">Já aconteceu · </em>':'')+escH(br(p.data))+(p.hora?' · '+escH(p.hora):'')+(p.local?' · '+escH(p.local):'')+'</small>'+(p.link?'<a href="'+escH(p.link)+'" target="_blank" rel="noopener">Instagram / site</a> · ':'')+'<button type="button" class="lk" data-tirar="'+escH(p.data)+'|'+escH(p.nome)+'">tirar do site</button>'+'<button type="button" class="btn sec up-ev" data-upev="'+escH(p.data)+'|'+escH(p.nome)+'">📸 Subir fotos do evento</button>'+'</div></div>').join('')+'</div>':'<p class="vazio">Nenhum próximo evento. Cadastre na aba "Próximos eventos" da planilha.</p>')+
+  const px=(j.proximos||[]);window.PXS_ADM=px;const ev=(j.eventos||[]);window.EVS_ADM=ev;const L=j.links||{};
+  c.innerHTML='<div class="gs"><div class="adm-links" style="margin:0 0 6px"><button class="btn" id="admNovoProx">+ Próximo evento</button><button class="btn sec" id="admNovoEvF">+ Evento com fotos (selfie)</button></div><h2 class="grupo">Próximos eventos</h2>'+(px.length?'<div class="adm-ev">'+px.map(p=>'<div class="adm-e">'+(p.img?'<img src="'+escH(/^img\//.test(p.img)?'../'+p.img:p.img)+'" alt="">':'<span class="ph">🎟️</span>')+'<div><b>'+escH(p.nome)+(p.oculto?' <em class="tag" style="background:#3a352f;color:var(--bone)">fora do site</em>':'')+'</b><small>'+(p.passado?'<em style="color:var(--gold-soft);font-style:normal">Já aconteceu · </em>':'')+escH(br(p.data))+(p.hora?' · '+escH(p.hora):'')+(p.local?' · '+escH(p.local):'')+'</small>'+(p.link?'<a href="'+escH(p.link)+'" target="_blank" rel="noopener">Instagram / site</a> · ':'')+'<button type="button" class="lk" data-edp="'+px.indexOf(p)+'">✎ editar</button> · '+(p.oculto?'<button type="button" class="lk" data-mostrar="'+px.indexOf(p)+'">mostrar no site de novo</button>':'<button type="button" class="lk" data-tirar="'+escH(p.data)+'|'+escH(p.nome)+'">tirar do site</button>')+'<button type="button" class="btn sec up-ev" data-upev="'+escH(p.data)+'|'+escH(p.nome)+'">📸 Subir fotos do evento</button>'+'</div></div>').join('')+'</div>':'<p class="vazio">Nenhum próximo evento. Cadastre na aba "Próximos eventos" da planilha.</p>')+
     '<h2 class="grupo">Fotos de eventos (reconhecimento facial)</h2>'+(ev.length?'<div class="adm-ev">'+ev.map(e=>'<div class="adm-e">'+(e.capa?'<img src="'+escH(e.capa)+'" alt="" loading="lazy">':'<span class="ph">📸</span>')+'<div><b>'+escH(e.nome)+'</b><small>'+escH(br(e.data))+' · '+e.fotos+' fotos · '+e.indexadas+' lidas'+(e.codigo?' · código '+escH(e.codigo):' · sem código')+'</small><small>'+(e.noAr?(e.ate?'No ar até '+escH(br(e.ate)):'No ar'):'Fora do ar')+(e.retirados?' · '+e.retirados+' pediram para sair':'')+'</small><a href="../eventos/?e='+encodeURIComponent(e.e)+(e.codigo?'&c='+encodeURIComponent(e.codigo):'')+'" target="_blank" rel="noopener">Ver página do evento</a> · <button type="button" class="lk" data-evf="'+escH(e.e)+'">+ fotos</button>'+' · <button type="button" class="lk" data-qr="'+escH(e.e)+'">📱 QR code'+(e.qr?(e.qr.ativo?' (ativo'+(e.qr.ate?' até '+new Date(e.qr.ate).toLocaleDateString('pt-BR'):'')+')':' (vencido)'):'')+'</button>'+(e.indexadas<e.fotos?' · <a href="'+escH((admDados.links||{}).indexar||'#')+'" target="_blank" rel="noopener">preparar '+(e.fotos-e.indexadas)+' foto(s)</a>':'')+'</div></div>').join('')+'</div>':'<p class="vazio">Nenhum evento com fotos ainda.</p>')+
     '<div class="adm-links" style="margin-top:22px">'+(L.indexar?'<a class="btn" href="'+escH(L.indexar)+'" target="_blank" rel="noopener">Preparar fotos dos eventos</a>':'')+(L.pastaEventos?'<a class="btn sec" href="'+escH(L.pastaEventos)+'" target="_blank" rel="noopener">Pasta dos eventos no Drive</a>':'')+'</div></div>';
 }
@@ -2642,13 +2644,18 @@ function formPost(g,dataPre){
     gsMes=a+'-'+m;toast('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:'')+' · atualizando o calendário…');
     setTimeout(()=>admRecarregar().catch(e=>toast('O post foi adicionado. Atualize a página para ver.')),0)},'Adicionar post');
 }
-function formProximo(){
-  modal('Próximo evento','<div class="am-2">'+campo('data','Data','date',' required')+campo('hora','Horário','time')+'</div>'+campo('nome','Nome do evento','text',' required')+campo('local','Local (ex.: Neo Química Arena)')+
-    campo('endereco','Endereço para o mapa (opcional)')+campo('link','Instagram ou site do evento (opcional)','url',' placeholder="https://"')+arqCampo('img','Arte do evento (opcional)',false,'image/*'),
+function formProximo(ed){
+  const v=k=>ed&&ed[k]?' value="'+escH(ed[k])+'"':'';
+  modal(ed?'Editar evento':'Próximo evento','<div class="am-2">'+campo('data','Data','date',' required'+v('data'))+campo('hora','Horário','time',v('hora'))+'</div>'+campo('nome','Nome do evento','text',' required'+v('nome'))+campo('local','Local (ex.: Neo Química Arena)','text',v('local'))+
+    campo('endereco','Endereço para o mapa (opcional)','text',v('endereco'))+campo('link','Instagram ou site do evento (opcional)','text',' placeholder="https://"'+(ed?' value="'+escH(ed.linkOrig||ed.link||'')+'"':''))+
+    arqCampo('img',ed?'Trocar a arte (opcional)':'Arte do evento (opcional)',false,'image/*')+
+    (ed?'<label class="am-chk"><input type="checkbox" name="mostrar"'+(ed.oculto?'':' checked')+'> Mostrar no site</label><p class="am-dica">Se o evento não vai mais acontecer, desmarque "Mostrar no site": ele sai do site e da agenda, mas fica guardado aqui.</p>':''),
   async(f,st)=>{const d=Object.fromEntries(new FormData(f));let img='';
     if(f.img.files.length){const p=await chamar({acao:'adm_pastaproximo'});const ids=await subir(p.pasta,f.img.files,fl=>d.data+' '+d.nome+ext(fl),st,true);img='https://drive.google.com/file/d/'+ids[0]+'/view'}
+    if(ed){await chamar({acao:'adm_editproximo',ln:ed.ln,nomeAntes:ed.nome,data:d.data,hora:d.hora,nome:d.nome,local:d.local,endereco:d.endereco,link:d.link,img:img,mostrar:f.mostrar.checked?1:0});
+      admSec='eventos';await admRecarregar('✓ Evento atualizado');return}
     await chamar({acao:'adm_proximo',data:d.data,hora:d.hora,nome:d.nome,local:d.local,endereco:d.endereco,link:d.link,img:img});
-    admSec='eventos';await admRecarregar('✓ Evento adicionado ao calendário do site')},'Adicionar evento');
+    admSec='eventos';await admRecarregar('✓ Evento adicionado ao calendário do site')},ed?'Salvar':'Adicionar evento');
 }
 function formEventoFotos(){
   modal('Evento com fotos (busca por selfie)','<div class="am-2">'+campo('data','Data do evento','date',' required')+campo('codigo','Código de acesso','text',' placeholder="Ex.: ANA25" maxlength="20"')+'</div>'+campo('nome','Nome do evento','text',' required')+
