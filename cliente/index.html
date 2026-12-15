@@ -1132,9 +1132,9 @@ function abrirGestao(g){
     '<div class="gs-pan" data-p="rel"><details class="rel" id="gsRel" open><summary><span>📊 Relatório do mês</span><b id="gsRelT"></b></summary><div id="gsRelC"></div></details></div></div>';
   if(m.logo){const im=cont.querySelector('.mk-logo img');im.onerror=()=>{im.parentNode.textContent=ini}}
   if(!g.posts.length){$('gsLista').innerHTML='<p class="vazio">Ainda não tem posts no seu calendário. Assim que a Brius colocar, eles aparecem aqui para você aprovar.</p>'}
-  const meses=()=>[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(g.postsAntigos||[]))].sort();
-  if(!gsMes||meses.indexOf(gsMes)<0){const pp=g.posts.find(p=>p.data&&pend(p));const hj=new Date();const atualM=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0');
-    gsMes=pp?pp.data.slice(0,7):(meses.indexOf(atualM)>=0?atualM:(meses[meses.length-1]||atualM))}
+  const meses=()=>[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(Array.isArray(g.postsAntigos)?g.postsAntigos:[]))].sort();
+  {const ms=meses();if(!gsMes||ms.indexOf(gsMes)<0){const pp=g.posts.find(p=>p.data&&pend(p));const hj=new Date();const atualM=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0');
+    gsMes=pp?pp.data.slice(0,7):(ms.indexOf(atualM)>=0?atualM:(ms[ms.length-1]||atualM))}}
   const mudaMes=async k=>{let alvo=null;if(g.admin){const [y,m]=gsMes.split('-').map(Number);const d=new Date(y,m-1+k,1);alvo=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
     else{const ms=meses();const i=ms.indexOf(gsMes)+k;if(i>=0&&i<ms.length)alvo=ms[i]}
     if(!alvo)return;if(g.postsCorte&&alvo<g.postsCorte&&!g._todos)await postsAntigos(g);gsMes=alvo;pintarGestao(g)};
@@ -1609,7 +1609,7 @@ function pintarGestao(g){
   f.querySelectorAll('button').forEach(b=>b.onclick=()=>{gsF=b.dataset.f;pintarGestao(g)});
   $('gsTodos').hidden=!cont.pend||!!g.leitura;$('gsTodos').textContent=g.admin&&!g.propria?'✓ Aprovar pela cliente (todos os pendentes)':'✓ Aprovar todos os pendentes';
   // calendário
-  const [a,mm]=(gsMes||'').split('-').map(Number);const meses=[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(g.postsAntigos||[]))].sort();
+  const [a,mm]=(gsMes||'').split('-').map(Number);const meses=[...new Set(g.posts.filter(p=>p.data).map(p=>p.data.slice(0,7)).concat(Array.isArray(g.postsAntigos)?g.postsAntigos:[]))].sort();
   $('gsMesT').textContent=a?MESES[mm-1]+' '+a:'Posts';$('gsAnt').disabled=!g.admin&&meses.indexOf(gsMes)<=0;$('gsProx').disabled=!g.admin&&meses.indexOf(gsMes)>=meses.length-1;
   let h=['D','S','T','Q','Q','S','S'].map(x=>'<i>'+x+'</i>').join('');
   if(a){const ini=new Date(a,mm-1,1).getDay(),dias=new Date(a,mm,0).getDate(),hj=new Date();
