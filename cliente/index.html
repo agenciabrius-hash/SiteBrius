@@ -1033,6 +1033,7 @@ function abrir(i,manterFiltro){
   const favs=g.arquivos.filter(a=>g.fav.has(a.id));
   const tudo=document.createElement('button');tudo.className='btn';tudo.textContent='Baixar tudo';tudo.onclick=()=>abrirBaixarTudo(g);
   if(g.arquivos.length||g.admin)$('gAcoes').appendChild(tudo);
+  if(g.admin&&!VER&&g.tipo!=='gestao'&&g.pastaId){const bp=document.createElement('button');bp.className='btn sec';bp.textContent='🤝 Chamar parceiro para este evento';bp.onclick=()=>parceiroNoEvento(g);$('gAcoes').appendChild(bp)}
   if(favs.length){const bf=document.createElement('button');bf.className='btn sec';bf.textContent='Baixar favoritas ('+favs.length+')';
     bf.onclick=()=>abrirBaixarTudo({evento:g.evento+' - favoritas',arquivos:g.arquivos.filter(a=>g.fav.has(a.id))});$('gAcoes').appendChild(bf)}
   if(!g.admin&&!g.leitura&&g.arquivos.length){const bi=document.createElement('button');bi.className='btn sec';bi.textContent='📖 Álbum ou quadro';bi.onclick=()=>pedirImpressao(g);$('gAcoes').appendChild(bi);
@@ -2824,6 +2825,28 @@ async function admTrabalhos(p,voltar){const m=$('admModal');const b=m.querySelec
       try{const r=await chamar({acao:'adm_trab',op:'salvar',id:t.id||'',email:p.email,titulo:q('titulo').value,funcao:q('funcao').value,data:q('data').value,prazo:q('prazo').value,chegada:q('chegada').value,saida:q('saida').value,local:q('local').value,valor:q('valor').value,instrucoes:q('instrucoes').value,instagram:q('instagram').value,destino:q('destino').value,pastaNova:q('pastaNova')?q('pastaNova').checked:false,avisar:q('avisar').checked});
         T=r.trabalhos;lista();toast('✓ Trabalho salvo'+(q('avisar')&&q('avisar').checked?' e '+String(p.nome).split(' ')[0]+' avisado':''))}catch(er){x.disabled=false;toast(er.message)}}};
   b.innerHTML='<p class="vazio">Carregando…</p>';try{const r=await chamar({acao:'adm_trab',op:'listar',email:p.email});T=r.trabalhos;lista()}catch(e){b.innerHTML='<p class="msg erro" style="display:block">'+escH(e.message)+'</p>'}}
+// ---- da galeria de um evento: coloca um parceiro (fotógrafo, videomaker…) para trabalhar nele; os arquivos dele vão direto para esta galeria
+async function parceiroNoEvento(g){let P=[];
+  modal('🤝 Parceiro no evento','<p class="vazio">Carregando os parceiros…</p>',async()=>{},'Fechar');const m=$('admModal');m.querySelector('.am-cc').hidden=true;const b=m.querySelector('.am-b');
+  try{P=(await chamar({acao:'adm_parceiros',op:'listar'})).parceiros.filter(p=>!/tr[áa]fego/i.test(p.perfil||'')&&p.status!=='Bloqueado')}catch(e){b.innerHTML='<p class="msg erro" style="display:block">'+escH(e.message)+'</p>';return}
+  if(!P.length){b.innerHTML='<p class="cap-v">Nenhum fotógrafo ou videomaker cadastrado ainda.</p><button type="button" class="btn" id="pneCad" style="width:auto">＋ Cadastrar parceiro</button>';$('pneCad').onclick=()=>admParceiros();return}
+  const mt=String(g.evento||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);const dt=mt?mt[3]+'-'+mt[2]+'-'+mt[1]:'';
+  b.innerHTML='<p class="am-dica" style="margin-top:0">Os arquivos que ele enviar caem <b>direto na galeria de '+escH(g.cliente)+'</b>. Ele vê só este trabalho, nunca valores nem contratos do cliente.</p>'+
+    '<label>Quem vai<select name="par">'+P.map((p,i)=>'<option value="'+i+'">'+escH(p.nome)+(p.perfil?' · '+escH(p.perfil):'')+'</option>').join('')+'</select></label>'+
+    '<label>Função neste evento<select name="funcao">'+FUNCOES.filter(f=>!/tr[áa]fego/i.test(f)).map(f=>'<option>'+f+'</option>').join('')+'</select></label>'+
+    campo('titulo','Trabalho','text',' maxlength="120" value="'+escH((g.evento||'Evento')+' · '+(g.cliente||''))+'"')+
+    '<div class="am-2">'+campo('data','Data','date',' value="'+dt+'"')+campo('prazo','Entregar os arquivos até','date')+'</div>'+
+    '<div class="am-2">'+campo('chegada','Chegar às','time')+campo('saida','Até (previsão)','time')+'</div>'+
+    campo('local','Local / endereço','text',' maxlength="200"')+campo('valor','Valor da diária (R$)','text',' inputmode="decimal" placeholder="Ex.: 300"')+
+    '<label>O que fazer (ele vê no login dele)<textarea name="instrucoes" rows="4" maxlength="3000" placeholder="Ex.: fotos do palco e do público, roupa preta…"></textarea></label>'+
+    '<label class="am-chk"><input type="checkbox" name="avisar" checked> Avisar por e-mail (e mandar o acesso, se ele ainda não tiver)</label>'+
+    '<div class="ctr-adm"><button type="button" class="btn" id="pneSalva">Colocar no evento</button></div>';
+  const q=n=>b.querySelector('[name='+n+']');const selF=()=>{const p=P[+q('par').value];const op=[...q('funcao').options].find(o=>o.value===p.perfil);if(op)q('funcao').value=p.perfil};q('par').onchange=selF;selF();
+  $('pneSalva').onclick=async e=>{const x=e.currentTarget;const p=P[+q('par').value];x.disabled=true;x.textContent='Salvando…';
+    try{await chamar({acao:'adm_trab',op:'salvar',id:'',email:p.email,titulo:q('titulo').value,funcao:q('funcao').value,data:q('data').value,prazo:q('prazo').value,chegada:q('chegada').value,saida:q('saida').value,local:q('local').value,valor:q('valor').value,instrucoes:q('instrucoes').value,instagram:'',destino:g.pastaId,pastaNova:false,avisar:q('avisar').checked});
+      let ac='';if(q('avisar').checked&&!/Ativo|Acesso enviado/.test(p.status||'')){try{await chamar({acao:'adm_parceiros',op:'enviar',i:p.i});ac=' O acesso dele foi enviado por e-mail.'}catch(er){ac=' (Não consegui enviar o acesso: '+er.message+')'}}
+      b.innerHTML='<p style="font-size:16px;margin:0 0 10px">✓ <b>'+escH(p.nome)+'</b> está no evento.'+ac+'</p><p class="am-dica">Ele entra em agenciabrius.com.br/cliente com o e-mail '+escH(p.email)+', vê o trabalho e envia as fotos, que caem direto nesta galeria. Em Ferramentas › Parceiros › 📋 Trabalhos você edita, marca como pago ou cancela.</p>'}
+    catch(er){x.disabled=false;x.textContent='Colocar no evento';toast('⚠️ '+er.message)}}}
 const FUNCOES=['Fotógrafo','Videomaker','Storymaker','Fotógrafo + Videomaker','Editor de vídeo','Tráfego pago','Assistente','Outro'];
 // ---- agência: indicações de cada cliente (código, quem ele indicou, fechou?, desconto usado?)
 function chipInd(g){const I=g.indicacao,pz=$('gPrazo');if(!I||!pz)return;pz.querySelectorAll('.ind-chip').forEach(x=>x.remove());
