@@ -48,6 +48,10 @@ input:focus{border-color:var(--gold)}
 .msg.erro{color:#f0a28f}
 /* Galeria */
 .gal{padding:0 max(16px,4vw) 60px}
+/* galeria aberta sozinha (gfoco) ou lista de galerias (glista) */
+.g-volta{width:auto;margin:0 0 12px;padding:9px 16px;font-size:14px}
+body.gfoco #gAbas,body.gfoco #gContratos,body.gfoco #admImp,body.gfoco #gDados,body.gfoco #gInd,body.gfoco #gTrab,body.gfoco #appDica,body.gfoco .adm-alerta{display:none!important}
+body.glista #gConteudo,body.glista #gAcoes,body.glista #gPrazo{display:none!important}
 .cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding:44px 0 26px;border-bottom:1px solid #2c2925;margin-bottom:22px}
 .cab h1{margin:8px 0 6px}
 .prazo{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted-d)}
@@ -800,6 +804,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
     <div class="cab">
       <div>
         <div class="kick" id="gOla">Área do Cliente</div>
+        <button type="button" class="btn sec g-volta" id="gVolta" hidden>← Todas as galerias</button>
         <h1 id="gTitulo">Minha área</h1>
         <div class="prazo" id="gPrazo"></div>
       </div>
@@ -989,7 +994,7 @@ function pintarTudo(j){
       if(g.tipo==='gestao'&&marcas>1){const m=g.marca||{},pd=(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length;
         b.className='marca';b.innerHTML='<span class="ml">'+(m.logo?'<img src="'+escH(m.logo)+'" alt="">':escH((m.nome||'?').charAt(0)))+'</span><span class="mt"><b>'+escH(m.nome||g.evento)+'</b><small>'+(pd?pd+(g.leitura?' aguardando a cliente':' para aprovar'):'Tudo em dia ✓')+'</small></span>'+(pd?'<i class="mb">'+pd+'</i>':'')}
       else b.textContent=g.evento;
-      b.dataset.i=i;b.onclick=()=>{gsMes=null;gsF='todos';abrir(i)};abas.appendChild(b)});
+      b.dataset.i=i;b.onclick=()=>{if(g.tipo!=='gestao'){try{history.pushState({g:1},'')}catch(x){}entrarGaleria(i);return}gsMes=null;gsF='todos';abrir(i)};abas.appendChild(b)});
     abrir(Math.max(0,galerias.findIndex(g=>g.aberto)));mostrar('telaGal');
 }
 // ---- Atualiza sozinho (sem F5): a cada 60 s, só com a aba visível e quando ninguém está digitando ou com janela aberta
@@ -1019,6 +1024,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){atualizar
 // chegou um aviso no celular com o app aberto: busca as novidades na hora
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='novidade'){window._ultAdm=0;setTimeout(atualizarSozinho,1500)}});
 let filtro='todas',evSel=null,subSel=null;
+// Galeria de fotos aberta sozinha: some a lista e o resto, aparece só ela com o botão Voltar
+let galFoco=false;
+function modoGal(m){const b=document.body;b.classList.toggle('gfoco',m==='foco');b.classList.toggle('glista',m==='lista');const v=$('gVolta');if(v){v.hidden=m!=='foco';v.textContent=admDados?'← Todas as galerias':'← Voltar'}}
+function entrarGaleria(i){galFoco=true;gsMes=null;gsF='todos';modoGal('foco');abrir(i);window.scrollTo(0,0)}
+function sairGaleria(){galFoco=false;if(admDados&&admSec==='fotos'){montarAdmin(admDados)}else modoGal('')
+  window.scrollTo(0,0)}
+$('gVolta').onclick=()=>{if(history.state&&history.state.g)history.back();else sairGaleria()};
+// botão voltar do celular / gesto de voltar também sai da galeria
+addEventListener('popstate',()=>{if(galFoco&&$('lb').hidden)sairGaleria()});
 const topo=a=>a.gp?(a.gp[0]||''):String(a.g||'').split(' · ')[0];const sub=a=>a.gp?a.gp.slice(1).join(' · '):String(a.g||'').split(' · ').slice(1).join(' · ');
 function abrir(i,manterFiltro){
   setTimeout(()=>{const g0=galerias[i];if(g0&&g0.admin)barraAdmin(g0)},0);
@@ -2257,7 +2271,7 @@ function admPresentes(){const u=x=>location.origin+'/presente/?p='+x.id;
     PRESENTES_ADM.map((x,i)=>'<div class="pres-i"><b>'+escH(x.quem)+'</b><small>'+escH(x.o)+'</small><div class="pres-b"><a class="btn sec" href="'+escH(u(x))+'&ver=1" target="_blank" rel="noopener">👀 Ver</a><button type="button" class="btn sec" data-pc="'+i+'">🔗 Copiar link</button><a class="btn" href="https://wa.me/?text='+encodeURIComponent(x.msg+' '+u(x))+'" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a></div></div>').join(''),async()=>{},'Fechar');
   document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{const x=PRESENTES_ADM[+b.dataset.pc];try{await navigator.clipboard.writeText(u(x));toast('🔗 Link da '+x.nome+' copiado')}catch(e){prompt('Copie o link:',u(x))}})}
 function montarAdmin(j){
-  admDados=j;document.body.classList.add('adm');
+  admDados=j;document.body.classList.add('adm');if(admSec!=='fotos'){galFoco=false;modoGal('')}
   $('gOla').textContent='Acesso da agência';
   const L=j.links||{};const ac=$('gAcoes');
   const bt=(t,u,sec)=>u?'<a class="btn'+(sec?' sec':'')+'" href="'+escH(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';
@@ -2306,10 +2320,12 @@ function montarAdmin(j){
       b.innerHTML='<span class="ml">'+(m.logo?'<img src="'+escH(m.logo)+'" alt="">':escH((m.nome||'?').charAt(0)))+'</span><span class="mt"><b>'+escH(m.nome||g.evento)+(g.propria?' <em class="tag">vocês aprovam</em>':'')+'</b><small>'+(g.posts||[]).length+' posts · '+(pd?pd+' aguardando':'nada pendente')+(rf?' · '+rf+' ajuste'+(rf>1?'s':''):'')+'</small><small class="st">'+escH(g.statusPlanilha||'')+' <span class="ms">'+resumoMens(g.mensalidade)+'</span></small></span>'+(g.mensalidade&&g.mensalidade.situacao==='atrasado'?'<i class="mb at">!</i>':rf?'<i class="mb rf">'+rf+'</i>':pd?'<i class="mb">'+pd+'</i>':'')}
     else{const a=(g.arquivos||[]).find(x=>x.t==='foto');
       b.innerHTML='<span class="ml foto">'+(a?'<img src="'+thumb(a.id).replace('w600','w160')+'" alt="" loading="lazy">':'📁')+'</span><span class="mt"><b>'+escH(g.cliente)+'</b><small>'+escH(g.evento)+' · '+(g.arquivos||[]).length+' arquivos</small><small class="st">'+escH(g.statusPlanilha||'')+(g.expira?' · até '+escH(g.expira):'')+'</small></span>'}
-    b.onclick=e=>{if(e.target.closest('.del'))return;gsMes=null;gsF='todos';abrir(i);document.getElementById('gConteudo').scrollIntoView({behavior:'smooth',block:'start'})};
+    b.onclick=e=>{if(e.target.closest('.del'))return;if(admSec==='fotos'){try{history.pushState({g:1},'')}catch(x){}entrarGaleria(i);return}gsMes=null;gsF='todos';abrir(i);document.getElementById('gConteudo').scrollIntoView({behavior:'smooth',block:'start'})};
     if(g.id&&!g.propria){const x=document.createElement('span');x.className='del';x.setAttribute('role','button');x.tabIndex=0;x.title='Apagar';x.setAttribute('aria-label','Apagar '+(g.cliente||g.evento));x.textContent='🗑';
       x.onclick=e=>{e.stopPropagation();formApagar(g)};x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();formApagar(g)}};b.appendChild(x)}
     cards.appendChild(b)});
+  if(admSec==='fotos'){const ok=idx.some(([g,i])=>i===atual);if(galFoco&&ok){modoGal('foco');abrir(atual,true);return}
+    galFoco=false;modoGal('lista');$('gTitulo').textContent='Galerias de fotos';$('gConteudo').innerHTML='';$('gAcoes').innerHTML='';$('gPrazo').textContent='';return}
   const cur=idx.find(([g,i])=>i===atual)||idx[0];abrir(cur[1]);
 }
 function formFotosProx(data,nome){
