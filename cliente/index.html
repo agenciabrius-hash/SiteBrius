@@ -80,6 +80,11 @@ body.glista #gConteudo,body.glista #gAcoes,body.glista #gPrazo{display:none!impo
 .ev-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.ev-card{display:flex;gap:14px;align-items:center;text-align:left;padding:10px;border-radius:18px;background:var(--graphite);border:1px solid #3a352f;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s}.ev-card:hover{border-color:var(--gold)}.ev-capa{flex:0 0 92px;height:92px;border-radius:12px;overflow:hidden;background:var(--graphite-2);display:grid;place-items:center;font-size:30px}.ev-capa img{width:100%;height:100%;object-fit:cover}.ev-tx{display:grid;gap:3px;min-width:0}.ev-tx b{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--bone)}.ev-tx small{color:var(--muted-d);font-size:13px}.ev-tx em{font-style:normal;font-size:12px;color:var(--gold-soft)}.ev-volta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 14px}.ev-volta .btn{width:auto}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:8px}
 .cel{position:relative}
+.ap-modo .cel .item{outline:0}.ap-ck{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;border:2px solid #fbf8f3;background:rgba(20,18,16,.45);pointer-events:none;display:grid;place-items:center;color:#14110e;font:800 15px var(--body)}
+.cel.sel .ap-ck{background:#e05a4a;border-color:#e05a4a;color:#fff}.cel.sel .item img{opacity:.55!important}.cel.sel .item{box-shadow:inset 0 0 0 3px #e05a4a}
+#apBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:min(560px,calc(100% - 24px));background:#1d1a17;border:1px solid #3a352f;border-radius:18px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+#apBar b{flex:1 1 100%;font-size:14px;color:var(--bone)}#apBar .btn{width:auto;flex:1;padding:10px 12px;font-size:14px}#apBar .ap-del{background:#e05a4a;border-color:#e05a4a;color:#fff}#apBar .ap-del:disabled{opacity:.45}
+.lb-top #lbApagar{background:transparent;border-color:#6b3b33;color:#f0a99d}
 .fav{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(20,18,16,.55);color:#fbf8f3;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
 .fav:hover{transform:scale(1.08)}.fav.on{background:#fbf8f3;color:#c0392b}
 .lb-top .lbfav{font-size:16px;padding:7px 13px}.lb-top .lbfav.on{color:#e05a4a}
@@ -94,7 +99,7 @@ body.glista #gConteudo,body.glista #gAcoes,body.glista #gPrazo{display:none!impo
 /* Visualizador */
 .lb{position:fixed;inset:0;height:100vh;height:100dvh;background:rgba(10,9,8,.96);z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:var(--muted-d);font-size:13px}
-.lb{background:#0a0908}.lb-top{padding-top:max(12px,calc(env(safe-area-inset-top) + 6px));position:relative;z-index:3}.lb-rod{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.lb{background:#0a0908;z-index:76}.lb-top{padding-top:max(12px,calc(env(safe-area-inset-top) + 6px));position:relative;z-index:3}.lb-rod{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .lb-top .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-top .bts{display:flex;gap:8px;flex-shrink:0}
 .lb-top button{background:var(--graphite-2);border:1px solid #3a352f;color:var(--bone);border-radius:999px;padding:9px 15px;font:700 13px var(--body);cursor:pointer;text-decoration:none}
@@ -824,7 +829,7 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 </main>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizar arquivo">
-  <div class="lb-top"><span class="nome" id="lbNome"></span><span class="bts"><button id="lbFav" class="lbfav">♡</button><button id="lbBaixar">Baixar</button><button id="lbFechar" aria-label="Fechar">Fechar ✕</button></span></div>
+  <div class="lb-top"><span class="nome" id="lbNome"></span><span class="bts"><button id="lbFav" class="lbfav">♡</button><button id="lbApagar" hidden aria-label="Apagar esta foto">🗑</button><button id="lbBaixar">Baixar</button><button id="lbFechar" aria-label="Fechar">Fechar ✕</button></span></div>
   <div class="lb-meio" id="lbMeio"><button class="lb-seta p" id="lbAnt" aria-label="Anterior">‹</button><button class="lb-seta n" id="lbProx" aria-label="Próxima">›</button></div>
   <div class="lb-rod" id="lbRod"></div>
 </div>
@@ -1026,7 +1031,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 let filtro='todas',evSel=null,subSel=null;
 // Galeria de fotos aberta sozinha: some a lista e o resto, aparece só ela com o botão Voltar
 let galFoco=false;
-function modoGal(m){const b=document.body;b.classList.toggle('gfoco',m==='foco');b.classList.toggle('glista',m==='lista');const v=$('gVolta');if(v){v.hidden=m!=='foco';v.textContent=admDados?'← Todas as galerias':'← Voltar'}}
+function modoGal(m){if(m!=='foco'&&selApagar){selApagar=null;pintarApBar()}const b=document.body;b.classList.toggle('gfoco',m==='foco');b.classList.toggle('glista',m==='lista');const v=$('gVolta');if(v){v.hidden=m!=='foco';v.textContent=admDados?'← Todas as galerias':'← Voltar'}}
 function entrarGaleria(i){galFoco=true;gsMes=null;gsF='todos';modoGal('foco');abrir(i);window.scrollTo(0,0)}
 function sairGaleria(){galFoco=false;if(admDados&&admSec==='fotos'){montarAdmin(admDados)}else modoGal('')
   window.scrollTo(0,0)}
@@ -1037,7 +1042,8 @@ const topo=a=>a.gp?(a.gp[0]||''):String(a.g||'').split(' · ')[0];const sub=a=>a
 function abrir(i,manterFiltro){
   setTimeout(()=>{const g0=galerias[i];if(g0&&g0.admin)barraAdmin(g0)},0);
   atual=i;const g=galerias[i];$('gAbas').querySelectorAll('button[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
-  if(!manterFiltro){filtro='todas';evSel=null;subSel=null}
+  if(!manterFiltro){filtro='todas';evSel=null;subSel=null;selApagar=null}
+  tirarApagados(g);
   $('lbFav').hidden=g.tipo==='gestao';
   if(g.tipo==='gestao'){abrirGestao(g);return}
   $('gTitulo').textContent=g.evento;const cont=$('gConteudo');cont.innerHTML='';$('gAcoes').innerHTML='';
@@ -1048,6 +1054,7 @@ function abrir(i,manterFiltro){
   const favs=g.arquivos.filter(a=>g.fav.has(a.id));
   const tudo=document.createElement('button');tudo.className='btn';tudo.textContent='Baixar tudo';tudo.onclick=()=>abrirBaixarTudo(g);
   if(g.arquivos.length||g.admin)$('gAcoes').appendChild(tudo);
+  if(g.admin&&!VER&&g.tipo!=='gestao'&&g.id&&g.arquivos.length){const ba=document.createElement('button');ba.className='btn sec';ba.textContent=selApagar?'✓ Escolhendo para apagar':'🗑 Apagar fotos';ba.onclick=()=>{selApagar=selApagar?null:new Set();const y=scrollY;abrir(atual,true);window.scrollTo(0,y)};$('gAcoes').appendChild(ba)}
   if(g.admin&&!VER&&g.tipo!=='gestao'&&g.pastaId){const bp=document.createElement('button');bp.className='btn sec';bp.textContent='🤝 Chamar parceiro para este evento';bp.onclick=()=>parceiroNoEvento(g);$('gAcoes').appendChild(bp)}
   if(favs.length){const bf=document.createElement('button');bf.className='btn sec';bf.textContent='Baixar favoritas ('+favs.length+')';
     bf.onclick=()=>abrirBaixarTudo({evento:g.evento+' - favoritas',arquivos:g.arquivos.filter(a=>g.fav.has(a.id))});$('gAcoes').appendChild(bf)}
@@ -1084,10 +1091,12 @@ function abrir(i,manterFiltro){
     const b=document.createElement('button');b.className='item';b.setAttribute('aria-label',(a.t==='video'?'Vídeo ':'Foto ')+a.n);
     const im=new Image();im.loading='lazy';im.alt='';im.src=thumb(a.id);im.onload=()=>im.classList.add('ok');b.appendChild(im);
     if(a.t==='video'){const sp=document.createElement('span');sp.className='play';sp.textContent='▶ Vídeo';b.appendChild(sp)}
-    b.onclick=()=>verItem(k);
+    b.onclick=()=>{if(selApagar){selApagar.has(a.id)?selApagar.delete(a.id):selApagar.add(a.id);cel.classList.toggle('sel',selApagar.has(a.id));pintarApBar(g);return}verItem(k)};
+    if(selApagar){cel.dataset.id=a.id;cel.classList.toggle('sel',selApagar.has(a.id));const ck=document.createElement('span');ck.className='ap-ck';ck.textContent='✓';b.appendChild(ck)}
     const f=document.createElement('button');f.className='fav';f.dataset.id=a.id;pintarFav(f,g.fav.has(a.id));f.onclick=()=>alternarFav(a);
     cel.append(b,f);grade.appendChild(cel);
   });
+  pintarApBar(g);
 }
 function pintarEventosGaleria(g,evs,cont){
   const sp=g.subpastas||[];const cab=document.createElement('p');cab.className='prazo';cab.style.margin='0 0 12px';cab.textContent=evs.length+(evs.length>1?' eventos':' evento')+' · toque para ver as fotos';cont.appendChild(cab);
@@ -2271,7 +2280,7 @@ function admPresentes(){const u=x=>location.origin+'/presente/?p='+x.id;
     PRESENTES_ADM.map((x,i)=>'<div class="pres-i"><b>'+escH(x.quem)+'</b><small>'+escH(x.o)+'</small><div class="pres-b"><a class="btn sec" href="'+escH(u(x))+'&ver=1" target="_blank" rel="noopener">👀 Ver</a><button type="button" class="btn sec" data-pc="'+i+'">🔗 Copiar link</button><a class="btn" href="https://wa.me/?text='+encodeURIComponent(x.msg+' '+u(x))+'" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a></div></div>').join(''),async()=>{},'Fechar');
   document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{const x=PRESENTES_ADM[+b.dataset.pc];try{await navigator.clipboard.writeText(u(x));toast('🔗 Link da '+x.nome+' copiado')}catch(e){prompt('Copie o link:',u(x))}})}
 function montarAdmin(j){
-  admDados=j;document.body.classList.add('adm');if(admSec!=='fotos'){galFoco=false;modoGal('')}
+  admDados=j;setTimeout(filaApagar,1500);document.body.classList.add('adm');if(admSec!=='fotos'){galFoco=false;modoGal('')}
   $('gOla').textContent='Acesso da agência';
   const L=j.links||{};const ac=$('gAcoes');
   const bt=(t,u,sec)=>u?'<a class="btn'+(sec?' sec':'')+'" href="'+escH(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';
@@ -2314,7 +2323,7 @@ function montarAdmin(j){
   cards.innerHTML='';
   const novo=document.createElement('button');novo.type='button';novo.className='marca novo';novo.innerHTML='<span class="ml">+</span><span class="mt"><b>'+(admSec==='gestao'?'Novo cliente':'Nova galeria de fotos')+'</b><small>'+(admSec==='gestao'?'Gestão de redes, com aprovação de posts':'Fotos e vídeos para o cliente baixar')+'</small></span>';
   novo.onclick=()=>admSec==='gestao'?formCliente():formGaleria();cards.appendChild(novo);
-  idx.forEach(([g,i])=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='marca';
+  idx.forEach(([g,i])=>{tirarApagados(g);const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='marca';
     if(g.tipo==='gestao'){const m=g.marca||{},pd=(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length,rf=(g.posts||[]).filter(p=>p.status==='Refazer').length;
       if(g.propria)b.classList.add('propria');
       b.innerHTML='<span class="ml">'+(m.logo?'<img src="'+escH(m.logo)+'" alt="">':escH((m.nome||'?').charAt(0)))+'</span><span class="mt"><b>'+escH(m.nome||g.evento)+(g.propria?' <em class="tag">vocês aprovam</em>':'')+'</b><small>'+(g.posts||[]).length+' posts · '+(pd?pd+' aguardando':'nada pendente')+(rf?' · '+rf+' ajuste'+(rf>1?'s':''):'')+'</small><small class="st">'+escH(g.statusPlanilha||'')+' <span class="ms">'+resumoMens(g.mensalidade)+'</span></small></span>'+(g.mensalidade&&g.mensalidade.situacao==='atrasado'?'<i class="mb at">!</i>':rf?'<i class="mb rf">'+rf+'</i>':pd?'<i class="mb">'+pd+'</i>':'')}
@@ -3154,6 +3163,34 @@ function formFin(tipo){
     finDados=await chamar(Object.assign({acao:'adm_fin_add',tipo:tipo},d));finMes=d.data.slice(0,7);pintarFinanceiro();toast(tipo==='Saldo inicial'?'✓ Saldo ajustado':'✓ '+tipo+' lançada')},tipo==='Saldo inicial'?'Salvar saldo':'Lançar');
 }
 
+// ---- Apagar fotos (só a agência): some do app na hora; o Drive é limpo em segundo plano (vai para a lixeira, 30 dias para recuperar)
+let selApagar=null;
+const AP_K='brius_apagar';
+function apLer(){try{return JSON.parse(localStorage.getItem(AP_K)||'{}')}catch(e){return {}}} // {fila:[{g,ids}],feitos:{id:ts}}
+function apGravar(o){try{localStorage.setItem(AP_K,JSON.stringify(o))}catch(e){}}
+function apagadosSet(){const o=apLer();const s=new Set();(o.fila||[]).forEach(x=>x.ids.forEach(i=>s.add(i)));const lim=Date.now()-6*3600e3;Object.keys(o.feitos||{}).forEach(i=>{if(o.feitos[i]>lim)s.add(i)});return s}
+function tirarApagados(g){if(!g||!Array.isArray(g.arquivos))return;const s=apagadosSet();if(s.size)g.arquivos=g.arquivos.filter(a=>!s.has(a.id))}
+function apagarFotos(g,ids){if(!ids.length||!g.id)return;
+  const o=apLer();o.fila=o.fila||[];o.fila.push({g:g.id,ids:ids.slice()});apGravar(o);
+  const s=new Set(ids);g.arquivos=g.arquivos.filter(a=>!s.has(a.id));if(g.fav)ids.forEach(i=>g.fav.delete(i));
+  toast('🗑 '+ids.length+(ids.length>1?' arquivos apagados':' arquivo apagado'));filaApagar()}
+let apRodando=false;
+async function filaApagar(){if(apRodando||!admDados)return;apRodando=true;
+  try{for(;;){const o=apLer();const x=(o.fila||[])[0];if(!x)break;const lote=x.ids.slice(0,25);
+      let j;try{j=await chamar({acao:'adm_apagarfotos',id:x.g,ids:lote})}catch(e){if(/não encontrada|sem pasta/i.test(e.message)){j={feitos:x.ids}}else{setTimeout(filaApagar,30000);break}}
+      const feitos=new Set(j.feitos||[]);const o2=apLer();const y=(o2.fila||[]).find(z=>z.g===x.g&&z.ids[0]===x.ids[0]);o2.feitos=o2.feitos||{};
+      if(y){y.ids=y.ids.filter(i=>{if(feitos.has(i)){o2.feitos[i]=Date.now();return false}return true});if(!y.ids.length)o2.fila.splice(o2.fila.indexOf(y),1)}
+      const lim=Date.now()-6*3600e3;Object.keys(o2.feitos).forEach(i=>{if(o2.feitos[i]<lim)delete o2.feitos[i]});apGravar(o2);
+      if(!feitos.size){setTimeout(filaApagar,30000);break}}}
+  finally{apRodando=false}}
+window.addEventListener('online',()=>filaApagar());
+function pintarApBar(g){let b=$('apBar');if(!selApagar){if(b)b.remove();document.body.classList.remove('ap-modo');return}
+  document.body.classList.add('ap-modo');if(!b){b=document.createElement('div');b.id='apBar';document.body.appendChild(b)}
+  const n=selApagar.size;b.innerHTML='<b>'+(n?n+(n>1?' selecionadas':' selecionada'):'Toque nas fotos que quer apagar')+'</b><button type="button" class="btn sec" data-a="todas">'+(n&&n===lista.length?'Desmarcar todas':'Selecionar todas')+'</button><button type="button" class="btn sec" data-a="x">Cancelar</button><button type="button" class="btn ap-del" data-a="ok"'+(n?'':' disabled')+'>🗑 Apagar'+(n?' '+n:'')+'</button>';
+  b.querySelector('[data-a=x]').onclick=()=>{selApagar=null;const y=scrollY;abrir(atual,true);window.scrollTo(0,y)};
+  b.querySelector('[data-a=todas]').onclick=()=>{if(selApagar.size===lista.length)selApagar.clear();else lista.forEach(a=>selApagar.add(a.id));document.querySelectorAll('#gConteudo .cel[data-id]').forEach(c=>c.classList.toggle('sel',selApagar.has(c.dataset.id)));pintarApBar(g)};
+  b.querySelector('[data-a=ok]').onclick=()=>{const ids=[...selApagar];
+    confirmar('Apagar '+ids.length+(ids.length>1?' arquivos':' arquivo')+'?','<p class="cf-dica">Somem da galeria na hora, para você e para '+escH(primNome(g.cliente||'o cliente'))+'. No Drive eles vão para a <b>lixeira</b> aos poucos, em segundo plano (dá para recuperar por 30 dias). As cópias do reconhecimento facial também saem.</p>','🗑 Sim, apagar',async()=>{selApagar=null;apagarFotos(g,ids);abrir(atual,true)})}}
 // ---- visualizador
 let pos=0;
 function verItem(k){
@@ -3161,12 +3198,13 @@ function verItem(k){
   meio.querySelectorAll('img,iframe').forEach(x=>x.remove());
   let el;if(a.t==='video'){el=document.createElement('iframe');el.src='https://drive.google.com/file/d/'+a.id+'/preview';el.allow='autoplay; fullscreen';el.allowFullscreen=true}
   else{el=new Image();el.alt=a.n;el.src=thumb(a.id);const g=new Image();g.onload=()=>{if(lista[pos]===a)el.src=g.src};g.src=grande(a.id)}
-  meio.prepend(el);$('lbNome').textContent=a.n;rotuloBaixar(a);if(galerias[atual].fav)pintarFav($('lbFav'),galerias[atual].fav.has(a.id));
+  meio.prepend(el);$('lbNome').textContent=a.n;{const g=galerias[atual];$('lbApagar').hidden=!(g&&g.admin&&!VER&&g.tipo!=='gestao'&&g.id)}rotuloBaixar(a);if(galerias[atual].fav)pintarFav($('lbFav'),galerias[atual].fav.has(a.id));
   $('lbRod').textContent=(pos+1)+' de '+lista.length;$('lb').hidden=false;document.body.style.overflow='hidden';
   if(a.t!=='video'){const p=new Image();p.src=grande(lista[(pos+1)%lista.length].id)}
 }
 function fechar(){$('lb').hidden=true;if(galerias[atual].tipo!=='gestao'){const y=scrollY;abrir(atual,true);window.scrollTo(0,y)}$('lbMeio').querySelectorAll('img,iframe').forEach(x=>x.remove());document.body.style.overflow=''}
-$('lbFechar').onclick=fechar;$('lbFav').onclick=()=>alternarFav(lista[pos]);
+$('lbFechar').onclick=fechar;
+$('lbApagar').onclick=()=>{const g=galerias[atual],a=lista[pos];if(!g||!a)return;confirmar('Apagar esta foto?','<p class="cf-dica">'+escH(a.n)+' some da galeria na hora. No Drive vai para a lixeira em segundo plano (30 dias para recuperar).</p>','🗑 Apagar',async()=>{apagarFotos(g,[a.id]);lista=lista.filter(x=>x.id!==a.id);if(!lista.length){fechar();return}verItem(Math.min(pos,lista.length-1))})};$('lbFav').onclick=()=>alternarFav(lista[pos]);
 // No iPhone o arquivo é preparado antes e salvo pelo menu "Compartilhar" (Salvar imagem / Salvar vídeo -> app Fotos).
 // No Android o arquivo é baixado solto (não em .zip) e aparece na Galeria / Google Fotos.
 const prontos=new Map();
