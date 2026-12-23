@@ -656,6 +656,14 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .lb-t{display:grid;gap:8px;margin:0 0 12px}.lb-t label{display:flex!important;gap:10px;align-items:flex-start;border:1px solid #3a352f;border-radius:12px;padding:10px 12px;cursor:pointer}.lb-t input{width:18px!important;height:18px;flex:none;margin:3px 0 0;padding:0;accent-color:var(--gold)}.lb-t span{flex:1}.lb-t b{display:block;font-size:14.5px}.lb-t small{color:var(--muted-d);font-size:12.5px}.lb-t label:has(input:checked){border-color:var(--gold)}.lb-t label:has(input:disabled){opacity:.5}
 .lb-zap{width:100%;margin:4px 0 0}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.ord{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;margin:4px 0 12px;scroll-snap-type:x proximity}
+.ord-i{flex:none;width:112px;scroll-snap-align:start;border:1px solid #3a352f;border-radius:14px;padding:6px;background:#1a1714;position:relative}.ord-i.cap{border-color:var(--gold)}
+.ord-i .ord-m{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;display:block;background:#2a2622}.ord-i .ord-v{display:grid;place-items:center;font-size:30px}
+.ord-n{position:absolute;top:10px;left:10px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--gold);color:#14110e;font:800 14px/26px var(--body);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ord-c{display:block;font-size:11px;color:var(--gold-soft);text-align:center;margin-top:4px;height:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ord-bs{display:flex;gap:4px;margin-top:5px}.ord-bs button{flex:1;padding:6px 0;border:1px solid #4a443c;border-radius:8px;background:none;color:inherit;font:700 14px var(--body);cursor:pointer}.ord-bs button:disabled{opacity:.25}.ord-bs .ord-x{color:#f0a99d}
+.ord-dica{font-size:12.5px;color:var(--muted-d);margin:-4px 0 4px}
+.ep-o{display:flex;flex-direction:column;gap:3px;flex:none}.ep-o button{padding:3px 8px;border:1px solid #4a443c;border-radius:7px;background:none;color:inherit;font:700 12px var(--body);cursor:pointer}.ep-o button:disabled{opacity:.25}
 .ep{display:grid;gap:8px;margin:0 0 12px}.ep-l{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #3a352f;border-radius:12px}.ep-l img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
 .ep-t{flex:1;min-width:0}.ep-t b{display:block;font-size:14px}.ep-t small{display:block;color:var(--muted-d);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ep-b{flex:none;padding:8px 11px;border:1px solid #4a443c;border-radius:10px;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.ep-b:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
@@ -1717,34 +1725,43 @@ async function baixarPost(p,b){const ext=a=>a.t==='video'?'mp4':'jpg';
 // O post muda de versão e o cliente vê "Nova versão" para aprovar de novo.
 function editarPost(g,p){
   const baseDe=n=>n.replace(/\.[^.]+$/,'');
-  const linhas=p.arquivos.map((a,i)=>'<div class="ep-l" data-i="'+i+'"><img src="'+thumb(a.id).replace('w600','w200')+'" alt=""><span class="ep-t"><b>'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+(p.arquivos.length>1?' '+(i+1):'')+'</b><small>Atual</small></span>'+
+  const varios=p.arquivos.length>1;
+  const linhas=p.arquivos.map((a,i)=>'<div class="ep-l" data-i="'+i+'">'+(varios?'<div class="ep-o"><button type="button" data-m="-1" aria-label="Subir">▲</button><button type="button" data-m="1" aria-label="Descer">▼</button></div>':'')+'<img src="'+thumb(a.id).replace('w600','w200')+'" alt=""><span class="ep-t"><b data-tp="'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+'">'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+(varios?' '+(i+1):'')+'</b><small>Atual</small></span>'+
     '<label class="ep-b">🔁 Trocar<input type="file" accept="image/*,video/*" class="ep-in"></label><button type="button" class="ep-b ep-x">🗑</button></div>').join('');
   const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver" id="epMk">📍 Ver as marcações na imagem</button>':'')+'</div>':'')+
-    '<div class="ep">'+linhas+'</div>'+arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true)+
+    (varios?'<p class="ord-dica">A ordem aqui é a ordem do carrossel: a <b>1</b> é a capa. Use ▲ ▼ para mudar.</p>':'')+'<div class="ep">'+linhas+'</div>'+arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true)+
     '<label>Legenda<textarea name="leg" rows="6" maxlength="2200">'+escH(p.legenda||'')+'</textarea></label>'+
     (g.propria?'':'<label class="ep-av"><input type="checkbox" name="avisar" checked> Avisar o cliente por e-mail que o post foi atualizado</label>')+'<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
     async(f,st)=>{
-      const troca={},tirar=[];
-      f.querySelectorAll('.ep-l').forEach(l=>{const i=+l.dataset.i,inp=l.querySelector('input');if(l.classList.contains('fora'))tirar.push(p.arquivos[i].id);else if(inp.files[0])troca[i]=inp.files[0]});
-      const mais=[...f.mais.files],leg=f.leg.value,mudouLeg=leg.trim()!==(p.legenda||'').trim();
-      if(!Object.keys(troca).length&&!tirar.length&&!mais.length&&!mudouLeg)throw new Error('Nada foi alterado.');
+      const troca={},tirar=[];const ordemI=[];
+      f.querySelectorAll('.ep-l').forEach(l=>{const i=+l.dataset.i,inp=l.querySelector('input');if(l.classList.contains('fora'))tirar.push(p.arquivos[i].id);else{ordemI.push(i);if(inp.files[0])troca[i]=inp.files[0]}});
+      const mudouOrdem=ordemI.some((x,k)=>k>0&&x<ordemI[k-1]);
+      const mais=[...f.mais.files].sort((a,b)=>ordNome.compare(a.name,b.name)),leg=f.leg.value,mudouLeg=leg.trim()!==(p.legenda||'').trim();
+      if(!Object.keys(troca).length&&!tirar.length&&!mais.length&&!mudouLeg&&!mudouOrdem)throw new Error('Nada foi alterado.');
       if(tirar.length===p.arquivos.length&&!mais.length)throw new Error('O post precisa ficar com pelo menos uma imagem ou vídeo.');
       if(p.arquivos.some(a=>!a.pp))throw new Error('Atualize a página (o painel ainda está com a versão antiga) e tente de novo.');
       let n=0;const tot=Object.keys(troca).length+mais.length;const prog=t=>st&&st(t);
+      const idNovo={};const idsMais=[];
       for(const i of Object.keys(troca)){const a=p.arquivos[i],fl=troca[i];n++;
-        await subir(a.pp,[fl],()=>baseDe(a.n)+ext(fl),t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')));tirar.push(a.id)}
+        const r=await subir(a.pp,[fl],()=>baseDe(a.n)+ext(fl),t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')));idNovo[i]=r[0];tirar.push(a.id)}
       if(mais.length){const ult=p.arquivos[p.arquivos.length-1],b=baseDe(ult.n),m=b.match(/^(.*?)(\d{1,2})(\)?)$/);let prox=m?+m[2]+1:2;
         for(const fl of mais){n++;const nome=(m?m[1]+(prox++)+m[3]:b+' '+(prox++))+ext(fl);
-          await subir(ult.pp,[fl],()=>nome,t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')))}}
+          const r=await subir(ult.pp,[fl],()=>nome,t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')));idsMais.push(r[0])}}
       prog('Salvando…');
-      const j=await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,legenda:mudouLeg?leg:undefined,avisar:!!(f.avisar&&f.avisar.checked)});
+      // ordem final do carrossel (o servidor renumera os arquivos 1, 2, 3… nessa ordem)
+      const ordem=ordemI.map(i=>idNovo[i]||p.arquivos[i].id).concat(idsMais).filter(Boolean);
+      const j=await chamar({acao:'adm_posteditar',ent:g.id,k:p.k,tirar:tirar,novos:mais.length,ordem:ordem.length>1?ordem:undefined,legenda:mudouLeg?leg:undefined,avisar:!!(f.avisar&&f.avisar.checked)});
       await admRecarregar('✏️ Post atualizado'+(j.avisou?' · e-mail enviado para '+j.avisou:' · o cliente vai ver “Nova versão”'))},'Salvar alterações');
   if(f.querySelector('#epMk'))f.querySelector('#epMk').onclick=()=>marcarImagem(p,p.marcas,false);
+  const renum=()=>{const ls=[...f.querySelectorAll('.ep-l')];let k=0;ls.forEach((l,i)=>{const b=l.querySelector('b[data-tp]');if(!l.classList.contains('fora'))k++;b.textContent=b.dataset.tp+(varios?' '+(l.classList.contains('fora')?'–':k):'');
+    const bs=l.querySelectorAll('.ep-o button');if(bs.length){bs[0].disabled=i===0;bs[1].disabled=i===ls.length-1}})};
+  f.querySelectorAll('.ep-o button').forEach(b=>b.onclick=()=>{const l=b.closest('.ep-l');if(b.dataset.m==='-1'){const pv=l.previousElementSibling;if(pv)l.parentNode.insertBefore(l,pv)}else{const nx=l.nextElementSibling;if(nx)l.parentNode.insertBefore(nx,l)}renum()});
+  renum();
   f.querySelectorAll('.ep-l').forEach(l=>{const inp=l.querySelector('input'),im=l.querySelector('img'),sm=l.querySelector('small'),x=l.querySelector('.ep-x');
     if(p.arquivos.length<2)x.hidden=true;
     inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;l.classList.remove('fora');sm.textContent='Nova: '+fl.name;l.classList.add('nova');
       if(/^image\//.test(fl.type))im.src=URL.createObjectURL(fl)};
-    x.onclick=()=>{l.classList.toggle('fora');sm.textContent=l.classList.contains('fora')?'Vai sair do post':(inp.files[0]?'Nova: '+inp.files[0].name:'Atual');x.textContent=l.classList.contains('fora')?'↩':'🗑'}});
+    x.onclick=()=>{l.classList.toggle('fora');sm.textContent=l.classList.contains('fora')?'Vai sair do post':(inp.files[0]?'Nova: '+inp.files[0].name:'Atual');x.textContent=l.classList.contains('fora')?'↩':'🗑';renum()}});
 }
 // ---- Marcar pontos na imagem do post (pedido de ajuste): toque na imagem para pôr um número e escreva o que mudar
 const obsSemMarcas=o=>String(o||'').split('\n').filter(l=>!/^📍/.test(l)).join('\n').replace(/^Marcações na imagem$/,'').trim();
@@ -2650,16 +2667,27 @@ function checarContrato(f,html){const ex=f.querySelector('.lim');if(!html){if(ex
   if(ex&&ex.querySelector('input').checked)return;
   if(ex)ex.outerHTML=html;else f.querySelector('.am-b').insertAdjacentHTML('beforeend',html);
   f.querySelector('.lim').scrollIntoView({behavior:'smooth',block:'nearest'});throw new Error('Passa do limite do contrato. Marque a confirmação para continuar.')}
+// Ordem do carrossel: mostra as imagens numeradas na ordem em que vão sair (1 = capa) e deixa mudar com ◀ ▶.
+// Começa pela ordem do nome do arquivo (1, 2, 3… ou a, b, c), que é como o designer exporta; o celular/computador às vezes entrega fora de ordem.
+const ordNome=new Intl.Collator('pt',{numeric:true,sensitivity:'base'});
+function faixaOrdem(inp,box){let L=[];
+  const pintar=()=>{box.innerHTML=L.length?(L.length>1?'<p class="ord-dica">É nessa ordem que o post vai sair: o <b>1</b> é a capa. Use ◀ ▶ para mudar.</p>':'')+'<div class="ord">'+L.map((x,i)=>'<div class="ord-i'+(i===0&&L.length>1?' cap':'')+'">'+(x.v?'<div class="ord-m ord-v">🎬</div>':'<img class="ord-m" src="'+x.u+'" alt="">')+'<span class="ord-n">'+(i+1)+'</span><span class="ord-c">'+(i===0&&L.length>1?'capa':escH(x.f.name))+'</span>'+
+      '<div class="ord-bs"><button type="button" data-a="e" data-i="'+i+'"'+(i?'':' disabled')+' aria-label="Mais para a frente">◀</button><button type="button" class="ord-x" data-a="x" data-i="'+i+'" aria-label="Tirar">✕</button><button type="button" data-a="d" data-i="'+i+'"'+(i<L.length-1?'':' disabled')+' aria-label="Mais para trás">▶</button></div></div>').join('')+'</div>':'';
+    box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,a=b.dataset.a;if(a==='x'){URL.revokeObjectURL(L[i].u);L.splice(i,1)}else{const j=a==='e'?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}pintar()});
+    const sp=inp.parentNode.querySelector('.am-drop');if(sp)sp.textContent=L.length?L.length+(L.length>1?' arquivos · toque para adicionar mais':' arquivo · toque para adicionar mais'):'Toque para escolher (pode escolher vários)'};
+  inp.addEventListener('change',()=>{const novos=[...inp.files].filter(f=>!L.some(x=>x.f.name===f.name&&x.f.size===f.size)).sort((a,b)=>ordNome.compare(a.name,b.name));
+    novos.forEach(f=>L.push({f:f,v:/^video/.test(f.type),u:URL.createObjectURL(f)}));inp.value='';pintar()});
+  pintar();return ()=>L.map(x=>x.f)}
 function formPost(g,dataPre){
   const hj=new Date();const iso=dataPre||new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   modal('Novo post · '+escH(g.marca&&g.marca.nome||g.evento),'<div class="am-2">'+campo('data','Data da publicação','date',' required value="'+iso+'"')+campo('hora','Horário que vai sair','time',' value="'+escH(g.horaPadrao||'18:00')+'"')+'</div><label>Tipo<select name="tipo"><option value="">Automático</option><option>Reels</option><option>Carrossel</option><option>Post</option><option>Stories</option></select></label>'+
-    campo('titulo','Título (ex.: Promo Black Friday)','text',' required')+'<label>Legenda (opcional)<textarea name="legenda" rows="5"></textarea></label>'+arqCampo('arqs','Imagem, vídeo ou fotos do carrossel (na ordem)',true),
-  async(f,st)=>{const d=Object.fromEntries(new FormData(f));if(!f.arqs.files.length)throw new Error('Escolha a arte ou o vídeo do post.');
-    checarContrato(f,excedeContrato(g,d.data,d.tipo||(f.arqs.files.length>1?'Carrossel':/^video/.test(f.arqs.files[0].type)?'Reels':'Post')));
+    campo('titulo','Título (ex.: Promo Black Friday)','text',' required')+'<label>Legenda (opcional)<textarea name="legenda" rows="5"></textarea></label>'+arqCampo('arqs','Imagem, vídeo ou fotos do carrossel',true)+'<div id="ordBox"></div>',
+  async(f,st)=>{const d=Object.fromEntries(new FormData(f));const escolhidos=ordemArqs();if(!escolhidos.length)throw new Error('Escolha a arte ou o vídeo do post.');
+    checarContrato(f,excedeContrato(g,d.data,d.tipo||(escolhidos.length>1?'Carrossel':/^video/.test(escolhidos[0].type)?'Reels':'Post')));
     const [a,m,dd]=d.data.split('-');let tit=d.titulo.trim().replace(/[\\/:*?"<>|#]/g,'-');
     if(d.tipo==='Stories'&&!/\bstor(y|ies)\b/i.test(tit))tit='Stories '+tit;if(d.tipo==='Reels'&&!/reel/i.test(tit))tit='Reels '+tit;
     const base=dd+'-'+m+'-'+a+' '+tit;const pasta=g.pastaId;
-    const arqsSel=[...f.arqs.files];const idsUp=await subir(pasta,f.arqs.files,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
+    const arqsSel=escolhidos;const idsUp=await subir(pasta,escolhidos,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
     st('✓ Arquivo no Drive. Salvando legenda e horário…');
     // legenda e horário ao mesmo tempo (horário: mesma chave que o site usa para o post, data|título)
     const k=d.data+'|'+(tit.replace(/[\s_-]*\(?\d{1,2}\)?$/,'').trim()||'Post').toLowerCase();
@@ -2673,6 +2701,7 @@ function formPost(g,dataPre){
       g.posts.sort((x,y)=>(x.data||'9999').localeCompare(y.data||'9999'));gsMes=a+'-'+m;pintarGestao(g)}}catch(e){console.warn(e)}
     gsMes=a+'-'+m;toast('✓ Post adicionado'+(d.hora?' · sai às '+d.hora:'')+' · atualizando o calendário…');
     setTimeout(()=>admRecarregar().catch(e=>toast('O post foi adicionado. Atualize a página para ver.')),0)},'Adicionar post');
+  const fm=$('admModal').querySelector('form');const ordemArqs=faixaOrdem(fm.arqs,fm.querySelector('#ordBox'));
 }
 function formProximo(ed){
   const v=k=>ed&&ed[k]?' value="'+escH(ed[k])+'"':'';
