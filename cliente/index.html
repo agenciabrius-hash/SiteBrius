@@ -656,6 +656,9 @@ body.pt-serv #gAbas,body.pt-serv #gConteudo,body.pt-serv #gAcoes,body.pt-serv #g
 .lb-t{display:grid;gap:8px;margin:0 0 12px}.lb-t label{display:flex!important;gap:10px;align-items:flex-start;border:1px solid #3a352f;border-radius:12px;padding:10px 12px;cursor:pointer}.lb-t input{width:18px!important;height:18px;flex:none;margin:3px 0 0;padding:0;accent-color:var(--gold)}.lb-t span{flex:1}.lb-t b{display:block;font-size:14.5px}.lb-t small{color:var(--muted-d);font-size:12.5px}.lb-t label:has(input:checked){border-color:var(--gold)}.lb-t label:has(input:disabled){opacity:.5}
 .lb-zap{width:100%;margin:4px 0 0}
 .pc-adm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-adm2 button{background:none;border:1px solid #3a352f;border-radius:999px;padding:9px;color:var(--muted-d);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.cap-b{border:1px solid #3a352f;border-radius:14px;padding:12px;margin:0 0 12px;background:#1a1714}.cap-b h5{margin:0 0 4px;font-size:14px}.cap-tabs{display:flex;gap:6px;margin:8px 0}.cap-tabs button{flex:1;padding:8px;border:1px solid #4a443c;border-radius:10px;background:none;color:inherit;font:600 13px var(--body);cursor:pointer}.cap-tabs button.on{border-color:var(--gold);background:rgba(201,169,110,.12)}
+.cap-v{width:100%;max-height:340px;border-radius:10px;background:#000;display:block}.cap-r{width:100%;margin:10px 0 4px;accent-color:var(--gold)}.cap-t{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-d)}
+.cap-ok{display:flex;gap:10px;align-items:center;margin-top:8px}.cap-ok img{width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:2px solid var(--gold)}
 .tp-l{font-size:13px;font-weight:600;margin:2px 0 6px}.tp-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}@media (max-width:520px){.tp-ch{grid-template-columns:1fr 1fr}}
 .tp-o{position:relative;margin:0;cursor:pointer}.tp-o input{position:absolute;opacity:0;width:1px;height:1px}.tp-o span{display:block;border:1px solid #4a443c;border-radius:12px;padding:10px;text-align:center}.tp-o b{display:block;font-size:14px}.tp-o small{display:block;font-size:11.5px;color:var(--muted-d);margin-top:2px}
 .tp-o input:checked+span{border-color:var(--gold);background:rgba(201,169,110,.12);box-shadow:0 0 0 1px var(--gold) inset}.tp-o input:focus-visible+span{outline:2px solid var(--gold-soft)}
@@ -1817,7 +1820,7 @@ function cartao(g,p,n){
   const st=ST[p.status]||ST.Aguardando;let dt='Sem data';
   if(p.data){const [a,m,d]=p.data.split('-').map(Number);dt=SEMS[new Date(a,m-1,d).getDay()]+', '+d+' de '+MESES[m-1]}
   const v=p.arquivos.length;
-  c.innerHTML='<div class="pc-m"><div class="tr">'+p.arquivos.map((a,i)=>'<button data-i="'+i+'" aria-label="Ver '+(a.t==='video'?'vídeo':'imagem')+' '+(i+1)+'"><img src="'+thumb(a.id)+'" alt="" loading="lazy">'+(a.t==='video'?'<span class="play">▶</span>':'')+'</button>').join('')+'</div>'+
+  c.innerHTML='<div class="pc-m"><div class="tr">'+p.arquivos.map((a,i)=>'<button data-i="'+i+'" aria-label="Ver '+(a.t==='video'?'vídeo':'imagem')+' '+(i+1)+'"><img src="'+thumb(a.t==='video'&&p.capa?p.capa.id:a.id)+'" alt="" loading="lazy">'+(a.t==='video'?'<span class="play">▶</span>':'')+'</button>').join('')+'</div>'+
     (v>1?'<button class="seta p" aria-label="Anterior">‹</button><button class="seta n" aria-label="Próxima">›</button><div class="pts">'+p.arquivos.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+
     '<span class="tp">'+escH(p.tipo)+(v>1?' · '+v:'')+'</span><span class="st" style="background:'+st.cor+'">'+(g.leitura&&st.r==='Aguardando você'?'Aguardando cliente':st.r)+'</span></div>'+
     '<div class="pc-b"><div class="pc-d">'+escH(dt)+(p.data&&!p.pub&&!igagPub(g,p)&&(p.igag||p.hora||g.horaPadrao)?' <span class="pc-h">· 🕒 sai às '+escH(p.igag?p.igag.h:(p.hora||g.horaPadrao))+'</span>':'')+'</div><h3>'+escH(p.titulo)+'</h3>'+
@@ -2705,10 +2708,29 @@ function faixaOrdem(inp,box,maxDe){let L=[];maxDe=maxDe||(()=>99);
     const mx=maxDe();if(mx===1){L.forEach(x=>URL.revokeObjectURL(x.u));L=[]}
     novos.slice(0,mx===1?1:99).forEach(f=>L.push({f:f,v:/^video/.test(f.type),u:URL.createObjectURL(f)}));inp.value='';pintar()});
   pintar();const r=()=>L.map(x=>x.f);r.limpar=()=>{L.forEach(x=>URL.revokeObjectURL(x.u));L=[];pintar()};r.pintar=pintar;return r}
+// Capa do Reels: escolher um frame do vídeo (arrastando) ou uma imagem da galeria. Vira um JPG enviado junto com o vídeo.
+function blocoCapa(box,videoDe){let capa=null,modo='frame',vidAtual=null,url='',posR=0;
+  const fim=()=>{if(url){URL.revokeObjectURL(url);url=''}};
+  const pintar=()=>{const v=videoDe();if(!v){box.innerHTML='';fim();vidAtual=null;capa=null;return}
+    if(v!==vidAtual){fim();vidAtual=v;capa=null;posR=0;url=URL.createObjectURL(v)}
+    box.innerHTML='<div class="cap-b"><h5>🖼️ Capa do Reels <small style="font-weight:400;color:var(--muted-d)">(opcional)</small></h5><div class="cap-tabs"><button type="button" data-m="frame" class="'+(modo==='frame'?'on':'')+'">🎞️ Um frame do vídeo</button><button type="button" data-m="gal" class="'+(modo==='gal'?'on':'')+'">📷 Imagem da galeria</button></div>'+
+      (modo==='frame'?'<video class="cap-v" src="'+url+'" muted playsinline preload="auto"></video><input type="range" class="cap-r" min="0" max="1000" value="'+posR+'" aria-label="Arraste até o frame da capa"><div class="cap-t"><span>Arraste até o frame que vai ser a capa</span><b data-tt>0:00</b></div><button type="button" class="btn sec" data-usa style="margin-top:8px">✓ Usar este frame como capa</button>'
+        :'<label class="am-arq"><span>Escolha a imagem da capa</span><input type="file" accept="image/*" data-gal><span class="am-drop">Toque para escolher</span></label>')+
+      (capa?'<div class="cap-ok"><img src="'+URL.createObjectURL(capa)+'" alt="Capa escolhida"><span>✓ Capa escolhida. Vai junto com o vídeo.<br><button type="button" class="btn sec" data-tira style="width:auto;padding:5px 10px;font-size:12px;margin-top:6px">Tirar a capa</button></span></div>':'<p class="ord-dica" style="margin:8px 0 0">Sem capa, o Instagram usa o primeiro frame do vídeo.</p>')+'</div>';
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{modo=b.dataset.m;pintar()});
+    const tb=box.querySelector('[data-tira]');if(tb)tb.onclick=()=>{capa=null;pintar()};
+    const gi=box.querySelector('[data-gal]');if(gi)gi.onchange=()=>{const f=gi.files[0];if(f){capa=new File([f],'capa'+(f.name.match(/\.[^.]+$/)||['.jpg'])[0].toLowerCase(),{type:f.type||'image/jpeg'});pintar();toast('✓ Capa escolhida')}};
+    const vid=box.querySelector('video');if(vid){const r=box.querySelector('.cap-r'),tt=box.querySelector('[data-tt]');const mm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+      const ir=()=>{posR=+r.value;const du=vid.duration;if(du&&isFinite(du))vid.currentTime=Math.max(0,Math.min(du-0.05,du*(+r.value/1000)));tt.textContent=mm(vid.currentTime||0)};
+      r.oninput=ir;vid.onloadeddata=()=>{const du=vid.duration;if(du&&isFinite(du)){if(posR)ir();else vid.currentTime=Math.min(0.1,du/2)}};vid.onerror=()=>{box.querySelector('.cap-t span').textContent='Este navegador não consegue mostrar esse vídeo. Use “Imagem da galeria”.'};
+      box.querySelector('[data-usa]').onclick=()=>{if(!vid.videoWidth){toast('O vídeo ainda está carregando. Tente de novo em um segundo.');return}
+        const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;c.getContext('2d').drawImage(vid,0,0,c.width,c.height);
+        c.toBlob(b=>{if(!b){toast('Não deu para pegar esse frame. Use “Imagem da galeria”.');return}capa=new File([b],'capa.jpg',{type:'image/jpeg'});pintar();toast('✓ Frame escolhido como capa')},'image/jpeg',0.92)}}};
+  return {pintar:pintar,get:()=>capa}}
 function formPost(g,dataPre){
   const hj=new Date();const iso=dataPre||new Date(hj.getTime()-hj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   modal('Novo post · '+escH(g.marca&&g.marca.nome||g.evento),'<div class="am-2">'+campo('data','Data da publicação','date',' required value="'+iso+'"')+campo('hora','Horário que vai sair','time',' value="'+escH(g.horaPadrao||'18:00')+'"')+'</div><div class="tp-l">Que tipo de conteúdo é?</div><div class="tp-ch" role="radiogroup">'+[['Reels','🎬','1 vídeo'],['Carrossel','🖼️','várias imagens'],['Post','📷','1 imagem'],['Stories','⏱️','1 ou mais']].map(t=>'<label class="tp-o"><input type="radio" name="tipo" value="'+t[0]+'" required><span><b>'+t[1]+' '+t[0]+'</b><small>'+t[2]+'</small></span></label>').join('')+'</div>'+
-    campo('titulo','Título (ex.: Promo Black Friday)','text',' required')+'<label>Legenda (opcional)<textarea name="legenda" rows="5"></textarea></label>'+arqCampo('arqs','Imagem, vídeo ou fotos do carrossel',true)+'<div id="ordBox"></div>',
+    campo('titulo','Título (ex.: Promo Black Friday)','text',' required')+'<label>Legenda (opcional)<textarea name="legenda" rows="5"></textarea></label>'+arqCampo('arqs','Imagem, vídeo ou fotos do carrossel',true)+'<div id="ordBox"></div><div id="capBox"></div>',
   async(f,st)=>{const d=Object.fromEntries(new FormData(f));const escolhidos=ordemArqs();
     if(!d.tipo)throw new Error('Escolha se é Reels, Carrossel, Post ou Stories.');
     if(!escolhidos.length)throw new Error(d.tipo==='Reels'?'Escolha o vídeo do Reels.':'Escolha a arte ou o vídeo do post.');
@@ -2723,6 +2745,7 @@ function formPost(g,dataPre){
     const [a,m,dd]=d.data.split('-');let tit=d.titulo.trim().replace(/[\\/:*?"<>|#]/g,'-');
     if(d.tipo==='Stories'&&!/\bstor(y|ies)\b/i.test(tit))tit='Stories '+tit;if(d.tipo==='Reels'&&!/reel/i.test(tit))tit='Reels '+tit;
     const base=dd+'-'+m+'-'+a+' '+tit;const pasta=g.pastaId;
+    if(d.tipo==='Reels'&&capaReels.get())escolhidos.push(capaReels.get()); // a imagem junto do vídeo vira a capa
     const arqsSel=escolhidos;const idsUp=await subir(pasta,escolhidos,(fl,i,n)=>base+(n>1?' '+(i+1):'')+ext(fl),st);
     st('✓ Arquivo no Drive. Salvando legenda e horário…');
     // legenda e horário ao mesmo tempo (horário: mesma chave que o site usa para o post, data|título)
@@ -2743,7 +2766,9 @@ function formPost(g,dataPre){
   const ajustar=()=>{const t=tipoSel();lab.classList.toggle('desl',!t);fm.arqs.multiple=t==='Carrossel'||t==='Stories';fm.arqs.accept=t==='Reels'?'video/*':t==='Post'?'image/*':'image/*,video/*';
     rot.textContent=!t?'Escolha o tipo acima primeiro':t==='Reels'?'O vídeo do Reels (1 vídeo)':t==='Post'?'A imagem do post (1 imagem)':t==='Carrossel'?'As imagens/vídeos do carrossel (2 a 10)':'Imagens ou vídeos dos stories';
     const at=ordemArqs();if((t==='Reels'||t==='Post')&&at.length>1)ordemArqs.limpar();else if(t==='Reels'&&at.some(x=>!/^video/.test(x.type)))ordemArqs.limpar();else if(t==='Post'&&at.some(x=>/^video/.test(x.type)))ordemArqs.limpar();else ordemArqs.pintar()};
-  fm.querySelectorAll('input[name=tipo]').forEach(r=>r.onchange=ajustar);ajustar();
+  fm.querySelectorAll('input[name=tipo]').forEach(r=>r.onchange=()=>{ajustar();capaReels.pintar()});ajustar();
+  fm.arqs.addEventListener('change',()=>setTimeout(()=>capaReels.pintar(),0));
+  const capaReels=blocoCapa(fm.querySelector('#capBox'),()=>tipoSel()==='Reels'?ordemArqs().find(x=>/^video/.test(x.type)):null);
 }
 function formProximo(ed){
   const v=k=>ed&&ed[k]?' value="'+escH(ed[k])+'"':'';
