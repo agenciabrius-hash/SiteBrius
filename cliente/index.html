@@ -1758,7 +1758,7 @@ function editarPost(g,p){
   const linhas=p.arquivos.map((a,i)=>'<div class="ep-l" data-i="'+i+'">'+(varios?'<div class="ep-o"><button type="button" data-m="-1" aria-label="Subir">▲</button><button type="button" data-m="1" aria-label="Descer">▼</button></div>':'')+'<img src="'+thumb(a.id).replace('w600','w200')+'" alt=""><span class="ep-t"><b data-tp="'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+'">'+(a.t==='video'?'🎬 Vídeo':'🖼️ Imagem')+(varios?' '+(i+1):'')+'</b><small>Atual</small></span>'+
     '<label class="ep-b">🔁 Trocar<input type="file" accept="image/*,video/*" class="ep-in"></label><button type="button" class="ep-b ep-x">🗑</button></div>').join('');
   const f=modal('✏️ Editar post',itensConf([p])+(p.status==='Refazer'&&p.obs?'<div class="pc-obs" style="margin:0 0 12px"><b>O que o cliente pediu:</b><br>'+escH(p.obs).replace(/\n/g,'<br>')+(p.marcas&&p.marcas.length?'<button type="button" class="mk-ver" id="epMk">📍 Ver as marcações na imagem</button>':'')+'</div>':'')+
-    (varios?'<p class="ord-dica">A ordem aqui é a ordem do carrossel: a <b>1</b> é a capa. Use ▲ ▼ para mudar.</p>':'')+'<div class="ep">'+linhas+'</div>'+(p.tipo==='Reels'||p.tipo==='Post'?'':arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true))+
+    (varios?'<p class="ord-dica">A ordem aqui é a ordem do carrossel: a <b>1</b> é a capa. Use ▲ ▼ para mudar.</p>':'')+'<div class="ep">'+linhas+'</div>'+(p.tipo==='Reels'||p.tipo==='Post'?'':arqCampo('mais','➕ Adicionar imagem ou vídeo (vai para o final do carrossel)',true))+(p.tipo==='Reels'?'<div class="cap-b"><h5>🖼️ Capa do Reels</h5>'+(p.capa?'<div class="cap-ok"><img src="'+thumb(p.capa.id).replace('w600','w200')+'" alt="Capa atual"><span>Capa atual<br><label style="font-size:12px"><input type="checkbox" name="semcapa"> tirar a capa</label></span></div>':'<p class="ord-dica" style="margin:0 0 6px">Sem capa: o Instagram usa o primeiro frame do vídeo.</p>')+arqCampo('capa',p.capa?'Trocar a capa (imagem da galeria)':'Colocar uma capa (imagem da galeria)',false,'image/*')+'<p class="ord-dica" style="margin:6px 0 0">Para pegar um frame do vídeo, use “+ Adicionar post”: lá o vídeo está no seu aparelho e dá para arrastar até o frame.</p></div>':'')+
     '<label>Legenda<textarea name="leg" rows="6" maxlength="2200">'+escH(p.legenda||'')+'</textarea></label>'+
     (g.propria?'':'<label class="ep-av"><input type="checkbox" name="avisar" checked> Avisar o cliente por e-mail que o post foi atualizado</label>')+'<p class="am-dica">Depois de salvar, o post aparece para o cliente como <b>Nova versão</b>'+(p.status==='Aprovado'?' (mesmo já aprovado, ele precisa aprovar de novo)':'')+'. Os arquivos antigos vão para a lixeira do Drive (dá para recuperar por 30 dias).</p>',
     async(f,st)=>{
@@ -1766,7 +1766,9 @@ function editarPost(g,p){
       f.querySelectorAll('.ep-l').forEach(l=>{const i=+l.dataset.i,inp=l.querySelector('input');if(l.classList.contains('fora'))tirar.push(p.arquivos[i].id);else{ordemI.push(i);if(inp.files[0])troca[i]=inp.files[0]}});
       const mudouOrdem=ordemI.some((x,k)=>k>0&&x<ordemI[k-1]);
       const mais=[...(f.mais?f.mais.files:[])].sort((a,b)=>ordNome.compare(a.name,b.name)),leg=f.leg.value,mudouLeg=leg.trim()!==(p.legenda||'').trim();
-      if(!Object.keys(troca).length&&!tirar.length&&!mais.length&&!mudouLeg&&!mudouOrdem)throw new Error('Nada foi alterado.');
+      const capaNova=f.capa&&f.capa.files[0],semCapa=!!(f.semcapa&&f.semcapa.checked);
+      if(!Object.keys(troca).length&&!tirar.length&&!mais.length&&!mudouLeg&&!mudouOrdem&&!capaNova&&!semCapa)throw new Error('Nada foi alterado.');
+      if(p.capa&&(capaNova||semCapa))tirar.push(p.capa.id);
       if(tirar.length===p.arquivos.length&&!mais.length)throw new Error('O post precisa ficar com pelo menos uma imagem ou vídeo.');
       if(p.arquivos.some(a=>!a.pp))throw new Error('Atualize a página (o painel ainda está com a versão antiga) e tente de novo.');
       let n=0;const tot=Object.keys(troca).length+mais.length;const prog=t=>st&&st(t);
@@ -1776,6 +1778,8 @@ function editarPost(g,p){
       if(mais.length){const ult=p.arquivos[p.arquivos.length-1],b=baseDe(ult.n),m=b.match(/^(.*?)(\d{1,2})(\)?)$/);let prox=m?+m[2]+1:2;
         for(const fl of mais){n++;const nome=(m?m[1]+(prox++)+m[3]:b+' '+(prox++))+ext(fl);
           const r=await subir(ult.pp,[fl],()=>nome,t=>prog('Enviando '+n+' de '+tot+'… '+t.replace(/^Enviando 1 de 1… /,'')));idsMais.push(r[0])}}
+      if(capaNova){const vd=p.arquivos.find(a=>a.t==='video')||p.arquivos[0],bb=baseDe(vd.n).replace(/[\s_-]*\(?\d{1,2}\)?$/,'');prog('Enviando a capa…');
+        await subir(vd.pp,[capaNova],()=>bb+' 2'+ext(capaNova),t=>prog('Enviando a capa… '+t.replace(/^Enviando 1 de 1… /,'')))}
       prog('Salvando…');
       // ordem final do carrossel (o servidor renumera os arquivos 1, 2, 3… nessa ordem)
       const ordem=ordemI.map(i=>idNovo[i]||p.arquivos[i].id).concat(idsMais).filter(Boolean);
@@ -2699,6 +2703,7 @@ function checarContrato(f,html){const ex=f.querySelector('.lim');if(!html){if(ex
 // Ordem do carrossel: mostra as imagens numeradas na ordem em que vão sair (1 = capa) e deixa mudar com ◀ ▶.
 // Começa pela ordem do nome do arquivo (1, 2, 3… ou a, b, c), que é como o designer exporta; o celular/computador às vezes entrega fora de ordem.
 const ordNome=new Intl.Collator('pt',{numeric:true,sensitivity:'base'});
+const ehVid=f=>/^video/.test(f.type||'')||/\.(mp4|mov|m4v|webm|avi|mkv|3gp|hevc)$/i.test(f.name||'');
 function faixaOrdem(inp,box,maxDe){let L=[];maxDe=maxDe||(()=>99);
   const pintar=()=>{box.innerHTML=L.length?(L.length>1?'<p class="ord-dica">É nessa ordem que o post vai sair: o <b>1</b> é a capa. Use ◀ ▶ para mudar.</p>':'')+'<div class="ord">'+L.map((x,i)=>'<div class="ord-i'+(i===0&&L.length>1?' cap':'')+'">'+(x.v?'<div class="ord-m ord-v">🎬</div>':'<img class="ord-m" src="'+x.u+'" alt="">')+'<span class="ord-n">'+(i+1)+'</span><span class="ord-c">'+(i===0&&L.length>1?'capa':escH(x.f.name))+'</span>'+
       '<div class="ord-bs"><button type="button" data-a="e" data-i="'+i+'"'+(i?'':' disabled')+' aria-label="Mais para a frente">◀</button><button type="button" class="ord-x" data-a="x" data-i="'+i+'" aria-label="Tirar">✕</button><button type="button" data-a="d" data-i="'+i+'"'+(i<L.length-1?'':' disabled')+' aria-label="Mais para trás">▶</button></div></div>').join('')+'</div>':'';
@@ -2706,7 +2711,7 @@ function faixaOrdem(inp,box,maxDe){let L=[];maxDe=maxDe||(()=>99);
     const sp=inp.parentNode.querySelector('.am-drop');if(sp)sp.textContent=L.length?L.length+(L.length>1?' arquivos · toque para adicionar mais':(inp.multiple?' arquivo · toque para adicionar mais':' arquivo · toque para trocar')):'Toque para escolher'+(inp.multiple?' (pode escolher vários)':'')};
   inp.addEventListener('change',()=>{const novos=[...inp.files].filter(f=>!L.some(x=>x.f.name===f.name&&x.f.size===f.size)).sort((a,b)=>ordNome.compare(a.name,b.name));
     const mx=maxDe();if(mx===1){L.forEach(x=>URL.revokeObjectURL(x.u));L=[]}
-    novos.slice(0,mx===1?1:99).forEach(f=>L.push({f:f,v:/^video/.test(f.type),u:URL.createObjectURL(f)}));inp.value='';pintar()});
+    novos.slice(0,mx===1?1:99).forEach(f=>L.push({f:f,v:ehVid(f),u:URL.createObjectURL(f)}));inp.value='';pintar()});
   pintar();const r=()=>L.map(x=>x.f);r.limpar=()=>{L.forEach(x=>URL.revokeObjectURL(x.u));L=[];pintar()};r.pintar=pintar;return r}
 // Capa do Reels: escolher um frame do vídeo (arrastando) ou uma imagem da galeria. Vira um JPG enviado junto com o vídeo.
 function blocoCapa(box,videoDe){let capa=null,modo='frame',vidAtual=null,url='',posR=0;
@@ -2734,7 +2739,7 @@ function formPost(g,dataPre){
   async(f,st)=>{const d=Object.fromEntries(new FormData(f));const escolhidos=ordemArqs();
     if(!d.tipo)throw new Error('Escolha se é Reels, Carrossel, Post ou Stories.');
     if(!escolhidos.length)throw new Error(d.tipo==='Reels'?'Escolha o vídeo do Reels.':'Escolha a arte ou o vídeo do post.');
-    const nv=escolhidos.filter(x=>/^video/.test(x.type)).length;
+    const nv=escolhidos.filter(ehVid).length;
     if(d.tipo==='Reels'&&(escolhidos.length!==1||nv!==1))throw new Error('Reels é 1 vídeo só. Se são vários Reels, adicione um de cada vez (cada um com seu título).');
     if(d.tipo==='Post'&&escolhidos.length!==1)throw new Error('Post é 1 imagem só. Para várias imagens, escolha Carrossel.');
     if(d.tipo==='Carrossel'&&escolhidos.length<2)throw new Error('Carrossel precisa de pelo menos 2 imagens ou vídeos. Se é só uma, escolha Post (imagem) ou Reels (vídeo).');
@@ -2765,10 +2770,10 @@ function formPost(g,dataPre){
   const lab=fm.arqs.closest('.am-arq'),rot=lab.firstChild;
   const ajustar=()=>{const t=tipoSel();lab.classList.toggle('desl',!t);fm.arqs.multiple=t==='Carrossel'||t==='Stories';fm.arqs.accept=t==='Reels'?'video/*':t==='Post'?'image/*':'image/*,video/*';
     rot.textContent=!t?'Escolha o tipo acima primeiro':t==='Reels'?'O vídeo do Reels (1 vídeo)':t==='Post'?'A imagem do post (1 imagem)':t==='Carrossel'?'As imagens/vídeos do carrossel (2 a 10)':'Imagens ou vídeos dos stories';
-    const at=ordemArqs();if((t==='Reels'||t==='Post')&&at.length>1)ordemArqs.limpar();else if(t==='Reels'&&at.some(x=>!/^video/.test(x.type)))ordemArqs.limpar();else if(t==='Post'&&at.some(x=>/^video/.test(x.type)))ordemArqs.limpar();else ordemArqs.pintar()};
+    const at=ordemArqs();if((t==='Reels'||t==='Post')&&at.length>1)ordemArqs.limpar();else if(t==='Reels'&&at.some(x=>!ehVid(x)))ordemArqs.limpar();else if(t==='Post'&&at.some(ehVid))ordemArqs.limpar();else ordemArqs.pintar()};
   fm.querySelectorAll('input[name=tipo]').forEach(r=>r.onchange=()=>{ajustar();capaReels.pintar()});ajustar();
   fm.arqs.addEventListener('change',()=>setTimeout(()=>capaReels.pintar(),0));
-  const capaReels=blocoCapa(fm.querySelector('#capBox'),()=>tipoSel()==='Reels'?ordemArqs().find(x=>/^video/.test(x.type)):null);
+  const capaReels=blocoCapa(fm.querySelector('#capBox'),()=>tipoSel()==='Reels'?ordemArqs().find(ehVid):null);
 }
 function formProximo(ed){
   const v=k=>ed&&ed[k]?' value="'+escH(ed[k])+'"':'';
