@@ -867,6 +867,34 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .fa-mix{margin-top:14px}.fa-bar{display:flex;height:12px;border-radius:12px;overflow:hidden;gap:2px;background:#2a2521}.fa-bar i{display:block;height:100%}
 .fa-mix ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.fa-mix li{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#1c1916;border:1px solid #2c2722;font-size:12.5px;color:var(--muted-d)}
 .fa-mix li i{width:9px;height:9px;border-radius:50%}.fa-mix li b{color:var(--bone)}.fa-mix li small{font-weight:700;color:var(--gold-soft)}
+
+/* relatórios da agência */
+.rx-top{display:grid;grid-template-columns:minmax(280px,1fr) 2fr;gap:12px;margin:14px 0 16px}@media(max-width:900px){.rx-top{grid-template-columns:1fr}}
+.rx-hero{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:22px;background:radial-gradient(120% 120% at 0% 0%,rgba(230,211,174,.18),transparent 60%),linear-gradient(160deg,#211d19,#161412);border:1px solid rgba(230,211,174,.22)}
+.rx-hero small{display:block;font:800 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}.rx-hero b{display:block;font:600 30px/1.1 var(--serif,Georgia);margin-top:6px}.rx-hero span{font-size:12.5px;color:var(--muted-d)}
+.rx-ks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:640px){.rx-ks{grid-template-columns:repeat(3,1fr)}}
+.rx-k{padding:14px 12px;border-radius:18px;background:linear-gradient(160deg,#211e1a,#181613);border:1px solid #2f2b26;display:grid;gap:2px;align-content:start}
+.rx-ki{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:14px;margin-bottom:6px}
+.rx-k b{font:600 28px/1 var(--serif,Georgia)}.rx-k small{font-size:11.5px;color:var(--muted-d)}
+.rx-k.ok .rx-ki{background:rgba(127,196,154,.16);color:#9ad7b1}.rx-k.rf .rx-ki{background:rgba(240,162,143,.16);color:#f3b3a3}.rx-k.pd .rx-ki{background:rgba(230,211,174,.16)}
+.rx-ring{flex:none}.rx-tr{fill:none;stroke:#2c2722;stroke-width:9}.rx-v{fill:none;stroke:url(#rxG);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray 1s}.rx-tx{fill:var(--bone);font:600 20px var(--serif,Georgia);text-anchor:middle}
+.rx-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.rx-c{position:relative;border-radius:24px;padding:18px;background:linear-gradient(170deg,#1f1c18,#151311);border:1px solid #2f2b26;display:grid;gap:14px;overflow:hidden;animation:gsEntra .5s both}
+.rx-c::before{content:'';position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(230,211,174,.1),transparent 70%);pointer-events:none}
+.rx-c.vz{opacity:.65}
+.rx-c header{display:flex;align-items:center;gap:12px;position:relative}
+.rx-av{flex:none;width:58px;height:58px;border-radius:50%;padding:2.5px;background:#3a352f;display:grid;place-items:center}.rx-av.st{background:conic-gradient(from 200deg,#f3e4c4,#c9a96e,#e6a08f,#d4b37a,#f3e4c4)}
+.rx-av>span{width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #1b1815;overflow:hidden;display:grid;place-items:center;color:#141110;font:600 20px var(--serif)}.rx-av img{width:100%;height:100%;object-fit:cover}
+.rx-nm{flex:1;min-width:0}.rx-nm b{display:block;font:500 19px/1.2 var(--serif,Georgia)}.rx-nm small{font-size:12.5px;color:var(--muted-d)}
+.rx-m{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;position:relative}
+.rx-mi{padding:12px;border-radius:16px;background:#1c1916;border:1px solid #2a2622;display:grid;align-content:start;gap:2px}.rx-mi small{font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}
+.rx-mi b{font:600 22px/1.1 var(--serif,Georgia)}.rx-mi.big b{font-size:26px}.rx-mi em{font:700 11.5px var(--body);font-style:normal}.rx-mi em.up{color:#9ad7b1}.rx-mi em.dn{color:#f3b3a3}
+.rx-sp{width:100%;height:30px;margin-top:4px}.rx-spa{fill:rgba(230,211,174,.14)}.rx-spl{fill:none;stroke:var(--gold-soft);stroke-width:2;vector-effect:non-scaling-stroke}.rx-spp{fill:#f3e4c4}
+.rx-ap{display:flex;align-items:center;gap:14px}.rx-ap .rx-tx{font-size:16px}
+.rx-st{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rx-st span{padding:9px 6px;border-radius:12px;background:#1c1916;text-align:center;font-size:11px;color:var(--muted-d)}.rx-st b{display:block;font:600 20px var(--serif,Georgia);color:var(--bone)}
+.rx-st .ok b{color:#9ad7b1}.rx-st .rf b{color:#f3b3a3}.rx-st .pd b{color:var(--gold-soft)}
+.rx-tp{display:flex;flex-wrap:wrap;gap:6px}.rx-tp span{padding:6px 11px;border-radius:999px;background:#24201c;border:1px solid #332d27;font-size:12.5px}
+.rx-c .ra-pg{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3206,6 +3234,27 @@ async function chamarSemId(g,b){toast('Use a planilha (Status = Enviar acesso) p
 
 // ---- Agência: relatórios de cada mês de cada cliente
 let relMes=null;
+// ---- Relatórios (agência): cartões no estilo Instagram
+const RX_TIPO={Reels:'🎬',Reel:'🎬',Carrossel:'🖼️',Post:'📷',Stories:'⭕'};
+function rxAnel(pct,tam,txt){const r=tam/2-6,C=2*Math.PI*r;return '<svg class="rx-ring" width="'+tam+'" height="'+tam+'" viewBox="0 0 '+tam+' '+tam+'" aria-label="'+pct+'% aprovado"><defs><linearGradient id="rxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e4c4"/><stop offset="1" stop-color="#a8875a"/></linearGradient></defs><circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" class="rx-tr"/><circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" class="rx-v"'+(pct?'':' style="display:none"')+' stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+tam/2+' '+tam/2+')"/><text x="50%" y="50%" dy=".35em" class="rx-tx">'+(txt||pct+'%')+'</text></svg>'}
+function rxSpark(vals){if(vals.length<2)return '';const mx=Math.max(...vals),mn=Math.min(...vals),W=120,H=34;const xs=vals.map((_,i)=>i*W/(vals.length-1)),ys=vals.map(v=>H-3-(mx===mn?.5:(v-mn)/(mx-mn))*(H-8));
+  const d='M'+xs.map((x,i)=>x.toFixed(1)+','+ys[i].toFixed(1)).join(' L');return '<svg class="rx-sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+d+' L'+W+','+H+' L0,'+H+' Z" class="rx-spa"/><path d="'+d+'" class="rx-spl"/><circle cx="'+xs[xs.length-1]+'" cy="'+ys[ys.length-1]+'" r="3" class="rx-spp"/></svg>'}
+function raResumo(tot,linhas){const tx=tot.n?Math.round(tot.ap/tot.n*100):0;
+  const k=(ic,n,t,cls)=>'<div class="rx-k '+(cls||'')+'"><span class="rx-ki">'+ic+'</span><b>'+n+'</b><small>'+t+'</small></div>';
+  return '<div class="rx-top"><div class="rx-hero">'+rxAnel(tx,118)+'<div><small>Aprovação do mês</small><b>'+tot.ap+' de '+tot.n+'</b><span>conteúdos aprovados pelos clientes</span></div></div>'+
+    '<div class="rx-ks">'+k('🗂️',tot.n,'conteúdos')+k('✓',tot.ap,'aprovados','ok')+k('✎',tot.rf,'ajustes','rf')+k('⏳',tot.pd,'aguardando','pd')+k('👥',linhas.filter(l=>l.ps.length).length,'clientes com posts')+'</div></div>'}
+function raCard(l,mes,nomeM){const m=l.g.marca||{};const tx=l.ps.length?Math.round(l.ap/l.ps.length*100):0;
+  const ins=l.g.insights&&l.g.insights.meses||{};const x=ins[mes];const ms=Object.keys(ins).filter(k=>k<=mes&&ins[k].seguidores).sort();
+  const ig=String(m.instagram||m.ig||'').replace(/^.*instagram\.com\//,'').replace(/[/?].*$/,'').replace(/^@/,'');
+  const pg=l.g.propria?'':'<span class="ra-pg '+(/pago/.test(l.pago)&&!/avisou/.test(l.pago)?'ok':/aberto/.test(l.pago)?'at':'')+'">'+escH(l.pago)+'</span>';
+  let met='';if(x&&x.seguidores){const dlt=x.seguidores-(x.inicio||x.seguidores);
+    met='<div class="rx-m"><div class="rx-mi big"><small>Seguidores</small><b>'+fmt(x.seguidores)+'</b><em class="'+(dlt>=0?'up':'dn')+'">'+(dlt>=0?'▲ +':'▼ ')+fmt(dlt)+'</em>'+rxSpark(((l.g.insights.seg||[]).filter(z=>String(z[0]).slice(0,7)<=mes).slice(-30).map(z=>+z[1]).filter(Boolean).length>1?(l.g.insights.seg||[]).filter(z=>String(z[0]).slice(0,7)<=mes).slice(-30).map(z=>+z[1]):ms.map(k=>ins[k].seguidores)))+'</div><div class="rx-mi"><small>Alcance</small><b>'+fmt(x.alcance)+'</b></div><div class="rx-mi"><small>Interações</small><b>'+fmt(x.interacoes)+'</b></div></div>'}
+  const pend=l.pd>0;
+  return '<article class="rx-c'+(l.ps.length?'':' vz')+'"><header><span class="rx-av'+(pend?' st':'')+'"><span>'+(m.logo?'<img src="'+escH(m.logo)+'" alt="">':escH((m.nome||'?').charAt(0)))+'</span></span><div class="rx-nm"><b>'+escH(m.nome||l.g.evento)+'</b><small>'+(ig?'@'+escH(ig):escH(l.g.email||''))+'</small></div>'+pg+'</header>'+
+    (l.ps.length?met+'<div class="rx-ap">'+rxAnel(tx,74)+'<div class="rx-st"><span class="ok"><b>'+l.ap+'</b>aprovados</span><span class="rf"><b>'+l.rf+'</b>ajustes</span><span class="pd"><b>'+l.pd+'</b>aguardando</span></div></div>'+
+      '<div class="rx-tp">'+Object.keys(l.tipos).map(t=>'<span>'+(RX_TIPO[t]||'•')+' '+l.tipos[t]+' '+escH(t)+'</span>').join('')+'</div>'+
+      '<div class="ra-ac"><button class="btn sec" data-ver="'+l.i+'">Ver calendário</button>'+(l.g.propria?'':'<button class="btn" data-env="'+escH(l.g.id)+'">✉️ Enviar ao cliente</button>')+'</div>'
+     :'<p class="ra-t">Nenhum conteúdo em '+nomeM(mes)+'.</p>')+'</article>'}
 function pintarRelatoriosAdmin(){
   const c=$('gConteudo');$('gTitulo').textContent='Relatórios';$('gAcoes').innerHTML='';$('gPrazo').textContent='';
   const gs=galerias.filter(g=>g.tipo==='gestao');
@@ -3221,14 +3270,8 @@ function pintarRelatoriosAdmin(){
   const tot=linhas.reduce((s,l)=>({n:s.n+l.ps.length,ap:s.ap+l.ap,rf:s.rf+l.rf,pd:s.pd+l.pd}),{n:0,ap:0,rf:0,pd:0});
   c.innerHTML='<div class="gs rel-adm"><div class="ra-top"><label>Mês <select id="relSel">'+(meses.length?meses:[atualM]).map(x=>'<option value="'+x+'"'+(x===relMes?' selected':'')+'>'+nomeM(x)+'</option>').join('')+'</select></label>'+
     '<button class="btn sec" id="relPrint">🖨️ Imprimir / PDF</button></div>'+
-    '<div class="rel-n">'+[[tot.n,'conteúdos'],[tot.ap,'aprovados'],[tot.rf,'ajustes'],[tot.pd,'aguardando'],[linhas.filter(l=>l.ps.length).length,'clientes com posts']].map(([n,t])=>'<div><b>'+n+'</b><small>'+t+'</small></div>').join('')+'</div>'+
-    '<div class="ra-lista">'+linhas.map(l=>{const m=l.g.marca||{};const tx=l.ps.length?Math.round(l.ap/l.ps.length*100):0;
-      return '<article class="ra-c'+(l.ps.length?'':' vz')+'"><header><span class="ml">'+(m.logo?'<img src="'+escH(m.logo)+'" alt="">':escH((m.nome||'?').charAt(0)))+'</span><div><b>'+escH(m.nome||l.g.evento)+'</b><small>'+escH(l.g.email)+'</small></div>'+
-        (l.g.propria?'':'<span class="ra-pg '+(/pago/.test(l.pago)&&!/avisou/.test(l.pago)?'ok':/aberto/.test(l.pago)?'at':'')+'">💳 '+escH(l.pago)+'</span>')+'</header>'+
-        (l.ps.length?'<div class="ra-n"><span><b>'+l.ps.length+'</b> conteúdos</span><span><b>'+l.ap+'</b> aprovados</span><span><b>'+l.rf+'</b> ajustes</span><span><b>'+l.pd+'</b> aguardando</span></div>'+
-          (l.g.insights&&l.g.insights.meses&&l.g.insights.meses[relMes]&&l.g.insights.meses[relMes].seguidores?(()=>{const x=l.g.insights.meses[relMes];const c=x.seguidores-(x.inicio||x.seguidores);return '<p class="ra-t">📸 '+fmt(x.seguidores)+' seguidores ('+(c>=0?'+':'')+fmt(c)+') · alcance '+fmt(x.alcance)+' · '+fmt(x.interacoes)+' interações</p>'})():'')+'<div class="ra-bar" title="'+tx+'% aprovado"><i style="--w:'+tx+'%"></i></div><p class="ra-t">'+Object.keys(l.tipos).map(t=>l.tipos[t]+' '+escH(t)).join(' · ')+' · '+tx+'% aprovado</p>'+
-          '<div class="ra-ac"><button class="btn sec" data-ver="'+l.i+'">Ver calendário</button>'+(l.g.propria?'':'<button class="btn sec" data-env="'+escH(l.g.id)+'">✉️ Enviar ao cliente</button>')+'</div>'
-          :'<p class="ra-t">Nenhum conteúdo em '+nomeM(relMes)+'.</p>')+'</article>'}).join('')+'</div></div>';
+    raResumo(tot,linhas)+
+    '<div class="rx-l">'+linhas.map(l=>raCard(l,relMes,nomeM)).join('')+'</div></div>';
   $('relSel').onchange=e=>{relMes=e.target.value;pintarRelatoriosAdmin()};
   $('relPrint').onclick=()=>{document.body.classList.add('imprimindo-adm');window.print();setTimeout(()=>document.body.classList.remove('imprimindo-adm'),500)};
   c.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{admSec='gestao';atual=+b.dataset.ver;gsMes=relMes;gsF='todos';montarAdmin(admDados);setTimeout(()=>gsIr('rel',true),300)});
