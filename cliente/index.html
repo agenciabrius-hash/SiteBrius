@@ -971,6 +971,11 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .fm-h{margin:16px 0 8px;font:700 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
 .fm-l{display:grid;gap:2px;background:#181613;border:1px solid #2f2b26;border-radius:16px;padding:4px}
 .fm-d{margin-top:12px}.fm-d summary{cursor:pointer;font:700 13px var(--body);color:var(--gold-soft);padding:6px 0}
+
+.fin-olf{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(230,211,174,.4);background:rgba(28,25,22,.92);backdrop-filter:blur(10px);color:var(--gold-soft);font:700 13px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;animation:gsEntra .4s both}
+.fin-olf svg{width:20px;height:20px}.fin-olf.on{background:var(--gold-soft);color:#141110;border-color:var(--gold-soft)}
+.fin bdi.vl{cursor:pointer}
+@media(max-width:640px){.fin-olf span{display:none}.fin-olf{width:52px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -3563,7 +3568,10 @@ async function pintarFinanceiro(recarregar){
     finLanc(doMes,nomeM(finMes))+
     '<div class="fl-hd"><h4 class="fin-h">A receber</h4>'+(rec.length?'<span class="fc-tot a">'+rv(totRec)+'</span>':'')+'</div>'+(rec.length?'<div class="fr-l">'+rec.map(r=>'<'+(r.manual&&r.id?'button type="button" data-rec="'+escH(r.id)+'"':'div')+' class="fr-c'+(r.sit==='atrasado'?' at':'')+(r.manual&&r.id?' rec-b':'')+'">'+finQuando(r.data,r.sit)+'<span class="t"><b>'+escH(r.desc)+'</b><small>'+(r.sit==='atrasado'?'⚠ atrasado':r.sit==='confirmando'?'cliente avisou que pagou':r.sit==='semdata'?'sem data (evento adiado)':r.sit==='evento'?'falta receber':'a vencer')+(r.pago>0?' · já recebido '+rv(r.pago):'')+(r.manual&&r.id?' · <u>toque para registrar pagamento</u>':'')+'</small></span><span class="v">'+rv(r.valor)+'</span></'+(r.manual&&r.id?'button':'div')+'>').join('')+'</div>':'<p class="ra-t">Nada a receber agora.</p>')+
     '<p class="fin-obs">Mensalidades, sinais e restantes entram sozinhos como entrada quando você marca como pago. Tudo fica na aba "Financeiro" da planilha.</p></div>';
-  $('finOlho').onclick=()=>{finVer=!finVer;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)};
+  const olhoTroca=()=>{finVer=!finVer;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y);toast(finVer?'👁 Valores à mostra':'Valores escondidos',null,null,1600)};
+  $('finOlho').onclick=olhoTroca;
+  {const fb=document.createElement('button');fb.type='button';fb.className='fin-olf'+(finVer?' on':'');fb.setAttribute('aria-label',finVer?'Esconder valores':'Mostrar valores');fb.innerHTML=(finVer?OLHO_F:OLHO_A)+'<span>'+(finVer?'Esconder':'Mostrar')+' valores</span>';fb.onclick=olhoTroca;c.appendChild(fb)}
+  c.querySelector('.fin').addEventListener('click',e=>{const v=e.target.closest('bdi.vl');if(v&&!finVer&&!e.target.closest('button,a,summary,[data-fam]')){e.preventDefault();olhoTroca()}});
   $('finSel').onchange=e=>{finMes=e.target.value;pintarFinanceiro()};
   c.querySelectorAll('[data-flf]').forEach(b=>b.onclick=()=>{finLF=b.dataset.flf;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)});
   {const fp=$('finAnoPdf');if(fp)fp.onclick=()=>relatorioAnoPdf(it,finAno)}
