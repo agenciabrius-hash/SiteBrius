@@ -977,6 +977,55 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .fin bdi.vl{cursor:pointer}
 @media(max-width:640px){.fin-olf span{display:none}.fin-olf{width:52px;padding:0;justify-content:center}}
 .fin-ref{display:inline-block;margin-left:6px;font:800 10px var(--body);letter-spacing:.04em;font-style:normal;padding:3px 8px;border-radius:999px;vertical-align:middle}.fin-ref.ad{background:rgba(159,182,224,.16);color:#b8cbee}.fin-ref.at{background:rgba(240,162,143,.16);color:#f3b3a3}
+
+/* ---- painel: menu lateral */
+.sg-ic{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#24201c;border:1px solid #332d27}
+.sg-t{display:grid;min-width:0}.sg-bd{margin-left:auto;align-self:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#e2553f;color:#fff;font:800 11px/22px var(--body);font-style:normal;text-align:center}
+.sg-hi{display:none}
+.adm-seg button[aria-selected="true"] .sg-ic{background:var(--gold-soft);border-color:var(--gold-soft)}
+@media (max-width:1099px){.adm-seg .sg-ic{width:auto;height:auto;background:none;border:0;font-size:14px}.adm-seg .sg-t{display:flex;align-items:center;gap:6px}}
+@media (min-width:1100px){
+  body.adm .adm-seg button{flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;padding:9px 12px!important}
+  body.adm .adm-seg button .sg-t b{flex:none!important}
+  body.adm .adm-seg button[aria-selected="true"] .sg-ic{box-shadow:0 6px 18px rgba(230,211,174,.25)}
+  body.adm .adm-seg .sg-hi{display:grid;gap:2px;margin-top:auto;padding:16px;border-radius:18px;background:radial-gradient(120% 120% at 0% 0%,rgba(230,211,174,.2),transparent 60%),#1c1916;border:1px solid rgba(230,211,174,.2)}
+  .sg-hi small{font:800 10px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}.sg-hi b{font:500 17px/1.2 var(--serif,Georgia);color:var(--bone)}.sg-hi span{font-size:12px;color:var(--muted-d)}
+  body.adm .adm-seg{background:linear-gradient(180deg,#1b1815,#141210)!important;border-color:#2c2722!important}
+}
+/* ---- topo */
+#gTitulo{background:linear-gradient(100deg,#fbf8f3 30%,#e6d3ae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.adm-alerta{border-radius:18px!important;background:linear-gradient(120deg,rgba(226,85,63,.18),rgba(226,85,63,.05))!important}
+/* ---- orçamentos */
+.ped{border-radius:22px!important;border-left-width:1px!important;background:linear-gradient(170deg,#1f1c18,#151311)!important;padding:18px!important;gap:8px!important;position:relative;overflow:hidden}
+.ped::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--pc,#3a352f)}
+.ped.ped-novo{--pc:linear-gradient(90deg,#c9a96e,#f3e4c4)}.ped.ped-ok{--pc:#7fc49a}.ped.ped-env{--pc:#9fb6e0}.ped-reu{--pc:#8fb7e6}.ped-inc{--pc:#f0a28f}.ped.ped-rec{--pc:#5f5243}
+.ped header{align-items:center!important}.ped header>div:first-of-type{flex:1;min-width:0}
+.ped-av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 16px var(--serif,Georgia);color:#141110;background:linear-gradient(140deg,#f1e3c6,#c9a96e);box-shadow:0 0 0 3px #1b1815,0 0 0 4.5px rgba(230,211,174,.4)}
+.ped-st{padding:5px 11px!important}
+.ped-v{padding:12px 14px!important;border-top:0!important;border-radius:14px;background:#1c1916;margin:8px 0 4px!important}.ped-v b{font-size:24px!important;color:var(--gold-soft)}
+.ped-ac{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}.ped-ac .btn{width:100%!important;border-radius:12px!important;padding:10px 8px!important}
+.ped-ac>.btn:first-child{grid-column:1/-1;border-radius:999px!important;padding:12px!important}.ped-ac .ped-del{margin:0!important}
+/* ---- agenda */
+.ag-cal{border-radius:22px!important;background:linear-gradient(170deg,#1d1a16,#151311)!important;padding:16px!important}
+.ag-h b{font:500 24px var(--serif,Georgia)}
+.ag-c{border-radius:12px!important;position:relative;overflow:hidden;gap:3px!important}.ag-n{font:700 12.5px var(--body)}
+.ag-c.hj{background:linear-gradient(160deg,rgba(230,211,174,.22),rgba(230,211,174,.05))!important;border-color:var(--gold-soft)!important}.ag-c.hj .ag-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:#141110}
+.ag-ch{display:none}
+@media(min-width:900px){.ag-c{min-height:84px!important}.ag-d{display:none!important}.ag-ch{display:grid;gap:3px;width:100%}
+  .ag-ch em{display:block;font:700 10.5px/1.25 var(--body);font-style:normal;padding:3px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#141110}.ag-ch small{font:700 10.5px var(--body);color:var(--muted-d)}}
+.ag-l h4{display:flex;align-items:center;gap:10px}.ag-l h4::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.ag-it{border-radius:16px!important;background:linear-gradient(170deg,#1f1c18,#161412)!important;padding:12px 16px!important;align-items:center!important}.ag-it .hr{min-width:48px;font:600 15px var(--serif,Georgia);color:var(--gold-soft)}
+.ag-it>i{width:10px;height:38px;border-radius:6px;flex:none}
+.ag-f button{border-radius:999px!important}
+
+/* ---- tarefas */
+.tf-res>*{border-radius:20px!important;background:linear-gradient(160deg,#211e1a,#181613)!important;border:1px solid #2f2b26!important;position:relative;overflow:hidden}
+.tf-res>*::after{content:'';position:absolute;right:-30px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(230,211,174,.12),transparent 70%)}
+.tf-res>*:first-child::after{background:radial-gradient(rgba(240,162,143,.18),transparent 70%)}.tf-res>*:last-child::after{background:radial-gradient(rgba(127,196,154,.16),transparent 70%)}
+.tf-p{border-radius:24px!important;background:linear-gradient(170deg,#1f1c18,#151311)!important;border-color:#2f2b26!important}
+.tf-hoje{border-radius:24px!important}
+.tf-i{border-radius:14px!important;transition:background .2s,transform .2s!important}.tf-i:hover{background:#26221d!important;transform:translateX(2px)}
+.tf-pes{background:#1c1916!important}
 </style>
 </head>
 <body>
@@ -2142,7 +2191,7 @@ function pintarAgenda(j){
   let gr='<div class="ag-gr">'+['D','S','T','Q','Q','S','S'].map(d=>'<span class="ds">'+d+'</span>').join('');
   for(let i=0;i<ini;i++)gr+='<span class="ag-c vz"></span>';
   for(let d=1;d<=dias;d++){const iso=agMes+'-'+String(d).padStart(2,'0');const l=por[iso]||[];
-    gr+='<button type="button" class="ag-c'+(iso===hj?' hj':'')+(iso<hj?' pas':'')+(agSel===iso?' sel':'')+'" data-d="'+iso+'" aria-label="'+d+(l.length?', '+l.length+' itens':'')+'">'+d+'<span class="ag-d">'+l.slice(0,6).map(x=>'<i class="'+(x.at?'t-at':'t-'+x.t)+'"></i>').join('')+'</span></button>'}
+    gr+='<button type="button" class="ag-c'+(iso===hj?' hj':'')+(iso<hj?' pas':'')+(agSel===iso?' sel':'')+'" data-d="'+iso+'" aria-label="'+d+(l.length?', '+l.length+' itens':'')+'"><span class="ag-n">'+d+'</span><span class="ag-d">'+l.slice(0,6).map(x=>'<i class="'+(x.at?'t-at':'t-'+x.t)+'"></i>').join('')+'</span><span class="ag-ch">'+l.slice(0,2).map(x=>'<em class="'+(x.at?'t-at':'t-'+x.t)+'">'+escH(String(x.tt).split(' · ').pop())+'</em>').join('')+(l.length>2?'<small>+'+(l.length-2)+'</small>':'')+'</span></button>'}
   gr+='</div>';
   const dSem=d=>['domingo','segunda','terça','quarta','quinta','sexta','sábado'][new Date(d+'T12:00:00').getDay()];
   const lst=Object.keys(por).sort().filter(d=>!agSel||d===agSel);
@@ -2488,6 +2537,7 @@ async function pintarPedidos(recarregar){const c=$('gConteudo');$('gTitulo').tex
     (pedF==='inc'?(INC_L.length?'<p class="inc-dica">Começaram a preencher no site (orçamento, gestão ou sites) e não enviaram. Depois de 1 hora você recebe um e-mail e um aviso, e a pessoa recebe um e-mail perguntando se ficou alguma dúvida.</p><div class="ped-l">'+INC_L.map(incCard).join('')+'</div>':'<p class="vazio">Ninguém parou no meio nos últimos 60 dias.</p>'):
     vis.length?'<div class="ped-l">'+vis.sort((a,b)=>grupo(a)==='reu'&&grupo(b)==='reu'?String(a.data+a.inicio).localeCompare(b.data+b.inicio):0).map(p=>p.link?orcCard(p.link):pedReu(p)?reuCard(p):pedCard(p)).join('')+'</div>':'<p class="vazio">'+(pedF==='novos'?'Nenhum pedido novo do site esperando. Os orçamentos que você mandou por link estão em <b>Enviados</b>.':pedF==='reu'?'Nenhuma reunião marcada pelo site agora.':pedF==='arq'?'Nenhum orçamento arquivado. Use <b>📦 Arquivar</b> em um orçamento fechado ou recusado para tirar da lista sem apagar.':'Nada por aqui.')+'</p>');
   c.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pedF=b.dataset.pf;pintarPedidos()});
+  c.querySelectorAll('.ped header>div:first-child').forEach(h=>{const n=(h.querySelector('b')||{}).textContent||'?';const ini=n.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();const av=document.createElement('span');av.className='ped-av';av.textContent=ini;h.parentNode.insertBefore(av,h)});
   c.querySelectorAll('.ped-l > .ped[data-id]').forEach(el=>{const id=el.dataset.id,ac=el.querySelector('.ped-ac');if(!ac)return;const on=ARQ.has(id);const b=document.createElement('button');b.type='button';b.className='btn sec ped-arq';b.textContent=on?'↩ Desarquivar':'📦 Arquivar';ac.insertBefore(b,ac.querySelector('.ped-del'));b.onclick=()=>pedArquivar(id,!on)});
   c.querySelectorAll('[data-io]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await chamar({acao:'adm_ped',op:'inc_ok',rid:b.dataset.io});INC_L=INC_L.filter(x=>x.rid!==b.dataset.io);pintarPedidos();toast('✓ Marcado como resolvido')}catch(e){b.disabled=false;toast('⚠️ '+e.message)}});
   $('pedRec').onclick=()=>pintarPedidos(true);$('pedLink').onclick=()=>admOrcamentos(ORC_R);
@@ -2594,7 +2644,7 @@ function montarAdmin(j){
   const pn=j.pedNovos||0;const orcHtml=pn?'<span class="orc">💰 <b>'+pn+' pedido'+(pn>1?'s':'')+' de orçamento</b> esperando resposta · <button type="button" data-orcir>ver</button></span>':'';
   const secs=[['tarefas','✅ Tarefas','Matheus e Sabrina',''],['agenda','🗓️ Agenda','tudo num lugar',''],['orcamentos','💰 Orçamentos',pn?pn+' novo'+(pn>1?'s':''):'do site',''],['gestao','📅 Gestão de redes',nG,pend?pend+' aguardando cliente':''],['relatorios','📊 Relatórios','por mês',''],['financeiro','💰 Financeiro','entradas e saídas',''],['fotos','📸 Fotos',nF,''],['eventos','🎟️ Eventos',nE,'']];const secAt=secs.find(x=>x[0]===admSec)||secs[0];
   abas.innerHTML=(alertaHtml||orcHtml?'<div class="adm-alerta" role="alert"><span class="sino">🔔</span>'+orcHtml+alertaHtml.replace(/^<div class="adm-alerta" role="alert"><span class="sino">🔔<\/span>/,'').replace(/<\/div>$/,'')+'</div>':'')+pickHtml('admPick',secAt[1].split(' ')[0],secAt[1].replace(/^\S+\s/,''),pn&&admSec!=='orcamentos'?pn:'')+'<div class="adm-seg" role="tablist">'+secs.map(([k,t,n,x])=>
-    '<button type="button" role="tab" data-sec="'+k+'" aria-selected="'+(admSec===k)+'"><b>'+t+'</b><small>'+n+(x?' · '+x:'')+'</small></button>').join('')+'</div><div class="adm-cards" id="admCards"></div>';
+    '<button type="button" role="tab" data-sec="'+k+'" aria-selected="'+(admSec===k)+'"><span class="sg-ic">'+t.split(' ')[0]+'</span><span class="sg-t"><b>'+t.replace(/^\S+\s/,'')+'</b><small>'+n+(x?' · '+x:'')+'</small></span>'+(k==='orcamentos'&&pn?'<i class="sg-bd">'+pn+'</i>':'')+'</button>').join('')+'<div class="sg-hi"><small>'+(new Date().getHours()<12?'Bom dia':new Date().getHours()<18?'Boa tarde':'Boa noite')+'</small><b>Matheus & Sabrina</b><span>'+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,x=>x.toUpperCase())+'</span></div></div><div class="adm-cards" id="admCards"></div>';
   abas.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{admSec=b.dataset.sec;montarAdmin(admDados)});
   $('admPick').onclick=()=>abrirSecoes('Painel da agência',secs.map(([k,t,n,x])=>({k:k,ic:t.split(' ')[0],t:t.replace(/^\S+\s/,''),sub:String(n)+(x?' · '+x:''),bd:k==='orcamentos'&&pn?pn:''})).concat([{k:'sino',ic:'🔔',t:'Avisos no celular',sub:'orçamentos novos'}]),admSec,k=>{if(k==='sino'){abrirSino();return}admSec=k;montarAdmin(admDados)});
   {const oi=abas.querySelector('[data-orcir]');if(oi)oi.onclick=()=>{admSec='orcamentos';pedF='novos';montarAdmin(admDados)}}
