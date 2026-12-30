@@ -962,6 +962,15 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .ix-pi{position:absolute;z-index:1;left:12px;right:12px;bottom:12px;display:grid;gap:4px}.ix-pi b{font:700 13px var(--body)}.ix-pi em{font:700 11.5px var(--body);font-style:normal;color:var(--gold-soft)}.ix-pi small{font-size:11px;color:#cfc5b6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rel-res{border-radius:22px!important;background:linear-gradient(150deg,#f1e3c6,#d8bf91)!important;color:#1d1813!important;border:0!important}
 .rel-res h4{color:#6b5636!important}.rel-res li{color:#2a2118!important}.rel-res b{color:#1d1813!important}.rel-res .rr-top{background:rgba(29,24,19,.08)!important;color:#1d1813!important}.rel-res .rr-top small,.rel-res .rr-top em{color:#5a4a33!important}
+
+.fa-hit{fill:transparent;cursor:pointer;outline:none}.fa-hit:hover,.fa-hit:focus-visible{fill:rgba(230,211,174,.07)}
+.fa-dica{margin-right:auto;font:600 12px var(--body);color:var(--gold-soft)}
+.fm{display:grid;gap:4px}.fm-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fm-k div{padding:12px;border-radius:14px;background:#1c1916;border:1px solid #2c2722}.fm-k small{display:block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}.fm-k b{font:600 19px var(--serif,Georgia);display:block;margin-top:4px}
+.fm-k .e b{color:#9ad7b1}.fm-k .s b{color:#f3b3a3}.fm-k .r b{color:var(--gold-soft)}
+.fm-por{margin:12px 0 4px;padding:14px 16px 14px 32px;border-radius:16px;background:linear-gradient(150deg,#f1e3c6,#d8bf91);color:#1d1813;display:grid;gap:6px;font-size:14px;line-height:1.45}.fm-por b{color:#1d1813}.fm-por .vl{color:#1d1813}
+.fm-h{margin:16px 0 8px;font:700 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
+.fm-l{display:grid;gap:2px;background:#181613;border:1px solid #2f2b26;border-radius:16px;padding:4px}
+.fm-d{margin-top:12px}.fm-d summary{cursor:pointer;font:700 13px var(--body);color:var(--gold-soft);padding:6px 0}
 </style>
 </head>
 <body>
@@ -3453,9 +3462,9 @@ function faSvg(ms,mx,melhor){const W=760,H=230,pb=30,bw=(W-20)/12;const yv=v=>H-
   ms.forEach(([ym,e,s],k)=>{const cx=10+k*bw+bw/2,w=Math.min(20,bw/3);const top=melhor&&melhor[0]===ym;acc+=e;pts.push([cx,H-pb-(acc/tot)*(H-pb-22)]);
     g+='<rect x="'+(cx-w-1)+'" y="'+yv(e)+'" width="'+w+'" height="'+Math.max(0,H-pb-yv(e))+'" rx="5" fill="url(#faE)"'+(top?' class="fa-top"':'')+'><title>'+MESES[k]+' · entradas '+(finVer?reais(e):'')+'</title></rect>'+
       '<rect x="'+(cx+1)+'" y="'+yv(s)+'" width="'+w+'" height="'+Math.max(0,H-pb-yv(s))+'" rx="5" class="fa-s"><title>'+MESES[k]+' · saídas '+(finVer?reais(s):'')+'</title></rect>'+
-      '<text x="'+cx+'" y="'+(H-10)+'" class="fd-tx'+(top?' on':'')+'">'+MESES[k].slice(0,3)+'</text>'+(top?'<text x="'+cx+'" y="'+(yv(e)-8)+'" class="fa-cr">★</text>':'')});
+      '<text x="'+cx+'" y="'+(H-10)+'" class="fd-tx'+(top?' on':'')+'">'+MESES[k].slice(0,3)+'</text>'+((e||s)?'<rect x="'+(10+k*bw)+'" y="0" width="'+bw+'" height="'+H+'" class="fa-hit" data-fam="'+ym+'" tabindex="0" role="button" aria-label="Ver o que aconteceu em '+MESES[k]+'"><title>Ver '+MESES[k]+'</title></rect>':'')+(top?'<text x="'+cx+'" y="'+(yv(e)-8)+'" class="fa-cr">★</text>':'')});
   g+='<path d="M'+pts.map(p=>p.join(',')).join(' L')+' L'+pts[pts.length-1][0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+' Z" fill="url(#faA)"/><polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" class="fa-ac"/></svg>';
-  return '<div class="fa-ch"><p class="fd-lg"><i class="e" style="background:#e6d3ae"></i>Entradas <i class="s"></i>Saídas <i class="l"></i>Acumulado do ano</p>'+g+'</div>'}
+  return '<div class="fa-ch"><p class="fd-lg"><span class="fa-dica">👆 Toque em um mês para ver o que aconteceu</span><i class="e" style="background:#e6d3ae"></i>Entradas <i class="s"></i>Saídas <i class="l"></i>Acumulado do ano</p>'+g+'</div>'}
 // ---- Painel do financeiro: cartões com comparação ao mês anterior, gráfico de 6 meses e para onde foi o dinheiro
 function finDash(it,mes,ent,sai,res,totRec,nRec,catSai){
   const [Y,M]=mes.split('-').map(Number);const ymOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
@@ -3504,6 +3513,31 @@ function finLanc(doMes,nomeMes){const nE=doMes.filter(i=>i.tipo==='Entrada').len
     return '<section class="fl-dia"><header><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString('pt-BR',{weekday:'long'})+'<small>'+MESES[x.getMonth()]+'</small></span><em class="'+(sd<0?'s':'e')+'">'+(sd<0?'− ':'+ ')+rv(Math.abs(sd))+'</em></header>'+
       l.map(i=>'<div class="fl-i '+(i.tipo==='Entrada'?'e':'s')+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+'</b><small>'+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+(i.forma?' · '+escH(i.forma):'')+(i.origem&&i.origem!=='Manual'?' · <em>automático</em>':'')+'</small></span><span class="v">'+(i.tipo==='Entrada'?'+ ':'− ')+rv(i.valor)+'</span><button type="button" class="del2" data-del="'+escH(i.id)+'" aria-label="Apagar lançamento">🗑</button></div>').join('')+'</section>'}).join('')+'</div>';
   return h}
+// ---- toque no mês do gráfico do ano: o que aconteceu naquele mês (de onde veio e para onde foi)
+function finMesDet(it,ym){const l=it.filter(i=>i.data.slice(0,7)===ym&&(i.tipo==='Entrada'||i.tipo==='Saída'));
+  const E=l.filter(i=>i.tipo==='Entrada').sort((a,b)=>b.valor-a.valor),S=l.filter(i=>i.tipo==='Saída').sort((a,b)=>b.valor-a.valor);
+  const te=E.reduce((a,i)=>a+i.valor,0),ts=S.reduce((a,i)=>a+i.valor,0);const [Y,M]=ym.split('-').map(Number);
+  const ant=it.filter(i=>i.data.slice(0,7)===(M===1?(Y-1)+'-12':Y+'-'+String(M-1).padStart(2,'0'))&&i.tipo==='Entrada').reduce((a,i)=>a+i.valor,0);
+  const anoE=it.filter(i=>i.data.slice(0,4)===String(Y)&&i.tipo==='Entrada');const meses={};anoE.forEach(i=>meses[i.data.slice(0,7)]=(meses[i.data.slice(0,7)]||0)+i.valor);
+  const rank=Object.entries(meses).sort((a,b)=>b[1]-a[1]).findIndex(x=>x[0]===ym)+1;const med=Object.keys(meses).length?anoE.reduce((a,i)=>a+i.valor,0)/Object.keys(meses).length:0;
+  const cat=L=>{const o={},nm={};L.forEach(i=>{const k=finCatK(/^Evento/.test(i.cat||'')?'Eventos':i.cat);nm[k]=nm[k]||(/^Evento/.test(i.cat||'')?'Eventos':(i.cat||'Outros'));o[k]=(o[k]||0)+i.valor});return Object.entries(o).map(([k,v])=>[nm[k],v]).sort((a,b)=>b[1]-a[1])};
+  const ce=cat(E),cs=cat(S);
+  const fr=[];if(rank===1&&Object.keys(meses).length>1)fr.push('🏆 Foi o <b>melhor mês do ano</b> em entradas.');else if(rank)fr.push('Foi o <b>'+rank+'º melhor mês</b> do ano em entradas.');
+  if(med&&te>med*1.15)fr.push('Entrou <b>'+Math.round((te/med-1)*100)+'% acima da média</b> dos meses de '+Y+'.');
+  if(ant&&te)fr.push(te>=ant?'Entrou <b>'+rv(te-ant)+' a mais</b> que o mês anterior.':'Entrou '+rv(ant-te)+' a menos que o mês anterior.');
+  if(ce.length)fr.push('O que mais pesou: <b>'+escH(ce[0][0])+'</b> ('+(te?Math.round(ce[0][1]/te*100):0)+'% do que entrou)'+(E[0]?', com destaque para <b>'+escH(E[0].desc||E[0].cat)+'</b>.':'.'));
+  const barra=(L,tot,t)=>'<div class="fc-l">'+L.map(([k,v])=>'<div class="fc-r"><span class="fc-ic">'+finCatIc(k)+'</span><div class="fc-m"><div class="fc-t"><b>'+escH(k)+'</b><span>'+(finVer&&tot?Math.round(v/tot*100)+'%':'')+'</span></div><i class="fc-b '+t+'"><i style="width:'+(tot?v/L[0][1]*100:0)+'%"></i></i></div><em>'+rv(v)+'</em></div>').join('')+'</div>';
+  const lin=(i,t)=>'<div class="fl-i '+t+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+'</b><small>'+i.data.split('-').reverse().slice(0,2).join('/')+' · '+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+'</small></span><span class="v">'+(t==='e'?'+ ':'− ')+rv(i.valor)+'</span></div>';
+  const nome=MESES[M-1].replace(/^./,x=>x.toUpperCase())+' de '+Y;
+  const html='<div class="fm">'+
+    '<div class="fm-k"><div class="e"><small>Entrou</small><b>'+rv(te)+'</b></div><div class="s"><small>Saiu</small><b>'+rv(ts)+'</b></div><div class="r"><small>Sobrou</small><b>'+rv(te-ts)+'</b></div></div>'+
+    (fr.length?'<ul class="fm-por">'+fr.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+    (ce.length?'<h4 class="fm-h">De onde veio</h4>'+barra(ce,te,'e'):'')+
+    (E.length?'<h4 class="fm-h">Tudo o que entrou ('+E.length+')</h4><div class="fm-l">'+E.map(i=>lin(i,'e')).join('')+'</div>':'<p class="ra-t">Nenhuma entrada neste mês.</p>')+
+    (cs.length?'<h4 class="fm-h">Para onde foi</h4>'+barra(cs,ts,'s'):'')+
+    (S.length?'<details class="fm-d"><summary>Ver as '+S.length+' saídas</summary><div class="fm-l">'+S.map(i=>lin(i,'s')).join('')+'</div></details>':'')+
+    (finVer?'':'<p class="am-dica">Os valores estão escondidos. Toque no 👁 do saldo para mostrar.</p>')+'</div>';
+  modal('📅 '+nome,html,async()=>{finMes=ym;setTimeout(()=>{pintarFinanceiro();const h=document.querySelector('.fl-hd');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)},'Ver lançamentos do mês')}
 async function pintarFinanceiro(recarregar){
   const c=$('gConteudo');$('gTitulo').textContent='Financeiro';$('gAcoes').innerHTML='';$('gPrazo').textContent='';
   if(!finDados||recarregar){c.innerHTML='<p class="vazio">Carregando o financeiro…</p>';try{finDados=await chamar({acao:'adm_fin'})}catch(e){c.innerHTML='<p class="vazio">'+escH(e.message)+'</p>';return}}
@@ -3533,6 +3567,7 @@ async function pintarFinanceiro(recarregar){
   $('finSel').onchange=e=>{finMes=e.target.value;pintarFinanceiro()};
   c.querySelectorAll('[data-flf]').forEach(b=>b.onclick=()=>{finLF=b.dataset.flf;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)});
   {const fp=$('finAnoPdf');if(fp)fp.onclick=()=>relatorioAnoPdf(it,finAno)}
+  c.querySelectorAll('[data-fam]').forEach(el=>{const go=()=>finMesDet(it,el.dataset.fam);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   {const fa=$('finAnoSel');if(fa)fa.onchange=e=>{finAno=e.target.value;const y=scrollY;pintarFinanceiro();window.scrollTo(0,y)}}
   ligarFixas();
   c.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>formReceber((finDados.receber||[]).find(x=>x.id===b.dataset.rec)));
