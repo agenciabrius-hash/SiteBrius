@@ -1035,6 +1035,14 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .mais-l .btn:hover .mi-ic{background:rgba(230,211,174,.18);border-color:rgba(230,211,174,.3)}
 .mi-t{flex:1;min-width:0}
 @media(max-width:640px){.mais-l.duas{grid-template-columns:1fr}}
+
+.bu-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.bu-k div{padding:12px;border-radius:14px;background:#1c1916;border:1px solid #2c2722;text-align:center}.bu-k b{display:block;font:600 26px var(--serif,Georgia)}.bu-k small{font-size:11.5px;color:var(--muted-d)}.bu-k .ok b{color:#9ad7b1}.bu-k .no b{color:#f3b3a3}
+.bu-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:52vh;overflow:auto}
+.bu-i{display:grid;gap:6px;padding:8px;border-radius:14px;background:#1c1916;border:1px solid #2c2722}.bu-i img,.bu-ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:grid;place-items:center;background:#2a2521;font:600 28px var(--serif);color:var(--muted-d)}
+.bu-i .t b{display:block;font-size:12.5px}.bu-i .t small{font-size:11px;color:var(--muted-d)}.bu-i.no{opacity:.7}
+
+.dl-op{display:grid;gap:8px;margin-top:6px}.dl-op button{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid #3a352f;background:#1c1916;color:var(--bone);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.dl-op button:hover{border-color:var(--gold-soft);transform:translateY(-1px)}.dl-op span{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#2a2521}.dl-op b{font:700 15px var(--body)}.dl-op small{font-size:12.5px;color:var(--muted-d)}
 </style>
 </head>
 <body>
@@ -2534,6 +2542,15 @@ function maisOrganizar(l){l.querySelectorAll('.mais-h').forEach(h=>h.remove());c
     const k=grupo(b.textContent);(G[k]=G[k]||[]).push(b)});
   const usados=ord.filter(k=>G[k]);l.classList.toggle('duas',bs.length>8);
   usados.forEach(k=>{if(usados.length>1){const h=document.createElement('div');h.className='mais-h';h.textContent=k;l.appendChild(h)}G[k].forEach(b=>l.appendChild(b))})}
+// ---- quem tentou se achar pelo rosto (a selfie não é guardada: aparece a foto do evento em que a pessoa foi achada)
+async function verBuscas(ev){modal('🔎 Buscas por rosto · '+escH(ev.nome||''),'<p class="vazio">Carregando…</p>',async()=>{},'Fechar');
+  try{const j=await chamar({acao:'adm_buscas',e:ev.e});const l=j.buscas||[];const box=document.querySelector('#admModal .am-b');if(!box)return;
+    const ach=l.filter(x=>x.n>0).length;
+    box.innerHTML=l.length?'<div class="bu-k"><div><b>'+l.length+'</b><small>buscas</small></div><div class="ok"><b>'+ach+'</b><small>se acharam</small></div><div class="no"><b>'+(l.length-ach)+'</b><small>não se acharam</small></div></div>'+
+      '<p class="am-dica">A selfie de quem busca não fica guardada. Quando a pessoa se acha, aparece a foto do evento em que ela está, para vocês saberem quem é.</p>'+
+      '<div class="bu-l">'+l.map(x=>'<div class="bu-i'+(x.n?'':' no')+'">'+(x.foto?'<a href="https://drive.google.com/file/d/'+escH(x.foto)+'/view" target="_blank" rel="noopener"><img src="'+thumb(x.foto).replace('w600','w200')+'" alt="Foto em que a pessoa apareceu" loading="lazy"></a>':'<span class="bu-ph">?</span>')+'<span class="t"><b>'+(x.n?x.n+' foto'+(x.n>1?'s':'')+' encontrada'+(x.n>1?'s':''):'Não se achou')+'</b><small>'+escH(x.quando.split(' ')[0].split('-').reverse().join('/'))+' às '+escH(x.quando.split(' ')[1]||'')+(x.ap?' · '+escH(x.ap):'')+'</small></span></div>').join('')+'</div>'
+      :'<p class="vazio">Ninguém buscou pelo rosto neste evento ainda.</p><p class="am-dica">As buscas começam a ser registradas a partir de agora (depois de colar o Code.gs novo). As de antes não ficaram guardadas.</p>'}
+  catch(e){const box=document.querySelector('#admModal .am-b');if(box)box.innerHTML='<p class="vazio">⚠️ '+escH(e.message)+'</p>'}}
 // ---- Agência: pedidos de orçamento do site (ver, ajustar valor, enviar, recusar, excluir)
 let PED=null,pedF='novos',ORC_R=null,ARQ=new Set();
 function orcCard(o){const zap=o.whats?'https://wa.me/'+(o.whats.length<=11?'55':'')+o.whats+'?text='+encodeURIComponent('Oi, '+String(o.cliente).split(' ')[0]+'! Tudo bem? Seu orçamento '+(o.evento?'do '+o.evento+' ':'')+'está pronto! É só abrir o link: '+o.link):'https://wa.me/?text='+encodeURIComponent(o.link);
@@ -2839,6 +2856,7 @@ async function admDepoimentos(lista){if(!lista){toast('Abrindo…');try{lista=(a
     try{const r=await chamar({acao:'adm_depo',op:b.dataset.dp,id:b.dataset.id});admDepoimentos(r.lista)}catch(e){toast(e.message)}})}
 function ligarEventosAdmin(){
   document.querySelectorAll('[data-upev]').forEach(x=>x.onclick=()=>{const [d,...n]=x.dataset.upev.split('|');formFotosProx(d,n.join('|'))});
+  document.querySelectorAll('[data-bus]').forEach(x=>x.onclick=()=>verBuscas((window.EVS_ADM||[]).find(v=>v.e===x.dataset.bus)||{e:x.dataset.bus,nome:''}));
   document.querySelectorAll('[data-qr]').forEach(x=>x.onclick=()=>{const ev=(window.EVS_ADM||[]).find(v=>v.e===x.dataset.qr);if(ev)formQr(ev)});
   const a=$('admNovoProx');if(a)a.onclick=()=>formProximo();const PXS=window.PXS_ADM||[];
   document.querySelectorAll('[data-edp]').forEach(x=>x.onclick=()=>formProximo(PXS[+x.dataset.edp]));
@@ -2852,7 +2870,7 @@ function pintarEventosAdmin(j){
   const c=$('gConteudo');const br=d=>d?d.split('-').reverse().join('/'):'';
   const px=(j.proximos||[]);window.PXS_ADM=px;const ev=(j.eventos||[]);window.EVS_ADM=ev;const L=j.links||{};
   c.innerHTML='<div class="gs"><div class="adm-links" style="margin:0 0 6px"><button class="btn" id="admNovoProx">+ Próximo evento</button><button class="btn sec" id="admNovoEvF">+ Evento com fotos (selfie)</button></div><h2 class="grupo">Próximos eventos</h2>'+(px.length?'<div class="evx">'+px.map(p=>'<div class="evx-c'+(p.oculto?' off':'')+'"><div class="evx-cv">'+(p.img?'<img src="'+escH(/^img\//.test(p.img)?'../'+p.img:p.img)+'" alt="">':'<span class="evx-ph">🎟️</span>')+'<span class="evx-dt"><b>'+escH(String(p.data||'').slice(8,10))+'</b>'+escH(MESES[(+String(p.data||'').slice(5,7)||1)-1].slice(0,3))+'</span>'+(p.oculto?'<span class="evx-tg">fora do site</span>':p.passado?'<span class="evx-tg">já aconteceu</span>':'<span class="evx-tg on">no site</span>')+'</div><div class="evx-tx"><b>'+escH(p.nome)+'</b><small>'+escH(br(p.data))+(p.hora?' · '+escH(p.hora):'')+(p.local?' · '+escH(p.local):'')+'</small><div class="evx-ac">'+(p.link?'<a class="evx-b" href="'+escH(p.link)+'" target="_blank" rel="noopener">↗ Instagram / site</a>':'')+'<button type="button" class="evx-b" data-edp="'+px.indexOf(p)+'">✎ Editar</button>'+(p.oculto?'<button type="button" class="evx-b" data-mostrar="'+px.indexOf(p)+'">👁 Mostrar no site</button>':'<button type="button" class="evx-b" data-tirar="'+escH(p.data)+'|'+escH(p.nome)+'">Tirar do site</button>')+'</div><button type="button" class="btn up-ev" data-upev="'+escH(p.data)+'|'+escH(p.nome)+'">📸 Subir fotos do evento</button>'+'</div></div>').join('')+'</div>':'<p class="vazio">Nenhum próximo evento. Cadastre na aba "Próximos eventos" da planilha.</p>')+
-    '<h2 class="grupo">Fotos de eventos (reconhecimento facial)</h2>'+(ev.length?'<div class="evx">'+ev.map(e=>{const pct=e.fotos?Math.round(e.indexadas/e.fotos*100):0;return '<div class="evx-c"><div class="evx-cv">'+(e.capa?'<img src="'+escH(e.capa)+'" alt="" loading="lazy">':'<span class="evx-ph">📸</span>')+'<span class="evx-dt"><b>'+escH(String(e.data||'').slice(8,10))+'</b>'+escH(MESES[(+String(e.data||'').slice(5,7)||1)-1].slice(0,3))+'</span><span class="evx-tg'+(e.noAr?' on':'')+'">'+(e.noAr?(e.ate?'no ar até '+escH(br(e.ate).slice(0,5)):'no ar'):'fora do ar')+'</span></div><div class="evx-tx"><b>'+escH(e.nome)+'</b>'+'<div class="evx-n"><span><b>'+e.fotos+'</b>fotos</span><span><b>'+pct+'%</b>preparadas</span><span><b>'+(e.codigo?escH(e.codigo):'—')+'</b>código</span></div>'+(e.fotos?'<i class="evx-pg"><i style="width:'+pct+'%"></i></i>':'')+(e.retirados?'<small>'+e.retirados+' pediram para sair</small>':'')+'<div class="evx-ac"><a class="evx-b" href="../eventos/?e='+encodeURIComponent(e.e)+(e.codigo?'&c='+encodeURIComponent(e.codigo):'')+'" target="_blank" rel="noopener">↗ Ver página</a><button type="button" class="evx-b" data-evf="'+escH(e.e)+'">+ Fotos</button><button type="button" class="evx-b" data-qr="'+escH(e.e)+'">📱 QR code'+(e.qr?(e.qr.ativo?' · ativo':' · vencido'):'')+'</button>'+(e.indexadas<e.fotos?'<a class="evx-b gd" href="'+escH((admDados.links||{}).indexar||'#')+'" target="_blank" rel="noopener">Preparar '+(e.fotos-e.indexadas)+'</a>':'')+'</div></div></div>'}).join('')+'</div>':'<p class="vazio">Nenhum evento com fotos ainda.</p>')+
+    '<h2 class="grupo">Fotos de eventos (reconhecimento facial)</h2>'+(ev.length?'<div class="evx">'+ev.map(e=>{const pct=e.fotos?Math.round(e.indexadas/e.fotos*100):0;return '<div class="evx-c"><div class="evx-cv">'+(e.capa?'<img src="'+escH(e.capa)+'" alt="" loading="lazy">':'<span class="evx-ph">📸</span>')+'<span class="evx-dt"><b>'+escH(String(e.data||'').slice(8,10))+'</b>'+escH(MESES[(+String(e.data||'').slice(5,7)||1)-1].slice(0,3))+'</span><span class="evx-tg'+(e.noAr?' on':'')+'">'+(e.noAr?(e.ate?'no ar até '+escH(br(e.ate).slice(0,5)):'no ar'):'fora do ar')+'</span></div><div class="evx-tx"><b>'+escH(e.nome)+'</b>'+'<div class="evx-n"><span><b>'+e.fotos+'</b>fotos</span><span><b>'+pct+'%</b>preparadas</span><span><b>'+(e.codigo?escH(e.codigo):'—')+'</b>código</span></div>'+(e.fotos?'<i class="evx-pg"><i style="width:'+pct+'%"></i></i>':'')+(e.retirados?'<small>'+e.retirados+' pediram para sair</small>':'')+'<div class="evx-ac"><a class="evx-b" href="../eventos/?e='+encodeURIComponent(e.e)+(e.codigo?'&c='+encodeURIComponent(e.codigo):'')+'" target="_blank" rel="noopener">↗ Ver página</a><button type="button" class="evx-b" data-evf="'+escH(e.e)+'">+ Fotos</button><button type="button" class="evx-b'+(e.buscas?' gd':'')+'" data-bus="'+escH(e.e)+'">🔎 '+(e.buscas||0)+' busca'+(e.buscas===1?'':'s')+'</button><button type="button" class="evx-b" data-qr="'+escH(e.e)+'">📱 QR code'+(e.qr?(e.qr.ativo?' · ativo':' · vencido'):'')+'</button>'+(e.indexadas<e.fotos?'<a class="evx-b gd" href="'+escH((admDados.links||{}).indexar||'#')+'" target="_blank" rel="noopener">Preparar '+(e.fotos-e.indexadas)+'</a>':'')+'</div></div></div>'}).join('')+'</div>':'<p class="vazio">Nenhum evento com fotos ainda.</p>')+
     '<div class="adm-links" style="margin-top:22px">'+(L.indexar?'<a class="btn" href="'+escH(L.indexar)+'" target="_blank" rel="noopener">Preparar fotos dos eventos</a>':'')+(L.pastaEventos?'<a class="btn sec" href="'+escH(L.pastaEventos)+'" target="_blank" rel="noopener">Pasta dos eventos no Drive</a>':'')+'</div></div>';
 }
 
@@ -3769,7 +3787,7 @@ const prontos=new Map();
 function guardarPronto(a,f){prontos.set(a.id,f);while(prontos.size>4)prontos.delete(prontos.keys().next().value)}
 async function prepararArquivo(a,prog){if(prontos.has(a.id))return prontos.get(a.id);const b=await blobArquivo(a,prog);const f=new File([b],a.n,{type:tipoArquivo(a,b)});guardarPronto(a,f);return f}
 function rotuloBaixar(a){const b=$('lbBaixar');b.disabled=false;
-  if(!IOS){b.textContent=ANDROID?'Salvar na galeria':'Baixar';return}
+  if(!IOS){b.textContent=a.t==='video'?(ANDROID?'⬇ Salvar vídeo':'⬇ Baixar vídeo'+(a.s?' ('+MB(a.s)+')':'')):(ANDROID?'Salvar na galeria':'Baixar');return}
   if(prontos.has(a.id)){b.textContent='Salvar no Fotos';return}
   if(a.t==='foto'){b.textContent='Preparando...';b.disabled=true;prepararArquivo(a).then(()=>{if(lista[pos]===a)rotuloBaixar(a)}).catch(()=>{if(lista[pos]===a){b.disabled=false;b.textContent='Tentar de novo'}})}
   else b.textContent='Preparar vídeo';
@@ -3820,7 +3838,29 @@ async function blobArquivo(a,prog){return new Response(await fluxoArquivo(a,prog
 let zipLib=null;const carregarZip=async()=>zipLib||(zipLib=await import('./client-zip.js'));
 const MB=n=>n>=1073741824?(n/1073741824).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(n/1048576))+' MB';
 let cancelado=false;
-function abrirBaixarTudo(g){
+// Baixar tudo: quando tem fotos e vídeos juntos, a pessoa escolhe o que quer (fica bem mais simples)
+function abrirBaixarTudo(g,direto){const arqs=g.arquivos||[],vs=arqs.filter(a=>a.t==='video'),fs=arqs.filter(a=>a.t!=='video');
+  const tam=l=>MB(l.reduce((t,a)=>t+(a.s||0),0));
+  if(direto||!vs.length||!fs.length){if(vs.length&&!fs.length&&!IOS&&!ANDROID)return baixarVideosSoltos(g,vs);return abrirBaixarTudo0(g)}
+  const dl=$('dl');cancelado=false;$('dlT').textContent='O que você quer baixar?';$('dlBarra').hidden=true;$('dlSt').textContent='';$('dlOk').hidden=true;$('dlZip').hidden=true;$('dlX').textContent='Cancelar';dl.hidden=false;
+  $('dlTxt').innerHTML='<span class="dl-op"><button type="button" data-o="f"><span>📸</span><b>Só as fotos</b><small>'+fs.length+' fotos · '+tam(fs)+'</small></button><button type="button" data-o="v"><span>🎬</span><b>Só os vídeos</b><small>'+vs.length+' vídeo'+(vs.length>1?'s':'')+' · '+tam(vs)+'</small></button><button type="button" data-o="t"><span>📦</span><b>Tudo</b><small>'+arqs.length+' arquivos · '+tam(arqs)+'</small></button></span>';
+  $('dlX').onclick=()=>{cancelado=true;dl.hidden=true};
+  $('dlTxt').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;$('dlT').textContent='Baixar tudo';$('dlOk').hidden=false;
+    if(o==='v'){if(!IOS&&!ANDROID)return baixarVideosSoltos(g,vs);return abrirBaixarTudo0({evento:(g.evento||'')+' - vídeos',arquivos:vs})}
+    abrirBaixarTudo0(o==='f'?{evento:(g.evento||'')+' - fotos',arquivos:fs}:g)})}
+// vídeos no computador: cada um vira um .mp4 solto na pasta Downloads (sem .zip para abrir)
+function baixarVideosSoltos(g,vs){const dl=$('dl'),total=vs.reduce((t,a)=>t+(a.s||0),0);cancelado=false;
+  $('dlT').textContent='Baixar '+(vs.length>1?'os vídeos':'o vídeo');$('dlTxt').innerHTML=vs.length+' vídeo'+(vs.length>1?'s':'')+' · '+MB(total)+'. Cada vídeo é salvo como um <b>arquivo de vídeo separado</b> (sem .zip), direto na pasta <b>Downloads</b>, pronto para assistir. Deixe esta página aberta até terminar.'+(vs.length>1?' Se o navegador perguntar, permita baixar vários arquivos.':'');
+  $('dlBarra').hidden=true;$('dlSt').textContent='';$('dlOk').hidden=false;$('dlOk').disabled=false;$('dlOk').textContent='Começar';$('dlX').textContent='Cancelar';$('dlZip').hidden=true;dl.hidden=false;$('dlI').style.width='0';
+  $('dlX').onclick=()=>{cancelado=true;dl.hidden=true};
+  $('dlOk').onclick=async()=>{$('dlOk').disabled=true;$('dlBarra').hidden=false;let base=0;
+    try{for(let i=0;i<vs.length;i++){if(cancelado)return;const a=vs[i];
+        const f=await prepararArquivo(a,n=>{$('dlSt').textContent='Vídeo '+(i+1)+' de '+vs.length+' · '+(a.s?Math.min(99,Math.round(n/a.s*100))+'%':MB(n));$('dlI').style.width=Math.min(100,(base+n)/Math.max(total,1)*100)+'%'});
+        salvar(f,a.n);base+=a.s||0;await new Promise(r=>setTimeout(r,800))}
+      $('dlI').style.width='100%';$('dlSt').textContent='Pronto! '+(vs.length>1?'Os vídeos estão':'O vídeo está')+' na pasta Downloads.';$('dlOk').hidden=true;$('dlX').textContent='Fechar'}
+    catch(e){if(!cancelado){$('dlSt').textContent=(e.message||'Não foi possível baixar agora.')+' Tente de novo.';$('dlOk').disabled=false;$('dlOk').textContent='Tentar de novo'}}}}
+function abrirBaixarTudo0(g){
+  $('dlT').textContent='Baixar tudo';
   const arqs=g.arquivos,total=arqs.reduce((t,a)=>t+(a.s||0),0),dl=$('dl');cancelado=false;
   const streaming=!!window.showSaveFilePicker,LIM=400*1048576;
   const partes=[];let cur=[],tam=0;arqs.forEach(a=>{if(cur.length&&tam+(a.s||0)>LIM){partes.push(cur);cur=[];tam=0}cur.push(a);tam+=a.s||0});if(cur.length)partes.push(cur);
