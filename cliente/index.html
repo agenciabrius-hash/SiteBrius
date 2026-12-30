@@ -1026,6 +1026,15 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .tf-hoje{border-radius:24px!important}
 .tf-i{border-radius:14px!important;transition:background .2s,transform .2s!important}.tf-i:hover{background:#26221d!important;transform:translateX(2px)}
 .tf-pes{background:#1c1916!important}
+
+.mais-l{padding:10px!important;border-radius:20px!important;background:linear-gradient(170deg,#221e1a,#181613)!important;border-color:rgba(230,211,174,.18)!important;gap:2px!important;max-height:min(72vh,620px)!important;box-shadow:0 24px 60px rgba(0,0,0,.6)!important}
+.mais-l.duas{grid-template-columns:1fr 1fr;max-width:min(600px,calc(100vw - 24px))!important;column-gap:6px!important}
+.mais-h{grid-column:1/-1;font:800 10px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);padding:10px 10px 4px;opacity:.85}.mais-h:first-child{padding-top:2px}
+.mais-l .btn{display:flex!important;align-items:center;gap:10px;padding:8px 10px!important;font-size:13.5px!important}
+.mi-ic{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:15px;background:#2a2521;border:1px solid #352f29;transition:background .2s}
+.mais-l .btn:hover .mi-ic{background:rgba(230,211,174,.18);border-color:rgba(230,211,174,.3)}
+.mi-t{flex:1;min-width:0}
+@media(max-width:640px){.mais-l.duas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2517,6 +2526,14 @@ async function abrirSino(){const g=galerias[atual]||{};const adm=!!(admDados&&do
   const t=$('sinoT');if(t)t.onclick=async()=>{t.disabled=true;try{const j=await chamar({acao:'push',op:'teste'});toast(j.enviados?'✓ Teste enviado. Deve chegar em alguns segundos.':'Não chegou em nenhum aparelho. Desligue e ligue de novo.')}catch(e){toast(e.message)}t.disabled=false};
   const d=$('sinoD');if(d)d.onclick=async()=>{d.disabled=true;try{const s=await pushSub();if(s){await chamar({acao:'push',op:'desativar',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}pintarSino();toast('Avisos desligados neste aparelho.');const mm=$('admModal');if(mm)mm.hidden=true;document.body.style.overflow=''}catch(e){toast(e.message);d.disabled=false}}}
 
+// ---- "Mais ações": agrupa por assunto, ícone separado e duas colunas quando são muitas
+function maisOrganizar(l){l.querySelectorAll('.mais-h').forEach(h=>h.remove());const bs=[...l.querySelectorAll('.btn')];
+  const grupo=t=>/contrato/i.test(t)?'Contrato':/whats|senha|ver como|editar dados|enviar acesso|reenviar acesso|lembrar|avisar|indica/i.test(t)?'Cliente':/subpasta|layout|ache sua foto|acesso:|encerrar|reabrir|baixar|fotos|galeria|prazo|v[íi]deo/i.test(t)?'Fotos e galeria':'Outros';
+  const ord=['Fotos e galeria','Cliente','Contrato','Outros'],G={};
+  bs.forEach(b=>{if(!b.dataset.c&&!b.querySelector('.mi-t')){const t=b.textContent.trim(),m=t.match(/^(\p{Extended_Pictographic}\uFE0F?|[+⋯✓✕])\s*/u);b.innerHTML=(m?'<span class="mi-ic">'+m[1]+'</span>':'<span class="mi-ic">•</span>')+'<span class="mi-t">'+escH(m?t.slice(m[0].length):t)+'</span>'}
+    const k=grupo(b.textContent);(G[k]=G[k]||[]).push(b)});
+  const usados=ord.filter(k=>G[k]);l.classList.toggle('duas',bs.length>8);
+  usados.forEach(k=>{if(usados.length>1){const h=document.createElement('div');h.className='mais-h';h.textContent=k;l.appendChild(h)}G[k].forEach(b=>l.appendChild(b))})}
 // ---- Agência: pedidos de orçamento do site (ver, ajustar valor, enviar, recusar, excluir)
 let PED=null,pedF='novos',ORC_R=null,ARQ=new Set();
 function orcCard(o){const zap=o.whats?'https://wa.me/'+(o.whats.length<=11?'55':'')+o.whats+'?text='+encodeURIComponent('Oi, '+String(o.cliente).split(' ')[0]+'! Tudo bem? Seu orçamento '+(o.evento?'do '+o.evento+' ':'')+'está pronto! É só abrir o link: '+o.link):'https://wa.me/?text='+encodeURIComponent(o.link);
@@ -3097,7 +3114,7 @@ function barraAdmin(g){
   // abre o menu para o lado que cabe na tela (perto da borda direita, alinha pela direita)
   const posMenu=(w,l)=>{l.style.left='0';l.style.right='auto';const r=l.getBoundingClientRect();if(r.right>innerWidth-12){l.style.left='auto';l.style.right='0';const r2=l.getBoundingClientRect();if(r2.left<12){l.style.right='auto';l.style.left=(12-w.getBoundingClientRect().left)+'px'}}};
   let menu=null;const mais=()=>{if(menu)return menu;const w=document.createElement('div');w.className='mais';w.innerHTML='<button type="button" class="btn sec" aria-expanded="false">⋯ Mais ações</button><div class="mais-l" hidden></div>';
-    const tg=w.firstChild,l=w.lastChild;tg.onclick=e=>{e.stopPropagation();l.hidden=!l.hidden;tg.setAttribute('aria-expanded',!l.hidden);if(!l.hidden)posMenu(w,l);if(!l.hidden)setTimeout(()=>document.addEventListener('click',function f(ev){if(!l.contains(ev.target)||ev.target.tagName==='BUTTON'&&!ev.target.dataset.c){l.hidden=true;tg.setAttribute('aria-expanded',false)}if(l.hidden)document.removeEventListener('click',f)}),0)};
+    const tg=w.firstChild,l=w.lastChild;tg.onclick=e=>{e.stopPropagation();l.hidden=!l.hidden;tg.setAttribute('aria-expanded',!l.hidden);if(!l.hidden){maisOrganizar(l);posMenu(w,l)}if(!l.hidden)setTimeout(()=>document.addEventListener('click',function f(ev){if(!l.contains(ev.target)||ev.target.closest('button')&&!ev.target.closest('button').dataset.c){l.hidden=true;tg.setAttribute('aria-expanded',false)}if(l.hidden)document.removeEventListener('click',f)}),0)};
     ac.appendChild(w);menu=l;return l};
   const bt=(t,fn,sec)=>{const b=document.createElement('button');b.className='btn adm-b'+(sec?' sec':'');b.textContent=t;b.onclick=()=>fn(b);(sec?mais():ac).appendChild(b)};
   const senha=()=>{if(g.id&&/Ativo|Acesso enviado/.test(g.statusPlanilha))bt('🔑 Redefinir senha',b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Toque de novo: enviar para '+g.email;return}admStatus(g,'Redefinir senha',b)},1)};
