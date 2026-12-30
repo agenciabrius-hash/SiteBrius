@@ -1107,6 +1107,16 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .mp-bb{position:relative;padding:12px 14px 22px;border-radius:16px 16px 16px 4px;background:#1f3a30;border:1px solid #2b4d40;max-height:220px;overflow:auto}
 .mp-bb pre{margin:0;white-space:pre-wrap;font:13.5px/1.5 var(--body);color:#e8f2ec}.mp-h{position:absolute;right:10px;bottom:5px;font:600 10px var(--body);color:#8fc2a8}
 .mp-ac{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mp-ac .btn{width:100%!important;padding:10px!important;font-size:13px!important;text-decoration:none;text-align:center}
+
+/* ---- celular: menu fixo embaixo para clientes de gestão */
+#gsTab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;height:68px;border-radius:24px;background:rgba(28,25,22,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #34302a;box-shadow:0 14px 40px rgba(0,0,0,.5);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;padding:0 4px;animation:gsEntra .4s both}
+#gsTab button{display:grid;justify-items:center;gap:3px;background:none;border:0;color:#8d8478;font:600 11px var(--body);cursor:pointer;padding:6px 0;min-height:56px;align-content:center}
+#gsTab button[aria-current]{color:var(--gold-soft);font-weight:800}
+#gsTab .ti{position:relative;width:44px;height:30px;border-radius:999px;display:grid;place-items:center;font-size:18px;transition:background .25s}
+#gsTab button[aria-current] .ti{background:rgba(230,211,174,.16)}
+#gsTab .ti i{position:absolute;top:-3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#e2553f;color:#fff;font:800 10px/17px var(--body);font-style:normal}
+body.gs-tab{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.gs-tab #gsPick{display:none!important}
 </style>
 </head>
 <body>
@@ -1442,6 +1452,7 @@ function abrir(i,manterFiltro){
   if(!manterFiltro){filtro='todas';evSel=null;subSel=null;selApagar=null}
   tirarApagados(g);
   $('lbFav').hidden=g.tipo==='gestao';
+  if(g.tipo!=='gestao'||g.admin)gsTabbar(true);
   if(g.tipo==='gestao'){abrirGestao(g);return}
   $('gTitulo').textContent=g.evento;const cont=$('gConteudo');cont.innerHTML='';$('gAcoes').innerHTML='';
   if(!g.aberto){$('gPrazo').textContent='';
@@ -1658,10 +1669,25 @@ function gsIr(p,rolar){const nav=$('gsNav');if(!nav)return;if(!nav.querySelector
   if(p==='imov'){const g=galerias[atual];if(g&&g.imov)abrirImoveis(g)}
   if(p==='mat'){const g=galerias[atual];if(g&&g.material)pintarMaterial(g)}
   if(p==='sis'){const g=galerias[atual];if(g&&g.cotarSistema)pintarSistema(g)}
-  gsPickPintar();if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
+  gsPickPintar();gsTabbar();if(rolar)nav.scrollIntoView({behavior:'smooth',block:'start'})}
+// ---- celular (cliente de gestão): menu fixo embaixo, como um app
+function gsTabbar(tirar){let bar=$('gsTab');const g=galerias[atual];
+  const vale=!tirar&&g&&g.tipo==='gestao'&&!g.admin&&!VER&&$('gsNav')&&matchMedia('(max-width:720px)').matches;
+  if(!vale){if(bar)bar.remove();document.body.classList.remove('gs-tab');return}
+  const its=gsPickItens();const fix=['posts','rel','mens'].map(k=>its.find(x=>x.k===k)).filter(Boolean);const resto=its.filter(x=>fix.indexOf(x)<0);
+  const cur=its.find(x=>x.k===gsSec);const maisOn=cur&&fix.indexOf(cur)<0;
+  if(!bar){bar=document.createElement('nav');bar.id='gsTab';bar.setAttribute('aria-label','Menu');document.body.appendChild(bar)}
+  document.body.classList.add('gs-tab');
+  const lbl={posts:'Posts',rel:'Relatório',mens:'Mensalidade'};
+  bar.innerHTML=fix.map(x=>'<button type="button" data-k="'+x.k+'"'+(x.k===gsSec?' aria-current="page"':'')+'><span class="ti">'+x.ic+(x.bd?'<i>'+escH(x.bd)+'</i>':'')+'</span>'+escH(lbl[x.k]||x.t)+'</button>').join('')+
+    '<button type="button" data-k="_mais"'+(maisOn?' aria-current="page"':'')+'><span class="ti">'+(maisOn?cur.ic:'☰')+(resto.some(x=>x.bd)?'<i>!</i>':'')+'</span>'+(maisOn?escH(cur.t.split(' ')[0]):'Mais')+'</button>';
+  bar.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='_mais'){abrirSecoes('Sua área',resto.concat(VER?[]:[{k:'sino',ic:'🔔',t:'Avisos no celular',sub:'ligar ou desligar'}]),gsSec,kk=>kk==='sino'?abrirSino():gsIr(kk));return}
+    gsIr(k);window.scrollTo({top:0,behavior:'smooth'})})}
+addEventListener('resize',()=>{clearTimeout(window._gsTb);window._gsTb=setTimeout(()=>{try{gsTabbar()}catch(e){}},200)});
 function gsInd(){const nav=$('gsNav');if(!nav)return;const b=nav.querySelector('[aria-pressed="true"]'),i=nav.querySelector('.ind');if(b&&i){i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';
   const r=b.offsetLeft-nav.scrollLeft;if(r<0||r+b.offsetWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}}
-function gsBadges(g){const nav=$('gsNav');if(!nav)return;const set=(p,t)=>{const b=nav.querySelector('[data-p="'+p+'"] .bd');if(b){b.hidden=!t;b.textContent=t||''}};
+function gsBadges(g){setTimeout(()=>{try{gsTabbar()}catch(e){}},0);const nav=$('gsNav');if(!nav)return;const set=(p,t)=>{const b=nav.querySelector('[data-p="'+p+'"] .bd');if(b){b.hidden=!t;b.textContent=t||''}};
   set('posts',(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length||'');
   const c=g.capt;const hj=hojeISO();set('grav',c&&c.parceiro?'':c?((c.minhas||[]).some(x=>x.status==='Pedido'&&x.data>=hj)?(g.admin?'!':'⏳'):(!(c.minhas||[]).some(x=>(x.data>=hj&&(x.status==='Confirmado'||x.status==='Pedido'))||(x.status==='Sem gravação'&&x.data.slice(0,7)===hj.slice(0,7)))&&!g.admin?'!':'')):'');
   set('ron',g.admin&&g.parPedidos?(g.parPedidos.lista.filter(p=>!p.feito).length||''):'');
