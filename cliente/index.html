@@ -976,6 +976,7 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .fin-olf svg{width:20px;height:20px}.fin-olf.on{background:var(--gold-soft);color:#141110;border-color:var(--gold-soft)}
 .fin bdi.vl{cursor:pointer}
 @media(max-width:640px){.fin-olf span{display:none}.fin-olf{width:52px;padding:0;justify-content:center}}
+.fin-ref{display:inline-block;margin-left:6px;font:800 10px var(--body);letter-spacing:.04em;font-style:normal;padding:3px 8px;border-radius:999px;vertical-align:middle}.fin-ref.ad{background:rgba(159,182,224,.16);color:#b8cbee}.fin-ref.at{background:rgba(240,162,143,.16);color:#f3b3a3}
 </style>
 </head>
 <body>
@@ -3516,8 +3517,11 @@ function finLanc(doMes,nomeMes){const nE=doMes.filter(i=>i.tipo==='Entrada').len
   const dias={};vis.forEach(i=>(dias[i.data]=dias[i.data]||[]).push(i));
   h+='<div class="fl-dias">'+Object.keys(dias).sort().reverse().map(d=>{const l=dias[d],x=new Date(d+'T12:00:00');const sd=l.reduce((a,i)=>a+(i.tipo==='Entrada'?i.valor:-i.valor),0);
     return '<section class="fl-dia"><header><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString('pt-BR',{weekday:'long'})+'<small>'+MESES[x.getMonth()]+'</small></span><em class="'+(sd<0?'s':'e')+'">'+(sd<0?'− ':'+ ')+rv(Math.abs(sd))+'</em></header>'+
-      l.map(i=>'<div class="fl-i '+(i.tipo==='Entrada'?'e':'s')+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+'</b><small>'+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+(i.forma?' · '+escH(i.forma):'')+(i.origem&&i.origem!=='Manual'?' · <em>automático</em>':'')+'</small></span><span class="v">'+(i.tipo==='Entrada'?'+ ':'− ')+rv(i.valor)+'</span><button type="button" class="del2" data-del="'+escH(i.id)+'" aria-label="Apagar lançamento">🗑</button></div>').join('')+'</section>'}).join('')+'</div>';
+      l.map(i=>'<div class="fl-i '+(i.tipo==='Entrada'?'e':'s')+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+finRef(i)+'</b><small>'+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+(i.forma?' · '+escH(i.forma):'')+(i.origem&&i.origem!=='Manual'?' · <em>automático</em>':'')+'</small></span><span class="v">'+(i.tipo==='Entrada'?'+ ':'− ')+rv(i.valor)+'</span><button type="button" class="del2" data-del="'+escH(i.id)+'" aria-label="Apagar lançamento">🗑</button></div>').join('')+'</section>'}).join('')+'</div>';
   return h}
+// mensalidade paga antes ou depois do mês a que se refere: mostra uma etiqueta
+function finRef(i){const m=String(i.desc||'').match(/Mensalidade\s+(\d{2})\/(\d{4})/i);if(!m)return '';const ref=m[2]+'-'+m[1],lm=i.data.slice(0,7);if(ref===lm)return '';
+  return ' <em class="fin-ref '+(ref>lm?'ad':'at')+'">'+(ref>lm?'adiantada · ref. ':'atrasada · ref. ')+MESES[+m[1]-1].slice(0,3)+'/'+m[2].slice(2)+'</em>'}
 // ---- toque no mês do gráfico do ano: o que aconteceu naquele mês (de onde veio e para onde foi)
 function finMesDet(it,ym){const l=it.filter(i=>i.data.slice(0,7)===ym&&(i.tipo==='Entrada'||i.tipo==='Saída'));
   const E=l.filter(i=>i.tipo==='Entrada').sort((a,b)=>b.valor-a.valor),S=l.filter(i=>i.tipo==='Saída').sort((a,b)=>b.valor-a.valor);
@@ -3532,7 +3536,7 @@ function finMesDet(it,ym){const l=it.filter(i=>i.data.slice(0,7)===ym&&(i.tipo==
   if(ant&&te)fr.push(te>=ant?'Entrou <b>'+rv(te-ant)+' a mais</b> que o mês anterior.':'Entrou '+rv(ant-te)+' a menos que o mês anterior.');
   if(ce.length)fr.push('O que mais pesou: <b>'+escH(ce[0][0])+'</b> ('+(te?Math.round(ce[0][1]/te*100):0)+'% do que entrou)'+(E[0]?', com destaque para <b>'+escH(E[0].desc||E[0].cat)+'</b>.':'.'));
   const barra=(L,tot,t)=>'<div class="fc-l">'+L.map(([k,v])=>'<div class="fc-r"><span class="fc-ic">'+finCatIc(k)+'</span><div class="fc-m"><div class="fc-t"><b>'+escH(k)+'</b><span>'+(finVer&&tot?Math.round(v/tot*100)+'%':'')+'</span></div><i class="fc-b '+t+'"><i style="width:'+(tot?v/L[0][1]*100:0)+'%"></i></i></div><em>'+rv(v)+'</em></div>').join('')+'</div>';
-  const lin=(i,t)=>'<div class="fl-i '+t+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+'</b><small>'+i.data.split('-').reverse().slice(0,2).join('/')+' · '+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+'</small></span><span class="v">'+(t==='e'?'+ ':'− ')+rv(i.valor)+'</span></div>';
+  const lin=(i,t)=>'<div class="fl-i '+t+'"><span class="fl-ic">'+finCatIc(i.cat)+'</span><span class="t"><b>'+escH(i.desc||i.cat)+finRef(i)+'</b><small>'+i.data.split('-').reverse().slice(0,2).join('/')+' · '+escH(i.cat)+(i.cliente?' · '+escH(i.cliente):'')+'</small></span><span class="v">'+(t==='e'?'+ ':'− ')+rv(i.valor)+'</span></div>';
   const nome=MESES[M-1].replace(/^./,x=>x.toUpperCase())+' de '+Y;
   const html='<div class="fm">'+
     '<div class="fm-k"><div class="e"><small>Entrou</small><b>'+rv(te)+'</b></div><div class="s"><small>Saiu</small><b>'+rv(ts)+'</b></div><div class="r"><small>Sobrou</small><b>'+rv(te-ts)+'</b></div></div>'+
