@@ -1043,6 +1043,39 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 
 .dl-op{display:grid;gap:8px;margin-top:6px}.dl-op button{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid #3a352f;background:#1c1916;color:var(--bone);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
 .dl-op button:hover{border-color:var(--gold-soft);transform:translateY(-1px)}.dl-op span{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#2a2521}.dl-op b{font:700 15px var(--body)}.dl-op small{font-size:12.5px;color:var(--muted-d)}
+
+/* ---- ferramentas da agência */
+.adm-tbt{display:inline-flex!important;align-items:center;gap:8px;padding:8px 16px 8px 10px!important;border-color:rgba(230,211,174,.3)!important;color:var(--gold-soft)!important;background:rgba(28,25,22,.7)!important;font-weight:700!important}
+.tb-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(230,211,174,.14);font-size:14px}.tb-ar{font-size:10px;opacity:.7}
+.adm-tmenu.tlp{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 14px;width:min(640px,calc(100vw - 24px));padding:16px!important;border-radius:22px!important;background:linear-gradient(170deg,#221e1a,#161412)!important;border-color:rgba(230,211,174,.2)!important;box-shadow:0 30px 70px rgba(0,0,0,.65)!important}
+.adm-tmenu.tlp[hidden]{display:none!important}
+.tl-g{display:grid;gap:2px;align-content:start}.tl-g h5{margin:4px 8px 6px;font:800 10px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.tl-at{grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid #2c2722;padding-top:10px;margin-top:4px}.tl-at h5{grid-column:1/-1}
+.tl{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;background:none;border:0;color:var(--bone);text-decoration:none;text-align:left;font:inherit;cursor:pointer;position:relative;transition:background .2s}
+.tl:hover{background:rgba(255,255,255,.05)}.tl:hover .tl-ic{background:rgba(230,211,174,.2);border-color:rgba(230,211,174,.35)}
+.tl-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#2a2521;border:1px solid #352f29;transition:background .2s}
+.tl-t{display:grid;min-width:0}.tl-t b{font:700 13.5px var(--body)}.tl-t small{font-size:11.5px;color:var(--muted-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-at .tl{flex-direction:column;text-align:center;gap:6px;padding:12px 6px;background:#1c1916;border:1px solid #2a2622}.tl-at .tl-t small{white-space:normal}.tl-ext{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;color:var(--muted-d)}
+@media(max-width:640px){.adm-tmenu.tlp{grid-template-columns:1fr;max-height:75vh;overflow:auto}.tl-at{grid-template-columns:1fr 1fr}}
+/* ---- janelas (modais) do painel */
+.am-c{border-radius:26px!important;background:linear-gradient(170deg,#211d19,#151311)!important;border:1px solid rgba(230,211,174,.18)!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+.am-h{border-bottom:1px solid #2c2722!important;padding-bottom:14px!important}.am-h h2{font-family:var(--serif,Georgia)!important;font-weight:500!important}
+.am-x{border-radius:50%!important}
+.am-b label{font-weight:600}.am-b input:not([type=checkbox]):not([type=radio]):not([type=file]),.am-b select,.am-b textarea{border-radius:12px!important;background:#1a1714!important;border:1px solid #3a342e!important;transition:border-color .2s,box-shadow .2s}
+.am-b input:focus,.am-b select:focus,.am-b textarea:focus{border-color:var(--gold-soft)!important;box-shadow:0 0 0 3px rgba(230,211,174,.15)!important;outline:none}
+.am-f{border-top:1px solid #2c2722!important;padding-top:14px!important}
+
+/* ---- janelas das ferramentas */
+.am-c{max-width:640px!important}.am-c:has(.cfg-g),.am-c:has(.pr-i),.am-c:has(.dp-i),.am-c:has(.indl-i){max-width:760px!important}
+.cfg-g{border-radius:18px;background:#1c1916;border:1px solid #2c2722;margin:10px 0;overflow:hidden}
+.cfg-g summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font:500 18px var(--serif,Georgia);color:var(--gold-soft)}.cfg-g summary::-webkit-details-marker{display:none}
+.cfg-g summary small{font:600 11.5px var(--body);color:var(--muted-d)}.cfg-g summary::after{content:'▾';margin-left:10px;color:var(--muted-d);transition:transform .2s}.cfg-g[open] summary::after{transform:rotate(180deg)}
+.cfg-gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:0 16px 14px}@media(max-width:640px){.cfg-gr{grid-template-columns:1fr}}
+.cfg-l span{font-size:12.5px;color:var(--muted-d);font-weight:600}
+.pr-i,.dp-i,.indl-i,.pres-i{border-radius:18px!important;background:linear-gradient(170deg,#211e1a,#181613)!important;border:1px solid #2c2722!important;padding:14px 16px!important;transition:border-color .2s}
+.pr-i:hover,.dp-i:hover,.indl-i:hover,.pres-i:hover{border-color:rgba(230,211,174,.3)!important}
+.am-b .lk{text-decoration:none!important;padding:5px 11px;border-radius:999px;border:1px solid #3a352f;font-size:12px!important;display:inline-block;margin:2px 0}.am-b .lk:hover{border-color:var(--gold-soft)}
+.msgp-g{font-weight:500}
 </style>
 </head>
 <body>
@@ -2359,7 +2392,7 @@ async function admParceiros(){let P=[];const marcas=galerias.filter(g=>g.tipo===
 // ---- configurações (preços, Pix, prazos…) sem abrir a planilha
 async function admConfig(){modal('⚙️ Configurações','<p class="vazio">Carregando…</p>',async f=>{const vals={};f.querySelectorAll('[data-k]').forEach(i=>vals[i.dataset.k]=i.value);await chamar({acao:'adm_config',op:'salvar',valores:vals});toast('✓ Configurações salvas')},'Salvar');
   const b=$('admModal').querySelector('.am-b');
-  try{const r=await chamar({acao:'adm_config'});b.innerHTML='<p class="am-dica" style="margin-top:0">Valores usados no orçamento automático do site, nos e-mails e nos contratos. Mudou aqui, vale para os próximos pedidos.</p>'+r.grupos.map(g=>'<h3 class="msgp-g">'+escH(g.titulo)+'</h3>'+g.campos.map(c=>'<label class="cfg-l"><span>'+escH(c.d)+'</span>'+(c.sn?'<select data-k="'+c.k+'"><option'+(/^s/i.test(c.v)?' selected':'')+'>sim</option><option'+(/^n/i.test(c.v)?' selected':'')+'>não</option></select>':'<input data-k="'+c.k+'" value="'+escH(c.v)+'" maxlength="300">')+'</label>').join('')).join('')}
+  try{const r=await chamar({acao:'adm_config'});b.innerHTML='<p class="am-dica" style="margin-top:0">Valores usados no orçamento automático do site, nos e-mails e nos contratos. Mudou aqui, vale para os próximos pedidos.</p>'+r.grupos.map((g,gi)=>'<details class="cfg-g"'+(gi?'':' open')+'><summary>'+escH(g.titulo)+'<small>'+g.campos.length+' ajuste'+(g.campos.length>1?'s':'')+'</small></summary><div class="cfg-gr">'+g.campos.map(c=>'<label class="cfg-l"><span>'+escH(c.d)+'</span>'+(c.sn?'<select data-k="'+c.k+'"><option'+(/^s/i.test(c.v)?' selected':'')+'>sim</option><option'+(/^n/i.test(c.v)?' selected':'')+'>não</option></select>':'<input data-k="'+c.k+'" value="'+escH(c.v)+'" maxlength="300">')+'</label>').join('')+'</div></details>').join('')}
   catch(e){b.innerHTML='<p class="msg erro" style="display:block">'+escH(e.message)+'</p>'}}
 
 // ---- Tarefas (checklists do Matheus e da Sabrina)
@@ -2664,7 +2697,11 @@ function montarAdmin(j){
   const bt=(t,u,sec)=>u?'<a class="btn'+(sec?' sec':'')+'" href="'+escH(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';
   const cab=document.querySelector('.cab');let lk=document.getElementById('admLinks');
   if(!lk){lk=document.createElement('div');lk.id='admLinks';lk.className='adm-links';cab.after(lk)}
-  lk.innerHTML='<button type="button" class="adm-tbt" id="admTools" aria-expanded="false">🧰 Ferramentas da agência <span>▾</span></button><div class="adm-tmenu" id="admToolsBox" hidden>'+bt('📊 Painel de resultados',L.painel)+bt('🧑‍💻 Preparar fotos dos eventos',L.indexar,1)+bt('📄 Planilha',L.planilha,1)+'<button type="button" class="btn sec" id="admMsgs">💬 Mensagens prontas</button><button type="button" class="btn sec" id="admPres">🎁 Presentes de 1º de janeiro</button><button type="button" class="btn sec" id="admOrc">💰 Orçamentos</button><button type="button" class="btn sec" id="admProp">🎬 Propostas</button><button type="button" class="btn sec" id="admDepo">🎤 Depoimentos</button><button type="button" class="btn sec" id="admPar">🤝 Parceiros</button><button type="button" class="btn sec" id="admCfg">⚙️ Configurações</button>'+bt('🌐 Ver o site','../',1)+'</div>';
+  const ti=(id,ic,t,d,u)=>(u?'<a class="tl" href="'+escH(u)+'" target="_blank" rel="noopener">':'<button type="button" class="tl" id="'+id+'">')+'<span class="tl-ic">'+ic+'</span><span class="tl-t"><b>'+t+'</b><small>'+d+'</small></span>'+(u?'<i class="tl-ext">↗</i></a>':'</button>');
+  lk.innerHTML='<button type="button" class="adm-tbt" id="admTools" aria-expanded="false"><span class="tb-ic">🧰</span> Ferramentas <span class="tb-ar">▾</span></button><div class="adm-tmenu tlp" id="admToolsBox" hidden>'+
+    '<div class="tl-g"><h5>Vender</h5>'+ti('admOrc','💰','Orçamento por link','Monte e mande um orçamento')+ti('admProp','🎬','Propostas','Planos mensais com vídeo')+ti('admMsgs','💬','Mensagens prontas','Textos para WhatsApp e direct')+ti('admPres','🎁','Presentes de 1º de janeiro','Mimos para os clientes')+'</div>'+
+    '<div class="tl-g"><h5>Clientes e equipe</h5>'+ti('admDepo','🎤','Depoimentos','O que os clientes disseram')+ti('admPar','🤝','Parceiros','Equipe, diárias e Pix')+ti('admCfg','⚙️','Configurações','Valores, textos e ajustes')+'</div>'+
+    '<div class="tl-g tl-at"><h5>Atalhos</h5>'+ti('','📊','Painel de resultados','Números do site',L.painel)+ti('','🧑‍💻','Preparar fotos dos eventos','Reconhecimento facial',L.indexar)+ti('','📄','Planilha','Abrir no Google Sheets',L.planilha)+ti('','🌐','Ver o site','agenciabrius.com.br','../')+'</div></div>';
   {const tb=$('admTools'),bx=$('admToolsBox');const fechar=()=>{bx.hidden=true;tb.setAttribute('aria-expanded','false')};tb.onclick=e=>{e.stopPropagation();bx.hidden=!bx.hidden;tb.setAttribute('aria-expanded',String(!bx.hidden))};bx.onclick=()=>fechar();if(!window._admTF){window._admTF=1;document.addEventListener('click',e=>{const b=$('admToolsBox');if(b&&!b.hidden&&!e.target.closest('#admLinks'))fechar()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=$('admToolsBox');if(b)b.hidden=true}})}};
   $('admPres').onclick=()=>admPresentes();$('admOrc').onclick=()=>admOrcamentos();  $('admProp').onclick=()=>admPropostas();$('admDepo').onclick=()=>admDepoimentos();$('admPar').onclick=()=>admParceiros();$('admCfg').onclick=()=>admConfig();
   $('admMsgs').onclick=()=>{if(window.abrirMensagens)abrirMensagens();else{const sc=document.createElement('script');sc.src='mensagens.js?v=1';sc.onload=()=>abrirMensagens();document.head.appendChild(sc)}};
