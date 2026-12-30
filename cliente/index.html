@@ -1096,6 +1096,17 @@ button.fr-c{cursor:pointer;transition:transform .2s,border-color .2s}button.fr-c
 .pa-info{display:grid;gap:6px}.pa-info>*{display:block;padding:10px 12px;border-radius:14px;background:#1c1916;font-size:13.5px;color:var(--bone);text-decoration:none}.pa-info i{font-style:normal;display:inline-block;width:22px;margin-right:8px;text-align:center}.pa-info em{float:right;font:700 11.5px var(--body);font-style:normal;color:var(--gold-soft)}
 .pa-det{border-top:1px solid #2a2622;padding-top:10px}.pa-det summary{cursor:pointer;font:700 13px var(--body);color:var(--gold-soft);list-style:none}.pa-det summary::-webkit-details-marker{display:none}.pa-det summary::before{content:'＋ '}.pa-det[open] summary::before{content:'－ '}
 .pa-det[open]{display:grid;gap:10px}
+
+/* ---- mensagens prontas */
+.am-c.msgp{max-width:860px!important}
+.mp-bar{position:sticky;top:-22px;z-index:2;display:grid;gap:8px;padding:12px 0;margin:6px 0 4px;background:linear-gradient(#1e1a17 80%,transparent)}
+.mp-q{width:100%;border-radius:999px!important;padding:12px 16px!important;background:#1a1714;border:1px solid #3a342e;color:var(--bone);font:14px var(--body)}
+.mp-fs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.mp-f{flex:none;border:1px solid #3a352f;background:none;color:var(--muted-d);border-radius:999px;padding:7px 13px;font:700 12.5px var(--body);cursor:pointer}.mp-f.on{background:var(--gold-soft);border-color:var(--gold-soft);color:#141110}
+.mp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.mp-c{display:grid;gap:10px;padding:14px;border-radius:20px;background:linear-gradient(170deg,#211e1a,#181613);border:1px solid #2c2722}.mp-c header b{font:700 14px var(--body)}
+.mp-bb{position:relative;padding:12px 14px 22px;border-radius:16px 16px 16px 4px;background:#1f3a30;border:1px solid #2b4d40;max-height:220px;overflow:auto}
+.mp-bb pre{margin:0;white-space:pre-wrap;font:13.5px/1.5 var(--body);color:#e8f2ec}.mp-h{position:absolute;right:10px;bottom:5px;font:600 10px var(--body);color:#8fc2a8}
+.mp-ac{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mp-ac .btn{width:100%!important;padding:10px!important;font-size:13px!important;text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
@@ -2724,7 +2735,7 @@ function montarAdmin(j){
     '<div class="tl-g tl-at"><h5>Atalhos</h5>'+ti('','📊','Painel de resultados','Números do site',L.painel)+ti('','🧑‍💻','Preparar fotos dos eventos','Reconhecimento facial',L.indexar)+ti('','📄','Planilha','Abrir no Google Sheets',L.planilha)+ti('','🌐','Ver o site','agenciabrius.com.br','../')+'</div></div>';
   {const tb=$('admTools'),bx=$('admToolsBox');const fechar=()=>{bx.hidden=true;tb.setAttribute('aria-expanded','false')};tb.onclick=e=>{e.stopPropagation();bx.hidden=!bx.hidden;tb.setAttribute('aria-expanded',String(!bx.hidden))};bx.onclick=()=>fechar();if(!window._admTF){window._admTF=1;document.addEventListener('click',e=>{const b=$('admToolsBox');if(b&&!b.hidden&&!e.target.closest('#admLinks'))fechar()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=$('admToolsBox');if(b)b.hidden=true}})}};
   $('admPres').onclick=()=>admPresentes();$('admOrc').onclick=()=>admOrcamentos();  $('admProp').onclick=()=>admPropostas();$('admDepo').onclick=()=>admDepoimentos();$('admPar').onclick=()=>admParceiros();$('admCfg').onclick=()=>admConfig();
-  $('admMsgs').onclick=()=>{if(window.abrirMensagens)abrirMensagens();else{const sc=document.createElement('script');sc.src='mensagens.js?v=1';sc.onload=()=>abrirMensagens();document.head.appendChild(sc)}};
+  $('admMsgs').onclick=()=>{if(window.abrirMensagens)abrirMensagens();else{const sc=document.createElement('script');sc.src='mensagens.js?v=2';sc.onload=()=>abrirMensagens();document.head.appendChild(sc)}};
   const nG=galerias.filter(g=>g.tipo==='gestao').length,nF=galerias.filter(g=>g.tipo!=='gestao').length,nE=(j.eventos||[]).length+(j.proximos||[]).length;
   const pend=galerias.filter(g=>g.tipo==='gestao').reduce((s,g)=>s+(g.posts||[]).filter(p=>p.status==='Aguardando'||p.status==='Nova versão').length,0);
   const abas=$('gAbas');abas.className='abas adm-abas';
